@@ -72,15 +72,15 @@ export const VisitorAiChatbot: React.FC = () => {
       let gideonReply = "";
       const lower = userText.toLowerCase();
 
-      if (lower.includes("price") || lower.includes("cost") || lower.includes("plan")) {
+      if (lower.includes("price") || lower.includes("pricing") || lower.includes("tier") || lower.includes("cost") || lower.includes("plan")) {
         gideonReply =
-          "VOID OS offers two paths! 1) VOID Online (our hosted version) starting at $10/mo ($15/mo Pro, $25/mo All-Access) with an optional $10/mo AI Upgrade. 2) Developer Passes ranging from the $15 Watch-the-Dev Pass up to the $750 Extended Bundle & $2,500 Lifetime VIP!";
+          "VOID OS offers two paths! 1) VOID Online (our hosted version) starting at $10/mo ($15/mo Pro, $25/mo All-Access) with an optional $10/mo AI Upgrade. 2) Kickstarter tiers, all one-time pledges: Fan $25 (build videos), Early Bird $149 (10 spots), Builder $199, Full $299, and Premium $649 (10 spots, set up for you).";
       } else if (lower.includes("ai") || lower.includes("token") || lower.includes("byok")) {
         gideonReply =
           "Every app is AI-integrated via Bring-Your-Own-Key (BYOK) — plug in your own key for Claude, OpenAI, Gemini, or Grok. The optional $10/mo VOID Online AI Upgrade uses server-side credits with two credit banks: Monthly Allowance (resets monthly) and non-expiring Top-Up Credits!";
       } else if (lower.includes("watch") || lower.includes("dev") || lower.includes("journey")) {
         gideonReply =
-          "The $15 Kickstarter ($25 regular) Watch-the-Dev Pass unlocks unfiltered weekly YouTube unlisted devlog videos, written engineering deep dives, beta app testing, and community chat access directly with Dave!";
+          "The $25 Fan tier on Kickstarter includes the Watch-the-Dev Pass, which unlocks unfiltered weekly YouTube unlisted devlog videos, written engineering deep dives, beta app testing, and community chat access directly with Dave!";
       } else if (lower.includes("register") || lower.includes("account") || lower.includes("free")) {
         gideonReply =
           "You can click 'Register Free' in the header to create an account via Email, Google OAuth, or Facebook OAuth to access the user portal!";

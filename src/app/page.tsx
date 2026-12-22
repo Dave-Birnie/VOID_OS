@@ -76,61 +76,67 @@ export default function HomePage() {
     accentText: isDev ? "text-void-blue" : "text-void-purple",
   };
 
-  // Kickstarter backer tiers (one-time). Mirrors the 6-tier structure in
-  // VOID_OS_Master_Plan.md. Every tier includes the PDF workflow guide +
-  // discount/affiliate links.
+  // Kickstarter backer tiers (one-time pledges). Each tier includes everything
+  // in the tiers below it. Prices are also quoted by VisitorAiChatbot.
   const devPacks = [
     {
       tag: "Supporter",
-      name: "Digital Supporter",
-      price: "$10",
-      blurb: "Back the build and get the founder's tech-stack playbook.",
-      features: ["PDF Workflow Guide", "Discount & partner links", "Wall of Fame credit"],
-      highlight: false,
-      vip: false,
-    },
-    {
-      tag: "Backer",
-      name: "Watch-the-Dev",
+      name: "Fan",
       price: "$25",
-      blurb: "Everything in Supporter, plus the private dev portal and raw video logs.",
-      features: ["Private Dev Portal", "Raw weekly video logs", "Everything in $10 tier"],
+      badge: "",
+      blurb: "Follow the build from the inside. Videos only, no software.",
+      features: ["Unlisted YouTube build videos", "Watch-the-Dev Portal"],
       highlight: false,
       vip: false,
     },
     {
       tag: "Early Bird",
-      name: "Early Bird Pass",
-      price: "$150",
-      blurb: "The VOID OS core plus Daily Ops and one app's full source code.",
-      features: ["VOID OS Core + Daily Ops", "1 App source code", "Everything in $25 tier"],
-      highlight: false,
-      vip: false,
-    },
-    {
-      tag: "Builder",
-      name: "Core Builder Pass",
-      price: "$350–450",
-      blurb: "The core plus five apps of full source code.",
-      features: ["VOID OS Core", "5 Apps source code", "Everything in $25 tier"],
+      name: "Early Bird",
+      price: "$149",
+      badge: "Only 10 spots",
+      blurb: "The complete first version of VOID OS, at the lowest price.",
+      features: [
+        "VOID OS Core: custom dashboard, Brain Dump, Gideon AI assistant, life areas & XP",
+        "Daily Ops + Field Base",
+        "Battle Board + bonus exercise library",
+        "Word & Spirit + Daily Brief",
+        "Everything in Fan",
+      ],
       highlight: true,
       vip: false,
     },
     {
-      tag: "Bundle",
-      name: "Extended Bundle",
-      price: "$999",
-      blurb: "All 10 apps plus the BYOK AI integration code.",
-      features: ["All 10 Apps", "BYOK AI integration code", "Everything in $25 tier"],
+      tag: "Builder",
+      name: "Builder",
+      price: "$199",
+      badge: "",
+      blurb: "The complete first version of VOID OS. The same as Early Bird, at the regular price.",
+      features: ["VOID OS Core", "The same 5 apps as Early Bird", "Bonus exercise library", "Everything in Fan"],
       highlight: false,
       vip: false,
     },
     {
-      tag: "Lifetime",
-      name: "Lifetime VIP",
-      price: "$2,500",
-      blurb: "15 apps, multi-tenant CMS, and full resell rights. Campaign only, 5 seats.",
-      features: ["15 Apps + Multi-Tenant CMS", "Resell / white-label rights", "5 seats · campaign only"],
+      tag: "Full",
+      name: "Full",
+      price: "$299",
+      badge: "",
+      blurb: "Builder plus the next four apps, delivered as each one is finished. 9 apps in total.",
+      features: ["Meal Planner + Cookbook", "Goal Architecture", "Journal", "Everything in Builder"],
+      highlight: false,
+      vip: false,
+    },
+    {
+      tag: "Premium",
+      name: "Premium",
+      price: "$649",
+      badge: "Only 10 spots",
+      blurb: "All 12 planned apps, new apps for 2 years, and Dave sets it up for you.",
+      features: [
+        "Installed and set up for you",
+        "Health Tracker, The Campaign & Money Tracker, as each is finished",
+        "Every new VOID OS app released for 2 years",
+        "Everything in Full",
+      ],
       highlight: false,
       vip: true,
     },
@@ -214,7 +220,7 @@ export default function HomePage() {
               href="#pricing-section"
               className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-mono font-bold text-xs border border-zinc-800 hover:border-purple-500/40 text-zinc-300 hover:text-white transition-all bg-black/40 flex items-center justify-center gap-2 min-h-[44px]"
             >
-              {isDev ? "View Kickstarter Tiers ($10+)" : "See VOID Online (coming later)"}
+              {isDev ? "View Kickstarter Tiers ($25+)" : "See VOID Online (coming later)"}
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
@@ -343,7 +349,7 @@ export default function HomePage() {
                 EXCLUSIVES IN THE LAB
               </span>
               <h2 className="text-2xl md:text-3xl font-black text-white">
-                The $25 &quot;Watch-The-Dev&quot; Kickstarter Tier
+                The $25 &quot;Fan&quot; Kickstarter Tier
               </h2>
               <p className="text-zinc-400 text-xs md:text-sm leading-relaxed">
                 Be part of the active 3amCEO dev ecosystem. Instead of pre-ordering blindly, get lifetime access to the <strong>Watch-the-Dev Portal</strong>.
@@ -554,7 +560,7 @@ export default function HomePage() {
                 </div>
                 <h2 className="text-2xl md:text-3xl font-extrabold text-white">Kickstarter Pledge Tiers</h2>
                 <p className="text-zinc-400 mt-2 text-xs md:text-sm">
-                  Back VOID OS on Kickstarter. Every tier is a one-time pledge that delivers source code, self-host bundles, and (higher tiers) BYOK AI integration — no subscription, no in-app billing.
+                  Back VOID OS on Kickstarter. Every tier is a one-time pledge, with no subscription. From Early Bird up, you get the software to install on your own hosting and keep.
                 </p>
               </div>
 
@@ -587,12 +593,12 @@ export default function HomePage() {
                   >
                     {pack.highlight && (
                       <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-void-blue text-white text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
-                        BEST VALUE
+                        {pack.badge}
                       </span>
                     )}
                     {pack.vip && (
                       <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-500 text-black text-[9px] font-black uppercase tracking-wider whitespace-nowrap">
-                        Campaign Only
+                        {pack.badge}
                       </span>
                     )}
                     <div>
@@ -636,13 +642,13 @@ export default function HomePage() {
                           : "border border-zinc-800 hover:border-blue-500/40 text-zinc-300 hover:text-white bg-black/40"
                       }`}
                     >
-                      {pack.vip ? "Back the VIP tier" : `Pledge ${pack.price}`}
+                      {`Pledge ${pack.price}`}
                     </a>
                   </div>
                 ))}
               </div>
               <p className="text-center text-[11px] text-zinc-500 font-mono">
-                Every tier includes the PDF workflow guide + partner discount links.
+                Each tier includes everything in the tiers below it. AI features use your own AI key (BYOK). Hosting is not included.
               </p>
             </div>
           )}
