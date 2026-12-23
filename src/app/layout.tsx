@@ -108,10 +108,10 @@ const jsonLd = {
         },
         {
           "@type": "Offer",
-          name: "Developer Kickstarter Pack",
-          price: "150.00",
+          name: "Kickstarter Builder",
+          price: "199.00",
           priceCurrency: "USD",
-          description: "Self-host one app + Daily Ops with full source and BYOK AI.",
+          description: "One-time pledge. VOID OS Core with Daily Ops, Field Base, Battle Board, Word & Spirit and Daily Brief, on your own hosting with BYOK AI.",
         },
       ],
     },
@@ -131,7 +131,7 @@ const jsonLd = {
           name: "Can I self-host VOID OS?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Developer passes include full source code, Supabase database schemas, and self-hosting scripts, with bring-your-own-key AI integration (Claude, OpenAI, Gemini, or Grok).",
+            text: "Yes. The Kickstarter software tiers, from $149, come as a ZIP you upload to your own PHP and MySQL hosting. A setup page does the rest, and there is no subscription. AI is bring-your-own-key (Claude, OpenAI, Gemini, or Grok).",
           },
         },
         {

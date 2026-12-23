@@ -13,7 +13,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
 
   const bootMessages = [
     "[SYS_INIT] Booting VOID OS Kernel v2.4.0...",
-    "[SECURITY] Loading Supabase RLS Policy Handlers...",
+    "[SECURITY] Loading Access Policy Handlers...",
     "[INTEGRATION] Mounting Stripe Billing Engine Hooks...",
     "[AI_CORE] Initializing Gideon Assistant & Dual Credit Banks...",
     "[STORAGE] Verifying Data Sovereignty Vaults...",

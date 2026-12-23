@@ -187,7 +187,7 @@ export default function HomePage() {
 
           <p className="mt-6 text-zinc-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
             {isDev
-              ? "Complete source code, Supabase database schemas, self-hosting scripts, and unfiltered weekly developer video logs — with full data sovereignty and BYOK AI."
+              ? "Install it on your own hosting and keep it for good. No subscription. Your data stays in your own database, you bring your own AI key, and you can follow the build in weekly developer videos."
               : "Meet VOID Online — the fully-hosted, ready-to-use version. Ditch expensive subscription habit-trackers and get gamified progress with complete data sovereignty. Zero setup, sign in and go."}
           </p>
 
@@ -282,10 +282,10 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-1 rounded-md bg-blue-950 text-blue-300 text-xs border border-blue-800">
-                    Supabase RLS
+                    PHP 8.1+
                   </span>
                   <span className="px-2.5 py-1 rounded-md bg-cyan-950 text-void-cyan text-xs border border-cyan-800">
-                    Next.js App Router
+                    MySQL / MariaDB
                   </span>
                 </div>
               </div>
@@ -296,7 +296,7 @@ export default function HomePage() {
                     <ShieldCheck className="w-4 h-4" /> Data Sovereignty
                   </h4>
                   <p className="text-zinc-400 text-[11px] leading-relaxed">
-                    Full PostgreSQL schemas with strict Row Level Security. Export habit logs anytime to local vault.
+                    Everything you enter is stored in your own MySQL database, on hosting you control.
                   </p>
                 </div>
                 <div className="bg-black/50 p-4 rounded-xl border border-zinc-800">
@@ -309,10 +309,10 @@ export default function HomePage() {
                 </div>
                 <div className="bg-black/50 p-4 rounded-xl border border-zinc-800">
                   <h4 className="font-bold text-amber-400 mb-1 flex items-center gap-1.5">
-                    <Terminal className="w-4 h-4" /> Self-Hosting Scripts
+                    <Terminal className="w-4 h-4" /> Easy Install
                   </h4>
                   <p className="text-zinc-400 text-[11px] leading-relaxed">
-                    One-command deploy scripts, migration files, and weekly YouTube engineering devlogs.
+                    Upload one ZIP to basic PHP hosting and follow the setup page. No command line needed.
                   </p>
                 </div>
               </div>
@@ -645,7 +645,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>© 2026 VOID OS — Value Oriented Infrastructure Design. All rights reserved.</div>
           <div className="flex items-center gap-4 text-[10px]">
-            <span>Supabase RLS Data Sovereignty</span>
+            <span>Data Sovereignty</span>
             <span>Stripe Payment Ready</span>
             <span>Gideon AI System</span>
           </div>

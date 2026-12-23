@@ -10,7 +10,7 @@ export const Simulator: React.FC = () => {
   const [burnTokens, setBurnTokens] = useState(2);
   const [tasks, setTasks] = useState([
     { id: "1", title: "Ascentai plan - Corp + bank account", category: "Business", due: "2026-07-17", priority: "High", completed: false },
-    { id: "2", title: "Review Supabase RLS security policies", category: "Work", due: "2026-07-21", priority: "Normal", completed: false },
+    { id: "2", title: "Review security settings", category: "Work", due: "2026-07-21", priority: "Normal", completed: false },
   ]);
   const [showModal, setShowModal] = useState(false);
   const [newTaskTitle, setNewTaskTitle] = useState("");
@@ -229,7 +229,7 @@ export const Simulator: React.FC = () => {
                   required
                   value={newTaskTitle}
                   onChange={(e) => setNewTaskTitle(e.target.value)}
-                  placeholder="Build Next.js component..."
+                  placeholder="Plan the week..."
                   className="w-full px-3 py-2 rounded-xl bg-black border border-zinc-800 text-white min-h-[44px]"
                 />
               </div>
