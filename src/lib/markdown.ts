@@ -1,3 +1,4 @@
+import { safeImageUrl } from "./blog-media";
 // Minimal, dependency-free Markdown -> HTML renderer for admin-authored blog
 // posts. Input is HTML-escaped first, so only the explicit inline patterns
 // below can produce markup — no raw HTML passthrough.
@@ -10,17 +11,26 @@ function escapeHtml(s: string): string {
 }
 
 function inline(text: string): string {
-  let t = escapeHtml(text);
-  // `code`
-  t = t.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-black/60 border border-zinc-800 text-void-cyan text-[0.85em]">$1</code>');
-  // **bold**
-  t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  // *italic*
-  t = t.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
-  // [text](url) — only http(s) and relative links allowed
-  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g,
-    '<a href="$2" class="text-void-cyan underline hover:text-cyan-300" rel="noopener noreferrer">$1</a>');
-  return t;
+  // Keep generated tags out of later formatting passes; malicious HTML is escaped.
+  const parts = text.split(/(!?\[[^\]\n]*\]\([^\s)]+\)|`[^`]+`)/g);
+  return parts.map((part) => {
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return '<code class="px-1.5 py-0.5 rounded bg-black/60 border border-zinc-800 text-void-cyan text-[0.85em]">' + escapeHtml(part.slice(1, -1)) + '</code>';
+    }
+    const image = part.match(/^!\[([^\]]*)\]\(([^\s)]+)\)$/);
+    if (image) {
+      const url = safeImageUrl(image[2]);
+      return url ? '<img src="' + escapeHtml(url) + '" alt="' + escapeHtml(image[1]) +
+        '" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="my-4 mx-auto rounded-xl max-w-full h-auto" />' : escapeHtml(part);
+    }
+    const link = part.match(/^\[([^\]]+)\]\(([^\s)]+)\)$/);
+    if (link && /^(https?:\/\/|\/(?!\/))/.test(link[2]) && !/[\u0000-\u0020"'<>\\]/.test(link[2])) {
+      return '<a href="' + escapeHtml(link[2]) + '" class="text-void-cyan underline hover:text-cyan-300" rel="noopener noreferrer">' + escapeHtml(link[1]) + '</a>';
+    }
+    return escapeHtml(part)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+  }).join("");
 }
 
 export function renderMarkdown(md: string): string {

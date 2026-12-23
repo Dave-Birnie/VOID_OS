@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getPublishedPosts } from "@/lib/blog";
+import { readBlogMedia } from "@/lib/blog-media";
+import { getPublishedPosts, publicationDate } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -39,8 +40,9 @@ export default async function BlogIndexPage() {
     blogPost: posts.map((p) => ({
       "@type": "BlogPosting",
       headline: p.title,
+      image: readBlogMedia(p.content_md).coverUrl ? new URL(readBlogMedia(p.content_md).coverUrl, siteConfig.url).href : undefined,
       url: `${siteConfig.url}/blog/${p.slug}`,
-      datePublished: p.created_at,
+      datePublished: publicationDate(p),
       description: p.seo_description || p.excerpt || undefined,
     })),
   };
@@ -62,19 +64,24 @@ export default async function BlogIndexPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {posts.map((post) => (
+            {posts.map((post) => {
+              const media = readBlogMedia(post.content_md);
+              return (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
                 className="group block rounded-2xl border border-zinc-800 bg-void-card/50 p-6 hover:border-purple-500/40 transition-all"
               >
-                <div className="text-3xl mb-3" aria-hidden="true">{post.cover_emoji || "📝"}</div>
+                {media.coverUrl ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img src={media.coverUrl} alt={media.coverAlt} className="w-full aspect-video rounded-xl mb-4 object-cover" loading="lazy" referrerPolicy="no-referrer" />
+                ) : <div className="text-3xl mb-3" aria-hidden="true">{post.cover_emoji || "📝"}</div>}
                 <h2 className="text-lg font-bold text-white font-mono group-hover:text-void-purple transition-colors">
                   {post.title}
                 </h2>
                 {post.excerpt && <p className="text-zinc-400 text-xs mt-2 leading-relaxed">{post.excerpt}</p>}
                 <div className="mt-4 flex items-center justify-between text-[10px] font-mono text-zinc-500">
-                  <span>{formatDate(post.created_at)}</span>
+                  <span>{formatDate(publicationDate(post))}</span>
                   {post.tags && post.tags.length > 0 && (
                     <span className="flex gap-1.5">
                       {post.tags.slice(0, 2).map((tag) => (
@@ -84,12 +91,13 @@ export default async function BlogIndexPage() {
                   )}
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         )}
       </main>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd).replace(/</g, "\\u003c") }} />
     </div>
   );
 }

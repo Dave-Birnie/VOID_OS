@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { ARTICLES } from "@/content";
 
 export interface BlogPost {
@@ -13,64 +14,44 @@ export interface BlogPost {
   published: boolean;
   created_at: string;
   updated_at: string;
+  publish_at?: string | null;
 }
 
-// Articles kept in the repo (src/content), shown once their publish time has
-// passed. The blog pages rebuild hourly, so one appears within about an hour.
+export const publicationDate = (post: BlogPost) => post.publish_at || post.created_at;
+
 function dueArticles(now = Date.now()): BlogPost[] {
   return ARTICLES.filter((a) => Date.parse(a.publishAt) <= now).map((a) => ({
-    id: `article-${a.slug}`,
-    slug: a.slug,
-    title: a.title,
-    excerpt: a.excerpt,
-    cover_emoji: a.emoji,
-    content_md: a.body,
-    tags: a.tags,
-    seo_description: a.seoDescription,
-    published: true,
-    created_at: a.publishAt,
-    updated_at: a.publishAt,
+    id: `article-${a.slug}`, slug: a.slug, title: a.title, excerpt: a.excerpt,
+    cover_emoji: a.emoji, content_md: a.body, tags: a.tags, seo_description: a.seoDescription,
+    published: true, created_at: a.publishAt, updated_at: a.publishAt, publish_at: a.publishAt,
   }));
 }
 
-// All fetches are wrapped so a Supabase outage (or a build environment without
-// Supabase env vars configured) still shows the scheduled articles.
-async function getDatabasePosts(): Promise<BlogPost[]> {
-  try {
-    const { data, error } = await supabase
-      .from("blog_posts")
-      .select("*")
-      .eq("published", true)
-      .order("created_at", { ascending: false });
-    if (error) return [];
-    return (data as BlogPost[]) || [];
-  } catch {
-    return [];
-  }
-}
+const fields = "id,slug,title,excerpt,cover_emoji,content_md,tags,seo_description,published,created_at,updated_at";
+const missingScheduleColumn = (code?: string) => code === "42703" || code === "PGRST204";
 
-// Posts from the blog CMS plus scheduled articles, newest first. A CMS post
-// replaces an article with the same slug.
 export async function getPublishedPosts(): Promise<BlogPost[]> {
-  const posts = await getDatabasePosts();
-  const taken = new Set(posts.map((p) => p.slug));
-  return [...posts, ...dueArticles().filter((a) => !taken.has(a.slug))].sort(
-    (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)
-  );
+  if (!isSupabaseConfigured()) return dueArticles();
+  try {
+    const { data, error } = await supabase.from("blog_posts")
+      .select(fields + ",publish_at").eq("published", true)
+      .or("publish_at.is.null,publish_at.lte." + new Date().toISOString());
+    if (!error) {
+      // The migration seeds all originals in the same transaction that creates
+      // publish_at. Afterward, DB rows are authoritative, including deletion.
+      return ((data || []) as unknown as BlogPost[]).sort((a,b) => Date.parse(publicationDate(b)) - Date.parse(publicationDate(a)));
+    }
+    if (!missingScheduleColumn(error.code)) return [];
+    // Compatibility before the migration only. Outages never resurrect
+    // removed or unpublished repository articles once migrated.
+    const old = await supabase.from("blog_posts").select(fields).eq("published", true);
+    if (old.error) return [];
+    const posts = (old.data || []) as BlogPost[];
+    const taken = new Set(posts.map(p => p.slug));
+    return [...posts, ...dueArticles().filter(p => !taken.has(p.slug))].sort((a,b) => Date.parse(publicationDate(b)) - Date.parse(publicationDate(a)));
+  } catch { return []; }
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
-  const article = dueArticles().find((a) => a.slug === slug) ?? null;
-  try {
-    const { data, error } = await supabase
-      .from("blog_posts")
-      .select("*")
-      .eq("slug", slug)
-      .eq("published", true)
-      .single();
-    if (error) return article;
-    return (data as BlogPost) || article;
-  } catch {
-    return article;
-  }
+  return (await getPublishedPosts()).find(post => post.slug === slug) || null;
 }

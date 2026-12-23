@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPostBySlug, getPublishedPosts } from "@/lib/blog";
+import { getPostBySlug, getPublishedPosts, publicationDate } from "@/lib/blog";
+import { readBlogMedia } from "@/lib/blog-media";
 import { renderMarkdown } from "@/lib/markdown";
 import { siteConfig } from "@/lib/site";
 
@@ -16,6 +17,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const post = await getPostBySlug(params.slug);
   if (!post) return { title: "Post not found" };
   const description = post.seo_description || post.excerpt || undefined;
+  const media = readBlogMedia(post.content_md);
+  const images = media.coverUrl ? [{ url: new URL(media.coverUrl, siteConfig.url).href, alt: media.coverAlt }] : undefined;
   return {
     title: post.title,
     description,
@@ -26,10 +29,11 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       description,
       url: `/blog/${post.slug}`,
       type: "article",
-      publishedTime: post.created_at,
+      publishedTime: publicationDate(post),
       modifiedTime: post.updated_at,
+      images,
     },
-    twitter: { card: "summary_large_image", title: post.title, description },
+    twitter: { card: "summary_large_image", title: post.title, description, images: images?.map(i => i.url) },
   };
 }
 
@@ -45,12 +49,14 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   const post = await getPostBySlug(params.slug);
   if (!post) notFound();
 
+  const media = readBlogMedia(post.content_md);
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
+    image: media.coverUrl ? new URL(media.coverUrl, siteConfig.url).href : undefined,
     description: post.seo_description || post.excerpt || undefined,
-    datePublished: post.created_at,
+    datePublished: publicationDate(post),
     dateModified: post.updated_at,
     author: { "@type": "Organization", name: siteConfig.creator },
     publisher: { "@type": "Organization", name: siteConfig.name },
@@ -64,10 +70,10 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         <Link href="/blog" className="text-xs font-mono text-void-purple hover:text-white">← All posts</Link>
 
         <article className="mt-6">
-          <div className="text-4xl mb-4" aria-hidden="true">{post.cover_emoji || "📝"}</div>
+          {!media.coverUrl && <div className="text-4xl mb-4" aria-hidden="true">{post.cover_emoji || "📝"}</div>}
           <h1 className="text-3xl md:text-4xl font-black text-white font-mono leading-tight">{post.title}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] font-mono text-zinc-500">
-            <time dateTime={post.created_at}>{formatDate(post.created_at)}</time>
+            <time dateTime={publicationDate(post)}>{formatDate(publicationDate(post))}</time>
             {post.tags && post.tags.length > 0 && (
               <span className="flex flex-wrap gap-1.5">
                 {post.tags.map((tag) => (
@@ -77,9 +83,13 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             )}
           </div>
 
+          {media.coverUrl && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={media.coverUrl} alt={media.coverAlt} className="mt-6 w-full rounded-2xl object-contain" referrerPolicy="no-referrer" />
+          )}
           <div
             className="mt-8 text-sm md:text-base text-zinc-300"
-            dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content_md) }}
+            dangerouslySetInnerHTML={{ __html: renderMarkdown(media.body) }}
           />
         </article>
 
@@ -93,7 +103,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         </div>
       </main>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c") }} />
     </div>
   );
 }

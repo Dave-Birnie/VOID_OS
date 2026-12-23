@@ -8,11 +8,13 @@ export const metadata = { title: "Blog CMS" };
 // so the CMS can list and edit unpublished posts.
 export default async function AdminBlogPage() {
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("blog_posts")
     .select("*")
     .order("created_at", { ascending: false });
   const posts = (data as BlogPost[]) ?? [];
+  const schedule = await supabase.from("blog_posts").select("publish_at", { head: true }).limit(1);
+  const scheduleAvailable = !schedule.error;
 
-  return <BlogAdmin posts={posts} />;
+  return <BlogAdmin posts={posts} scheduleAvailable={scheduleAvailable} loadError={error?.message} />;
 }
