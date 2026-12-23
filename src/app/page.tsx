@@ -172,7 +172,7 @@ export default function HomePage() {
               <>
                 The Gamified Life OS <br />
                 <span className={`bg-clip-text text-transparent bg-gradient-to-r ${t.heroGrad}`}>
-                  You Fork & Self-Host.
+                  You Install & Own.
                 </span>
               </>
             ) : (
