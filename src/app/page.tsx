@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Header } from "@/components/Header";
 import { SplashScreen } from "@/components/SplashScreen";
-import { ModeSelect } from "@/components/ModeSelect";
 import { VisitorAiChatbot } from "@/components/VisitorAiChatbot";
 import { Simulator } from "@/components/Simulator";
 import { AiCreditWidget } from "@/components/AiCreditWidget";
@@ -32,28 +31,21 @@ import {
 export default function HomePage() {
   const router = useRouter();
   const [showSplash, setShowSplash] = useState(false);
-  const [modeChosen, setModeChosen] = useState(true);
-  const [mode, setMode] = useState<"consumer" | "developer">("consumer");
+  const [mode, setMode] = useState<"consumer" | "developer">("developer");
   const [includeAiUpgrade, setIncludeAiUpgrade] = useState(true);
 
   // Real Supabase session (replaces the old localStorage demo state).
   const { profile: user } = useSessionProfile();
 
-  // Splash + path-select are a one-time intro. The splash is marked seen the
-  // moment it's dismissed, so it can never reappear on the site again.
+  // The site opens in Developer mode, where the Kickstarter tiers are. The
+  // splash is a one-time intro, marked seen the moment it's dismissed.
   useEffect(() => {
     if (!localStorage.getItem("void_os_splash_seen")) setShowSplash(true);
-    if (!localStorage.getItem("void_os_onboarded")) setModeChosen(false);
   }, []);
 
   const dismissSplash = () => {
     localStorage.setItem("void_os_splash_seen", "1");
     setShowSplash(false);
-  };
-
-  const finishOnboarding = () => {
-    localStorage.setItem("void_os_onboarded", "1");
-    setModeChosen(true);
   };
 
   const goToLogin = () => router.push("/login");
@@ -150,21 +142,11 @@ export default function HomePage() {
       {/* Boot sequence splash screen — first visit only */}
       {showSplash && <SplashScreen onDismiss={dismissSplash} />}
 
-      {/* After splash: choose Consumer or Developer (first visit only) */}
-      {!showSplash && !modeChosen && (
-        <ModeSelect
-          onSelect={(m) => {
-            setMode(m);
-            finishOnboarding();
-          }}
-        />
-      )}
-
-      {/* Header Navbar — logo & Overview reset to Consumer view */}
+      {/* Header Navbar — logo & Overview reset to Developer view */}
       <Header
         mode={mode}
         onModeChange={(m) => setMode(m)}
-        onHome={() => setMode("consumer")}
+        onHome={() => setMode("developer")}
         user={user}
       />
 
