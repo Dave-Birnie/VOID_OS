@@ -15,7 +15,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
     "[SYS_INIT] Booting VOID OS Kernel v2.4.0...",
     "[SECURITY] Loading Access Policy Handlers...",
     "[INTEGRATION] Mounting Stripe Billing Engine Hooks...",
-    "[AI_CORE] Initializing Gideon Assistant & Dual Credit Banks...",
+    "[AI_CORE] Initializing Gideon Assistant...",
     "[STORAGE] Verifying Data Sovereignty Vaults...",
     "[SYSTEM_READY] VOID OS Active. Initializing User Interface...",
   ];

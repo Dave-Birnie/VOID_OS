@@ -7,7 +7,9 @@ import { supabase } from "@/lib/supabase/client";
 // Launch goal: our first cohort of monthly VOID Online members.
 const GOAL = 50;
 
-export const Waitlist: React.FC = () => {
+// The same list and count in both modes. Developer mode talks about the Kickstarter,
+// consumer mode about the monthly VOID Online plans.
+export const Waitlist: React.FC<{ developer?: boolean }> = ({ developer = false }) => {
   const [count, setCount] = useState<number | null>(null);
   const [display, setDisplay] = useState(0);
   const [email, setEmail] = useState("");
@@ -74,7 +76,7 @@ export const Waitlist: React.FC = () => {
       }
       setCount((c) => (c === null ? 1 : c + 1));
       setStatus("joined");
-      setMessage("You're on the list! We'll email you the moment VOID Online opens.");
+      setMessage("You're on the list! We'll email you the moment " + (developer ? "the Kickstarter" : "VOID Online") + " opens.");
     } catch {
       setStatus("error");
       setMessage("Something went wrong. Please try again in a moment.");
@@ -94,14 +96,17 @@ export const Waitlist: React.FC = () => {
           {/* Copy + form */}
           <div className="flex-1 w-full font-mono">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/40 bg-purple-950/30 text-[10px] text-purple-300 uppercase tracking-widest font-bold">
-              <Rocket className="w-3.5 h-3.5" aria-hidden="true" /> Join the VOID Online waitlist
+              <Rocket className="w-3.5 h-3.5" aria-hidden="true" /> {developer ? "Join the VOID OS waitlist" : "Join the VOID Online waitlist"}
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-white mt-4">
-              Be one of our first 50 members.
+              {developer ? "Be first in line when we launch." : "Be one of our first 50 members."}
             </h2>
             <p className="text-zinc-400 text-xs md:text-sm mt-2 leading-relaxed">
-              VOID Online opens to a founding cohort of <strong className="text-white">{GOAL} monthly members</strong>.
-              Join the waitlist to claim your spot and get launch-day access.
+              {developer ? (
+                <>Leave your email and we&apos;ll tell you the moment the Kickstarter opens. Help us reach <strong className="text-white">{GOAL} people</strong> before launch.</>
+              ) : (
+                <>VOID Online opens to a founding cohort of <strong className="text-white">{GOAL} monthly members</strong>. Join the waitlist to claim your spot and get launch-day access.</>
+              )}
             </p>
 
             {status === "joined" ? (
@@ -146,7 +151,7 @@ export const Waitlist: React.FC = () => {
           <div className="w-full lg:w-72 flex-shrink-0">
             <div className="rounded-2xl bg-black/50 border border-zinc-800 p-6 text-center font-mono">
               <div className="flex items-center justify-center gap-1.5 text-[10px] text-zinc-400 uppercase tracking-widest">
-                <Users className="w-3.5 h-3.5 text-void-cyan" aria-hidden="true" /> Founding members
+                <Users className="w-3.5 h-3.5 text-void-cyan" aria-hidden="true" /> {developer ? "On the waitlist" : "Founding members"}
               </div>
               <div className="mt-2 flex items-end justify-center gap-1.5">
                 <span className="text-5xl font-black text-white tabular-nums">{shown}</span>
@@ -162,9 +167,9 @@ export const Waitlist: React.FC = () => {
 
               <p className="mt-3 text-[11px] text-zinc-400">
                 {spotsLeft > 0 ? (
-                  <><strong className="text-void-cyan">{spotsLeft}</strong> spots left</>
+                  <><strong className="text-void-cyan">{spotsLeft}</strong> {developer ? "to go to reach our goal" : "spots left"}</>
                 ) : (
-                  <span className="text-void-cyan font-bold">Goal reached — join the next cohort!</span>
+                  <span className="text-void-cyan font-bold">{developer ? "Goal reached. Thank you!" : "Goal reached — join the next cohort!"}</span>
                 )}
               </p>
             </div>

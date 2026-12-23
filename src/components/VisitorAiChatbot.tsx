@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { MessageSquare, X, Send, Bot, Sparkles, HelpCircle } from "lucide-react";
 import { ChatTranscript } from "@/lib/supabase/client";
 
-export const VisitorAiChatbot: React.FC = () => {
+export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = ({ developer = false }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<
     { sender: "user" | "gideon"; text: string; time: string }[]
@@ -74,9 +74,11 @@ export const VisitorAiChatbot: React.FC = () => {
 
       if (lower.includes("price") || lower.includes("pricing") || lower.includes("tier") || lower.includes("cost") || lower.includes("plan")) {
         gideonReply =
+          developer ? "The Kickstarter tiers are all one-time pledges: Fan $25 (build videos), Early Bird $149 (10 spots), Builder $199, Full $299, and Premium $649 (10 spots, set up for you)." :
           "VOID OS offers two paths! 1) VOID Online (our hosted version) starting at $10/mo ($15/mo Pro, $25/mo All-Access) with an optional $10/mo AI Upgrade. 2) Kickstarter tiers, all one-time pledges: Fan $25 (build videos), Early Bird $149 (10 spots), Builder $199, Full $299, and Premium $649 (10 spots, set up for you).";
       } else if (lower.includes("ai") || lower.includes("token") || lower.includes("byok")) {
         gideonReply =
+          developer ? "You bring your own AI key: plug in one from Claude, OpenAI, Gemini, or Grok, and you pay that company directly for what you use." :
           "Every app is AI-integrated via Bring-Your-Own-Key (BYOK) — plug in your own key for Claude, OpenAI, Gemini, or Grok. The optional $10/mo VOID Online AI Upgrade uses server-side credits with two credit banks: Monthly Allowance (resets monthly) and non-expiring Top-Up Credits!";
       } else if (lower.includes("watch") || lower.includes("dev") || lower.includes("journey")) {
         gideonReply =
@@ -178,10 +180,10 @@ export const VisitorAiChatbot: React.FC = () => {
               Pricing Tiers?
             </button>
             <button
-              onClick={() => setInput("How does the $10 AI upgrade work?")}
+              onClick={() => setInput(developer ? "How does the AI work?" : "How does the $10 AI upgrade work?")}
               className="px-2.5 py-1 rounded-full border border-cyan-500/20 bg-cyan-500/10 hover:bg-cyan-500/20 whitespace-nowrap"
             >
-              $10 AI Upgrade?
+              {developer ? "How does the AI work?" : "$10 AI Upgrade?"}
             </button>
             <button
               onClick={() => setInput("What is Watch-the-Dev pass?")}

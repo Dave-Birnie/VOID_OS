@@ -8,6 +8,7 @@ import { VisitorAiChatbot } from "@/components/VisitorAiChatbot";
 import { Simulator } from "@/components/Simulator";
 import { AiCreditWidget } from "@/components/AiCreditWidget";
 import { Waitlist } from "@/components/Waitlist";
+import { Showcase } from "@/components/Showcase";
 import { useSessionProfile } from "@/lib/useSessionProfile";
 import {
   Gamepad2,
@@ -112,9 +113,10 @@ export default function HomePage() {
       name: "Full",
       price: "$299",
       badge: "",
-      blurb: "Builder plus the next five apps, delivered as each one is finished. 10 apps in total.",
+      blurb: "Builder plus the next six apps, delivered as each one is finished. 11 apps in total.",
       features: [
-        "Health Tracker: nutrition tracking + auto-generated workouts",
+        "Nutrition Tracker: a photo of your food gives you its macros",
+        "Workout Generator: a workout made for you, with the weights to use",
         "Meal Planner + Cookbook",
         "Goal Architecture + Journal",
         "Everything in Builder",
@@ -127,7 +129,7 @@ export default function HomePage() {
       name: "Premium",
       price: "$649",
       badge: "Only 10 spots",
-      blurb: "All 12 planned apps, new apps for 2 years, and Dave sets it up for you.",
+      blurb: "All 13 planned apps, new apps for 2 years, and Dave sets it up for you.",
       features: [
         "Installed and set up for you",
         "The Campaign (12-week sprints) + Money Tracker, as each is finished",
@@ -138,6 +140,271 @@ export default function HomePage() {
       vip: true,
     },
   ];
+
+  // Pledge tiers in developer mode, monthly plans in consumer mode.
+  const pricing = (
+    <section id="pricing-section" className="max-w-7xl mx-auto px-4 md:px-6 py-12 font-mono">
+      {!isDev ? (
+        /* CONSUMER MODE: SaaS PRICING TIERS */
+        <div>
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/40 bg-amber-950/25 text-[10px] text-amber-300 uppercase tracking-widest font-bold mb-4">
+              <Tag className="w-3.5 h-3.5" /> Coming after the campaign
+            </div>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-white">VOID Online — Hosted Plans</h2>
+            <p className="text-zinc-400 mt-2 text-xs md:text-sm">
+              A fully-hosted, monthly version of VOID OS is planned for <strong className="text-amber-300">after the Kickstarter</strong>. These plans are a preview — they are <strong>not</strong> part of the current campaign, which delivers source code (see the Developer tab).
+            </p>
+
+            {/* +$10/mo AI Upgrade Toggle Card */}
+            <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-purple-950/40 to-cyan-950/40 border border-purple-500/40 flex items-center justify-between shadow-xl">
+              <div className="flex items-center gap-3 text-left">
+                <div className="p-2.5 rounded-xl bg-purple-500/20 text-void-cyan border border-purple-500/30">
+                  <Cpu className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm text-white flex items-center gap-1.5">
+                    Add AI Upgrade <span className="text-void-cyan">+$10.00 / mo</span>
+                  </h4>
+                  <p className="text-[10px] text-zinc-400">
+                    Uses server-side AI credits with dual bank tracking (Monthly Allowance + Top-Up Credits).
+                  </p>
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                checked={includeAiUpgrade}
+                onChange={(e) => setIncludeAiUpgrade(e.target.checked)}
+                className="w-5 h-5 rounded border-zinc-700 bg-black text-void-purple focus:ring-void-purple cursor-pointer"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Starter SaaS */}
+            <div className="bg-void-card/60 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between hover:border-purple-500/40 transition-all">
+              <div>
+                <span className="text-[10px] text-zinc-500 uppercase font-bold">VOID Online · Starter</span>
+                <h3 className="text-xl font-bold text-white mt-1">Starter Account</h3>
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="text-3xl font-black text-white">
+                    ${10 + (includeAiUpgrade ? 10 : 0)}
+                  </span>
+                  <span className="text-xs text-zinc-400">/ month</span>
+                </div>
+                {includeAiUpgrade && (
+                  <span className="inline-block mt-1 px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px]">
+                    +$10 AI Upgrade Included
+                  </span>
+                )}
+                <p className="mt-4 text-xs text-zinc-400 leading-relaxed">
+                  Access to any 3 modular apps + standard cloud sync backups.
+                </p>
+                <ul className="mt-6 space-y-3 text-xs text-zinc-300">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-void-purple" /> Any 3 Modular App Installs
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-void-purple" /> Standard Ops Dashboard
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-void-purple" /> Cloud Sync Backups
+                  </li>
+                </ul>
+              </div>
+              <button
+                onClick={goToLogin}
+                className="mt-8 w-full py-3 rounded-xl border border-zinc-800 hover:border-purple-500/40 text-center font-bold text-xs text-zinc-300 hover:text-white bg-black/40 min-h-[44px]"
+              >
+                Notify me at launch
+              </button>
+            </div>
+
+            {/* Pro Standard */}
+            <div className="bg-void-card/80 border border-purple-500/50 rounded-2xl p-6 flex flex-col justify-between relative shadow-xl glow-purple">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-void-purple text-white text-[9px] font-bold uppercase tracking-wider">
+                MOST POPULAR
+              </span>
+              <div>
+                <span className="text-[10px] text-purple-400 uppercase font-bold">VOID Online · Standard</span>
+                <h3 className="text-xl font-bold text-white mt-1">Pro Standard</h3>
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="text-3xl font-black text-white">
+                    ${15 + (includeAiUpgrade ? 10 : 0)}
+                  </span>
+                  <span className="text-xs text-zinc-400">/ month</span>
+                </div>
+                {includeAiUpgrade && (
+                  <span className="inline-block mt-1 px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px]">
+                    +$10 AI Upgrade Included
+                  </span>
+                )}
+                <p className="mt-4 text-xs text-zinc-400 leading-relaxed">
+                  Access to 10 modular apps + priority cloud performance.
+                </p>
+                <ul className="mt-6 space-y-3 text-xs text-zinc-300">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-void-purple" /> 10 Modular App Installs
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-void-purple" /> Priority Sync Engine
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-void-purple" /> Full Battle Board Access
+                  </li>
+                </ul>
+              </div>
+              <button
+                onClick={goToLogin}
+                className="mt-8 w-full py-3 rounded-xl bg-gradient-to-r from-void-purple to-void-blue text-white font-bold text-xs glow-purple min-h-[44px]"
+              >
+                Notify me at launch
+              </button>
+            </div>
+
+            {/* All Access */}
+            <div className="bg-void-card/60 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-500/40 transition-all">
+              <div>
+                <span className="text-[10px] text-zinc-500 uppercase font-bold">VOID Online · All-Access</span>
+                <h3 className="text-xl font-bold text-white mt-1">All-Access VIP</h3>
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="text-3xl font-black text-white">
+                    ${25 + (includeAiUpgrade ? 10 : 0)}
+                  </span>
+                  <span className="text-xs text-zinc-400">/ month</span>
+                </div>
+                {includeAiUpgrade && (
+                  <span className="inline-block mt-1 px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px]">
+                    +$10 AI Upgrade Included
+                  </span>
+                )}
+                <p className="mt-4 text-xs text-zinc-400 leading-relaxed">
+                  Unlocks every app in the VOID OS ecosystem + VIP community chat.
+                </p>
+                <ul className="mt-6 space-y-3 text-xs text-zinc-300">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-void-cyan" /> Unlimited Ecosystem Apps
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-void-cyan" /> VIP Community Chat Room
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-void-cyan" /> Executive Analytics Dashboard
+                  </li>
+                </ul>
+              </div>
+              <button
+                onClick={goToLogin}
+                className="mt-8 w-full py-3 rounded-xl border border-zinc-800 hover:border-cyan-500/40 text-center font-bold text-xs text-zinc-300 hover:text-white bg-black/40 min-h-[44px]"
+              >
+                Notify me at launch
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* DEVELOPER MODE: KICKSTARTER PLEDGE TIERS */
+        <div>
+          <div className="text-center max-w-2xl mx-auto mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-void-cyan/50 bg-cyan-950/25 text-[10px] text-void-cyan uppercase tracking-widest font-bold mb-4">
+              <span className="w-2 h-2 rounded-full bg-void-cyan animate-ping" /> Kickstarter Campaign
+            </div>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-white">Kickstarter Pledge Tiers</h2>
+            <p className="text-zinc-400 mt-2 text-xs md:text-sm">
+              Back VOID OS on Kickstarter. Every tier is a one-time pledge, with no subscription. From Early Bird up, you get the software to install on your own hosting and keep.
+            </p>
+          </div>
+
+          {/* Prominent Kickstarter banner */}
+          <a
+            href={KICKSTARTER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-8 px-6 py-4 rounded-2xl bg-gradient-to-r from-void-blue/20 to-void-cyan/10 border border-void-cyan/40 hover:border-void-cyan transition-all"
+          >
+            <span className="text-sm font-bold text-white text-center sm:text-left">
+              🚀 Pledges are made on Kickstarter — pick a tier below, then back it on the campaign page.
+            </span>
+            <span className="flex-shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-void-blue to-void-cyan text-white font-bold text-xs glow-blue flex items-center gap-1.5">
+              Back on Kickstarter <ArrowRight className="w-4 h-4" />
+            </span>
+          </a>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-4">
+            {devPacks.map((pack) => (
+              <div
+                key={pack.name}
+                className={`rounded-2xl p-6 flex flex-col justify-between relative transition-all ${
+                  pack.vip
+                    ? "bg-gradient-to-br from-amber-950/30 via-void-card/80 to-black border border-amber-500/50 shadow-xl"
+                    : pack.highlight
+                    ? "bg-void-card/80 border border-blue-500/50 shadow-xl glow-blue"
+                    : "bg-void-card/60 border border-zinc-800 hover:border-blue-500/40"
+                }`}
+              >
+                {pack.highlight && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-void-blue text-white text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
+                    {pack.badge}
+                  </span>
+                )}
+                {pack.vip && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-500 text-black text-[9px] font-black uppercase tracking-wider whitespace-nowrap">
+                    {pack.badge}
+                  </span>
+                )}
+                <div>
+                  <span className={`text-[10px] uppercase font-bold ${pack.vip ? "text-amber-400" : "text-blue-400"}`}>
+                    {pack.tag}
+                  </span>
+                  <h3 className="text-xl font-bold text-white mt-1 flex items-center gap-1.5">
+                    {pack.vip && <Crown className="w-4 h-4 text-amber-400" />}
+                    {pack.name}
+                  </h3>
+
+                  <div className="mt-4 flex items-baseline gap-2">
+                    <span className="text-3xl font-black text-white">{pack.price}</span>
+                    <span className="text-[10px] text-zinc-500">one-time</span>
+                  </div>
+
+                  <p className="mt-4 text-xs text-zinc-400 leading-relaxed">{pack.blurb}</p>
+
+                  <ul className="mt-6 space-y-3 text-xs text-zinc-300">
+                    {pack.features.map((f) => (
+                      <li key={f} className="flex items-center gap-2">
+                        {pack.vip ? (
+                          <ShieldCheck className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                        ) : (
+                          <Boxes className="w-4 h-4 text-void-blue flex-shrink-0" />
+                        )}
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <a
+                  href={KICKSTARTER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-8 w-full py-3 rounded-xl font-bold text-xs min-h-[44px] transition-all flex items-center justify-center gap-1.5 ${
+                    pack.vip
+                      ? "bg-amber-500 hover:bg-amber-400 text-black"
+                      : pack.highlight
+                      ? "bg-gradient-to-r from-void-blue to-void-cyan text-white glow-blue"
+                      : "border border-zinc-800 hover:border-blue-500/40 text-zinc-300 hover:text-white bg-black/40"
+                  }`}
+                >
+                  {`Pledge ${pack.price}`}
+                </a>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-[11px] text-zinc-500 font-mono">
+            Each tier includes everything in the tiers below it. AI features use your own AI key (BYOK). Hosting is not included.
+          </p>
+        </div>
+      )}
+    </section>
+  );
 
   return (
     <div className="min-h-screen flex flex-col font-sans selection:bg-void-purple selection:text-white">
@@ -213,15 +480,19 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* AI CREDIT WIDGET DISPLAY (FOR LOGGED IN USERS) */}
-        {user && (
+        {/* DEVELOPER MODE: the pledge tiers first, then what VOID OS looks like */}
+        {isDev && pricing}
+        {isDev && <Showcase />}
+
+        {/* AI CREDIT WIDGET (CONSUMER MODE, SIGNED IN): self-hosted buyers use their own AI key */}
+        {user && !isDev && (
           <section className="max-w-7xl mx-auto px-4 md:px-6 py-4">
             <AiCreditWidget user={user} />
           </section>
         )}
 
-        {/* VOID ONLINE WAITLIST (CONSUMER MODE) */}
-        {!isDev && <Waitlist />}
+        {/* WAITLIST: one list and one count, worded for each mode */}
+        <Waitlist developer={isDev} />
 
         {/* CONSUMER-EXCLUSIVE VALUE GRID */}
         {!isDev && (
@@ -378,272 +649,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* PRICING SECTION (CONSUMER VS DEVELOPER MODES) */}
-        <section id="pricing-section" className="max-w-7xl mx-auto px-4 md:px-6 py-12 font-mono">
-          {!isDev ? (
-            /* CONSUMER MODE: SaaS PRICING TIERS */
-            <div>
-              <div className="text-center max-w-2xl mx-auto mb-8">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/40 bg-amber-950/25 text-[10px] text-amber-300 uppercase tracking-widest font-bold mb-4">
-                  <Tag className="w-3.5 h-3.5" /> Coming after the campaign
-                </div>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-white">VOID Online — Hosted Plans</h2>
-                <p className="text-zinc-400 mt-2 text-xs md:text-sm">
-                  A fully-hosted, monthly version of VOID OS is planned for <strong className="text-amber-300">after the Kickstarter</strong>. These plans are a preview — they are <strong>not</strong> part of the current campaign, which delivers source code (see the Developer tab).
-                </p>
-
-                {/* +$10/mo AI Upgrade Toggle Card */}
-                <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-purple-950/40 to-cyan-950/40 border border-purple-500/40 flex items-center justify-between shadow-xl">
-                  <div className="flex items-center gap-3 text-left">
-                    <div className="p-2.5 rounded-xl bg-purple-500/20 text-void-cyan border border-purple-500/30">
-                      <Cpu className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-white flex items-center gap-1.5">
-                        Add AI Upgrade <span className="text-void-cyan">+$10.00 / mo</span>
-                      </h4>
-                      <p className="text-[10px] text-zinc-400">
-                        Uses server-side AI credits with dual bank tracking (Monthly Allowance + Top-Up Credits).
-                      </p>
-                    </div>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={includeAiUpgrade}
-                    onChange={(e) => setIncludeAiUpgrade(e.target.checked)}
-                    className="w-5 h-5 rounded border-zinc-700 bg-black text-void-purple focus:ring-void-purple cursor-pointer"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {/* Starter SaaS */}
-                <div className="bg-void-card/60 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between hover:border-purple-500/40 transition-all">
-                  <div>
-                    <span className="text-[10px] text-zinc-500 uppercase font-bold">VOID Online · Starter</span>
-                    <h3 className="text-xl font-bold text-white mt-1">Starter Account</h3>
-                    <div className="mt-4 flex items-baseline gap-1">
-                      <span className="text-3xl font-black text-white">
-                        ${10 + (includeAiUpgrade ? 10 : 0)}
-                      </span>
-                      <span className="text-xs text-zinc-400">/ month</span>
-                    </div>
-                    {includeAiUpgrade && (
-                      <span className="inline-block mt-1 px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px]">
-                        +$10 AI Upgrade Included
-                      </span>
-                    )}
-                    <p className="mt-4 text-xs text-zinc-400 leading-relaxed">
-                      Access to any 3 modular apps + standard cloud sync backups.
-                    </p>
-                    <ul className="mt-6 space-y-3 text-xs text-zinc-300">
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-void-purple" /> Any 3 Modular App Installs
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-void-purple" /> Standard Ops Dashboard
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-void-purple" /> Cloud Sync Backups
-                      </li>
-                    </ul>
-                  </div>
-                  <button
-                    onClick={goToLogin}
-                    className="mt-8 w-full py-3 rounded-xl border border-zinc-800 hover:border-purple-500/40 text-center font-bold text-xs text-zinc-300 hover:text-white bg-black/40 min-h-[44px]"
-                  >
-                    Notify me at launch
-                  </button>
-                </div>
-
-                {/* Pro Standard */}
-                <div className="bg-void-card/80 border border-purple-500/50 rounded-2xl p-6 flex flex-col justify-between relative shadow-xl glow-purple">
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-void-purple text-white text-[9px] font-bold uppercase tracking-wider">
-                    MOST POPULAR
-                  </span>
-                  <div>
-                    <span className="text-[10px] text-purple-400 uppercase font-bold">VOID Online · Standard</span>
-                    <h3 className="text-xl font-bold text-white mt-1">Pro Standard</h3>
-                    <div className="mt-4 flex items-baseline gap-1">
-                      <span className="text-3xl font-black text-white">
-                        ${15 + (includeAiUpgrade ? 10 : 0)}
-                      </span>
-                      <span className="text-xs text-zinc-400">/ month</span>
-                    </div>
-                    {includeAiUpgrade && (
-                      <span className="inline-block mt-1 px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px]">
-                        +$10 AI Upgrade Included
-                      </span>
-                    )}
-                    <p className="mt-4 text-xs text-zinc-400 leading-relaxed">
-                      Access to 10 modular apps + priority cloud performance.
-                    </p>
-                    <ul className="mt-6 space-y-3 text-xs text-zinc-300">
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-void-purple" /> 10 Modular App Installs
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-void-purple" /> Priority Sync Engine
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-void-purple" /> Full Battle Board Access
-                      </li>
-                    </ul>
-                  </div>
-                  <button
-                    onClick={goToLogin}
-                    className="mt-8 w-full py-3 rounded-xl bg-gradient-to-r from-void-purple to-void-blue text-white font-bold text-xs glow-purple min-h-[44px]"
-                  >
-                    Notify me at launch
-                  </button>
-                </div>
-
-                {/* All Access */}
-                <div className="bg-void-card/60 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-500/40 transition-all">
-                  <div>
-                    <span className="text-[10px] text-zinc-500 uppercase font-bold">VOID Online · All-Access</span>
-                    <h3 className="text-xl font-bold text-white mt-1">All-Access VIP</h3>
-                    <div className="mt-4 flex items-baseline gap-1">
-                      <span className="text-3xl font-black text-white">
-                        ${25 + (includeAiUpgrade ? 10 : 0)}
-                      </span>
-                      <span className="text-xs text-zinc-400">/ month</span>
-                    </div>
-                    {includeAiUpgrade && (
-                      <span className="inline-block mt-1 px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px]">
-                        +$10 AI Upgrade Included
-                      </span>
-                    )}
-                    <p className="mt-4 text-xs text-zinc-400 leading-relaxed">
-                      Unlocks every app in the VOID OS ecosystem + VIP community chat.
-                    </p>
-                    <ul className="mt-6 space-y-3 text-xs text-zinc-300">
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-void-cyan" /> Unlimited Ecosystem Apps
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-void-cyan" /> VIP Community Chat Room
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-void-cyan" /> Executive Analytics Dashboard
-                      </li>
-                    </ul>
-                  </div>
-                  <button
-                    onClick={goToLogin}
-                    className="mt-8 w-full py-3 rounded-xl border border-zinc-800 hover:border-cyan-500/40 text-center font-bold text-xs text-zinc-300 hover:text-white bg-black/40 min-h-[44px]"
-                  >
-                    Notify me at launch
-                  </button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* DEVELOPER MODE: KICKSTARTER PLEDGE TIERS */
-            <div>
-              <div className="text-center max-w-2xl mx-auto mb-6">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-void-cyan/50 bg-cyan-950/25 text-[10px] text-void-cyan uppercase tracking-widest font-bold mb-4">
-                  <span className="w-2 h-2 rounded-full bg-void-cyan animate-ping" /> Kickstarter Campaign
-                </div>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-white">Kickstarter Pledge Tiers</h2>
-                <p className="text-zinc-400 mt-2 text-xs md:text-sm">
-                  Back VOID OS on Kickstarter. Every tier is a one-time pledge, with no subscription. From Early Bird up, you get the software to install on your own hosting and keep.
-                </p>
-              </div>
-
-              {/* Prominent Kickstarter banner */}
-              <a
-                href={KICKSTARTER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-8 px-6 py-4 rounded-2xl bg-gradient-to-r from-void-blue/20 to-void-cyan/10 border border-void-cyan/40 hover:border-void-cyan transition-all"
-              >
-                <span className="text-sm font-bold text-white text-center sm:text-left">
-                  🚀 Pledges are made on Kickstarter — pick a tier below, then back it on the campaign page.
-                </span>
-                <span className="flex-shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-void-blue to-void-cyan text-white font-bold text-xs glow-blue flex items-center gap-1.5">
-                  Back on Kickstarter <ArrowRight className="w-4 h-4" />
-                </span>
-              </a>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-4">
-                {devPacks.map((pack) => (
-                  <div
-                    key={pack.name}
-                    className={`rounded-2xl p-6 flex flex-col justify-between relative transition-all ${
-                      pack.vip
-                        ? "bg-gradient-to-br from-amber-950/30 via-void-card/80 to-black border border-amber-500/50 shadow-xl"
-                        : pack.highlight
-                        ? "bg-void-card/80 border border-blue-500/50 shadow-xl glow-blue"
-                        : "bg-void-card/60 border border-zinc-800 hover:border-blue-500/40"
-                    }`}
-                  >
-                    {pack.highlight && (
-                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-void-blue text-white text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
-                        {pack.badge}
-                      </span>
-                    )}
-                    {pack.vip && (
-                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-500 text-black text-[9px] font-black uppercase tracking-wider whitespace-nowrap">
-                        {pack.badge}
-                      </span>
-                    )}
-                    <div>
-                      <span className={`text-[10px] uppercase font-bold ${pack.vip ? "text-amber-400" : "text-blue-400"}`}>
-                        {pack.tag}
-                      </span>
-                      <h3 className="text-xl font-bold text-white mt-1 flex items-center gap-1.5">
-                        {pack.vip && <Crown className="w-4 h-4 text-amber-400" />}
-                        {pack.name}
-                      </h3>
-
-                      <div className="mt-4 flex items-baseline gap-2">
-                        <span className="text-3xl font-black text-white">{pack.price}</span>
-                        <span className="text-[10px] text-zinc-500">one-time</span>
-                      </div>
-
-                      <p className="mt-4 text-xs text-zinc-400 leading-relaxed">{pack.blurb}</p>
-
-                      <ul className="mt-6 space-y-3 text-xs text-zinc-300">
-                        {pack.features.map((f) => (
-                          <li key={f} className="flex items-center gap-2">
-                            {pack.vip ? (
-                              <ShieldCheck className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                            ) : (
-                              <Boxes className="w-4 h-4 text-void-blue flex-shrink-0" />
-                            )}
-                            {f}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <a
-                      href={KICKSTARTER_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`mt-8 w-full py-3 rounded-xl font-bold text-xs min-h-[44px] transition-all flex items-center justify-center gap-1.5 ${
-                        pack.vip
-                          ? "bg-amber-500 hover:bg-amber-400 text-black"
-                          : pack.highlight
-                          ? "bg-gradient-to-r from-void-blue to-void-cyan text-white glow-blue"
-                          : "border border-zinc-800 hover:border-blue-500/40 text-zinc-300 hover:text-white bg-black/40"
-                      }`}
-                    >
-                      {`Pledge ${pack.price}`}
-                    </a>
-                  </div>
-                ))}
-              </div>
-              <p className="text-center text-[11px] text-zinc-500 font-mono">
-                Each tier includes everything in the tiers below it. AI features use your own AI key (BYOK). Hosting is not included.
-              </p>
-            </div>
-          )}
-        </section>
+        {/* VOID ONLINE PLANS (CONSUMER MODE). In developer mode the pledge tiers are at the top. */}
+        {!isDev && pricing}
       </main>
 
       {/* Floating Public Gideon Assistant */}
-      <VisitorAiChatbot />
+      <VisitorAiChatbot developer={isDev} />
 
       {/* Footer */}
       <footer className="border-t border-zinc-800/80 py-8 px-4 font-mono text-center text-xs text-zinc-500 bg-black/40">
