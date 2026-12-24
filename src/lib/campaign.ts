@@ -4,7 +4,7 @@ export const CAMPAIGN_TIERS = [
   { name: "Fan", price: 25, tag: "Supporter", features: ["Unlisted build videos", "Watch-the-Dev Portal"], note: "Follow the build; no software included." },
   { name: "Early Bird", price: 149, tag: "Limited proposal", features: ["VOID OS Core: dashboard, Brain Dump, Gideon, life areas and XP", "Daily Ops, Field Base, Battle Board, Word & Spirit and Daily Brief", "Bonus exercise library and Fan access"], note: "Proposed early-backer software tier. Limited availability to be confirmed." },
   { name: "Builder", price: 199, tag: "First version", features: ["Same software bundle as Early Bird", "Bonus exercise library", "Fan access"], note: "The proposed standard software tier." },
-  { name: "Full", price: 299, tag: "Expanded roadmap", features: ["Everything in Builder", "Nutrition Tracker and Workout Generator as finished", "Meal Planner, Cookbook, Goal Architecture and Journal as finished"], note: "Adds six planned apps as they are completed." },
+  { name: "Full", price: 299, tag: "Expanded roadmap", features: ["Everything in Builder", "Nutrition Tracker and Workout Generator as finished", "Meal Planner, Cookbook, Goal Architecture, Journal and Sermon Library as finished"], note: "Adds seven planned apps as they are completed." },
   { name: "Premium", price: 649, tag: "Expanded roadmap", features: ["Everything in Full", "The Campaign (12-week planner) and Money Tracker as finished", "New app releases for two years and setup assistance"], note: "A higher-tier proposal. Scope, delivery and availability to be confirmed." },
 ] as const;
 

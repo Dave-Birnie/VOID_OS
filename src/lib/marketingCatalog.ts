@@ -19,7 +19,7 @@ export interface ProductFeature {
 export const PILLARS = [
   { name: "Execute", subtitle: "Turn intentions into actions", description: "A personal task list and a work board, connected without being mixed together.", apps: ["daily-ops", "field-base"] },
   { name: "Grow", subtitle: "Make goals measurable", description: "See XP and progress today; connect longer-term goals as the roadmap grows.", apps: ["dashboard", "the-campaign"] },
-  { name: "Faith", subtitle: "Make space for what matters", description: "Scripture memory, prayer and reflection, with tools you choose to use.", apps: ["word-and-spirit", "daily-brief"] },
+  { name: "Faith", subtitle: "Make space for what matters", description: "Scripture memory, prayer and reflection, with tools you choose to use.", apps: ["word-and-spirit", "daily-brief", "sermon-library"] },
   { name: "Focus", subtitle: "Clear your mental clutter", description: "Capture the thoughts competing for attention and choose what to act on next.", apps: ["brain-dump", "gideon"] },
   { name: "Health", subtitle: "Build sustainable habits", description: "Small wins, practical movement and a weekly board designed around consistency.", apps: ["battle-board", "exercise-db"] },
 ] as const;
@@ -119,6 +119,12 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
     description: "A planned space for keeping personal reflections and notes, separate from the tasks and projects you work through each day.",
     highlights: ["Write and revisit personal reflections.", "Capture ideas or notes without turning everything into a task.", "Build a small, repeatable reflection habit."],
     connects: ["brain-dump", "goal-architecture"],
+  },
+  {
+    slug: "sermon-library", name: "Sermon Library", label: "Remember what you heard on Sunday", pillar: "Faith", status: "Roadmap preview", ai: "AI optional",
+    description: "A planned home for the sermons you hear: the main points, the Bible passages, and what you want to do about them this week.",
+    highlights: ["Write your own notes, or paste them in.", "Planned AI-assisted notes from a public YouTube link, with your own Gemini key.", "Turn a message into one or two things to do this week."],
+    connects: ["word-and-spirit", "daily-brief", "dashboard"],
   },
   {
     slug: "the-campaign", name: "The Campaign", label: "A 12-week goal planner", pillar: "Grow", status: "Roadmap preview", ai: "AI optional",
