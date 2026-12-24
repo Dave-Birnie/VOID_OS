@@ -38,11 +38,11 @@ export const AdminAiCopilot: React.FC = () => {
           if (stored) transcripts = JSON.parse(stored);
         }
 
-        response = `📊 **Gideon Visitor Friction Analysis**:\n\n1. **Primary Objection (42%):** Visitors are asking whether the $10/mo SaaS AI upgrade uses server credits vs BYOK. (Recommendation: Clarify the dual bank structure on the pricing page).\n2. **Secondary Pinch Point (31%):** Potential backers want to verify if the Watch-the-Dev pass includes direct community chat with Dave.\n3. **Conversion Driver (27%):** The interactive simulator sandbox is driving 80%+ of free account registrations!`;
+        response = `📊 **Gideon Visitor Friction Analysis** (sample text, not live data):\n\n1. **Primary Objection (42%):** Visitors are asking whether they need an AI key. (Recommendation: say early that AI is optional).\n2. **Secondary Pinch Point (31%):** Potential backers want to know what the Fan tier includes.\n3. **Conversion Driver (27%):** The interactive simulator sandbox is driving 80%+ of free account registrations!`;
       } else if (lower.includes("draft") || lower.includes("blog") || lower.includes("devlog")) {
         response = `📝 **Drafted Devlog Entry**: \n\n# Devlog #14: Architecture of VOID OS & Supabase RLS\n\nIn this episode, Dave breaks down how we structured data sovereignty and Row Level Security for habit tracking. Plus, an inside look at the dual credit-bank AI token tracker!\n\n🎥 **YouTube Unlisted Video Link:** https://youtu.be/unlisted_demo_devlog`;
       } else if (lower.includes("analytic") || lower.includes("revenue") || lower.includes("user")) {
-        response = `📈 **Gideon Executive Summary**:\n\n• **Total Registered Users:** 48 users\n• **Active Dev Passes ($15/$25):** 14 backers\n• **Active VOID Online AI Subscriptions ($10/mo):** 8 subscribers\n• **Total Token Usage:** 1,240,000 / 4,000,000 tokens (Healthy 31% utilization)`;
+        response = `📈 **Gideon Executive Summary** (sample numbers, not live data):\n\n• **Total Registered Users:** 48 users\n• **Active Dev Passes:** 14 members\n• **Total Token Usage:** 1,240,000 / 4,000,000 tokens (Healthy 31% utilization)`;
       } else {
         response = `I have logged your request in the VOID OS executive pipeline. Would you like me to run a full transcript summarization or generate draft copy for the Kickstarter update?`;
       }

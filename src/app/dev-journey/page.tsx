@@ -6,11 +6,9 @@ import { VisitorAiChatbot } from "@/components/VisitorAiChatbot";
 import type { DevlogEntry } from "@/lib/supabase/client";
 import { Video, Lock, Unlock, ArrowLeft } from "lucide-react";
 
-// Where the "unlock" CTA sends members to back the campaign. Payment happens on
-// Kickstarter; an admin then grants the Dev Pass from the admin dashboard.
-import { kickstarterUrl } from "@/lib/campaign";
-
-const KICKSTARTER_URL = kickstarterUrl() || "/kickstarter";
+// The portal opens with a Dev Pass: ten friends who join earn one, and an admin
+// can grant one. It is not a Kickstarter reward.
+const UNLOCK_URL = "/dashboard#unlock-path";
 
 export default async function DevJourneyPage() {
   // Middleware guarantees a signed-in user reaches this page.
@@ -50,14 +48,12 @@ export default async function DevJourneyPage() {
                 <Unlock className="w-4 h-4 text-emerald-400" /> Pass Unlocked
               </span>
             ) : (
-              <a
-                href={KICKSTARTER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={UNLOCK_URL}
                 className="px-5 py-2.5 rounded-full bg-gradient-to-r from-void-purple to-void-blue text-white font-bold text-xs glow-purple hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
               >
-                <Lock className="w-4 h-4" /> View campaign and proposed rewards
-              </a>
+                <Lock className="w-4 h-4" /> How to get a Dev Pass
+              </Link>
             )}
           </div>
         </div>
@@ -93,16 +89,14 @@ export default async function DevJourneyPage() {
                     </div>
                     <h3 className="text-lg font-bold text-white">Devlog Locked</h3>
                     <p className="text-xs text-zinc-400 max-w-md mt-1 mb-4">
-                      The proposed Watch-the-Dev reward includes access to build videos and engineering write-ups. See the campaign page for final terms and availability. Current pass holders keep their account access.
+                      This opens with a Dev Pass, which you earn when ten friends join with your link. It isn&apos;t a Kickstarter reward: backers get their own updates, private app walkthrough videos and feature previews. Current pass holders keep their access.
                     </p>
-                    <a
-                      href={KICKSTARTER_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href="/kickstarter"
                       className="px-6 py-3 rounded-xl bg-void-purple hover:bg-purple-600 text-white font-bold text-xs glow-purple transition-all"
                     >
-                      View campaign details
-                    </a>
+                      See the campaign
+                    </Link>
                   </div>
                 )}
               </div>
@@ -114,7 +108,7 @@ export default async function DevJourneyPage() {
                 </div>
               ) : (
                 <p className="text-xs text-zinc-500 italic">
-                  The full written deep-dive unlocks with the Builder Pass.
+                  The full write-up opens with a Dev Pass.
                 </p>
               )}
             </article>

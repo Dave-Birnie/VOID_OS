@@ -13,7 +13,10 @@ function importTs(file) {
   return result.exports;
 }
 const { PRODUCT_FEATURES, PRODUCT_STATUS_ORDER, ROADMAP_STAGES, PILLARS, getProductFeature } = importTs("src/lib/marketingCatalog.ts");
-const { CAMPAIGN_TIERS, CAMPAIGN_FAQ, kickstarterUrl } = importTs("src/lib/campaign.ts");
+const { ALL_APPS, CAMPAIGN_FAQ, CAMPAIGN_GOAL, CAMPAIGN_TIERS, FAN_ANSWER, FIRST_LAUNCH, NEXT_APPS, kickstarterUrl, money, tierPrice } = importTs("src/lib/campaign.ts");
+const sources = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? sources(path.join(dir, e.name)) : /\.tsx?$/.test(e.name) ? [path.join(dir, e.name)] : []);
+/** Everything the site says, without the articles and two components that no page uses. */
+const SITE = sources("src").filter((f) => !f.includes(path.join("content", "articles")) && !/(ModeSelect|AiCreditWidget)\.tsx$/.test(f));
 test("Directory has unique, internally connected feature pages", () => {
   const ids = PRODUCT_FEATURES.map(f => f.slug);
   assert.equal(new Set(ids).size, ids.length);
@@ -35,7 +38,8 @@ test("Directory has unique, internally connected feature pages", () => {
   for (const pillar of PILLARS) for (const slug of pillar.apps) assert.ok(getProductFeature(slug));
 });
 test("Only established proposal prices, no checkout fallback or hosted upsell", () => {
-  assert.deepEqual(CAMPAIGN_TIERS.map(t => t.price), [25,149,199,299,499,799]);
+  assert.deepEqual(CAMPAIGN_TIERS.map(t => t.price), [5,129,199,299,499,799]);
+  assert.equal(CAMPAIGN_GOAL, 1500);
   const previous = process.env.NEXT_PUBLIC_KICKSTARTER_URL;
   try {
     for (const url of ["", "#", "http://kickstarter.com", "https://kickstarter.com.example.invalid"]) {
@@ -53,3 +57,40 @@ test("Only established proposal prices, no checkout fallback or hosted upsell", 
   assert.doesNotMatch(text, /VOID Online|AI Upgrade|\$10\/mo/);
 });
 
+const tier = (name) => CAMPAIGN_TIERS.find((t) => t.name === name);
+const words = (t) => [t.tag, t.when, t.note, ...t.features].join(" ");
+test("Prices are in Canadian dollars wherever the site shows one", () => {
+  assert.equal(money(5), "CA$5");
+  assert.equal(money(CAMPAIGN_GOAL), "CA$1,500");
+  assert.equal(tierPrice("Early Bird"), "Early Bird CA$129");
+  for (const file of SITE) {
+    const text = fs.readFileSync(file, "utf8");
+    // A price typed into a page instead of coming from campaign.ts is how two pages start to disagree.
+    assert.doesNotMatch(text, /(?<!CA)\$(\d{2,}|5\b)/, file);
+    if (!file.endsWith("campaign.ts")) assert.doesNotMatch(text, /CA\$(5|129|149|199|299|499|799)\b/, file);
+  }
+});
+test("The Fan tier is updates, walkthroughs and previews, and no tier sells the portal", () => {
+  assert.deepEqual([...tier("Fan").features], ["Backer-only Kickstarter updates", "Exclusive private app walkthrough videos", "Feature previews"]);
+  assert.match(tier("Fan").note, /no software license, no hosted access and no Watch-the-Dev Portal/);
+  assert.match(FAN_ANSWER, /^For CA\$5 .*backer-only Kickstarter updates, exclusive private app walkthrough videos and feature previews/);
+  for (const t of CAMPAIGN_TIERS) assert.doesNotMatch(t.features.join(" "), /watch-the-dev|portal|dev pass|devlog|fan access|hosted/i, t.name);
+  for (const name of ["Early Bird", "Builder"]) assert.match(words(tier(name)), /Fan benefits/, name);
+  for (const file of SITE.filter((f) => !/(dev-journey|admin|DevlogPublisher|campaign\.ts)/.test(f))) assert.doesNotMatch(fs.readFileSync(file, "utf8"), /Watch-the-Dev|Builder Pass/i, file);
+});
+test("Early Bird is Builder's software for CA$70 less, and ten people can have it", () => {
+  assert.match(words(tier("Early Bird")), /Only 10 spots/);
+  assert.match(tier("Early Bird").note, /same first-release software as the CA\$199 Builder tier\. You save CA\$70\./);
+  assert.match(words(tier("Builder")), /Same software bundle as Early Bird/);
+  assert.equal(tier("Early Bird").when, tier("Builder").when);
+});
+test("Dates are goals, start with the funding, and nothing is called finished", () => {
+  assert.equal(FIRST_LAUNCH, "end of February 2027");
+  assert.equal(ALL_APPS, "end of July 2027");
+  assert.match(NEXT_APPS, /If the campaign is funded, version one is planned for the end of February 2027/);
+  assert.match(tier("Builder").when, /^Goal: end of February 2027, if funded$/);
+  const answers = CAMPAIGN_FAQ.map((f) => f.answer).join(" ");
+  for (const said of [/two years of updates/, /AI is optional/, /no monthly VOID OS plan/, /still being tested/, /If the campaign is funded/]) assert.match(answers, said);
+  const known = /(end of February|end of July|March to May|June and July|[Ee]xpected in) 2027/g;
+  for (const file of SITE) assert.doesNotMatch(fs.readFileSync(file, "utf8").replace(known, ""), /\b2027\b(?!-)/, file);
+});

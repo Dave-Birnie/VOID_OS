@@ -7,9 +7,10 @@ export const siteConfig = {
   shortName: "VOID OS",
   tagline: "Level Up in Real Life",
   description:
-    "VOID OS is a gamified Life OS for productivity, goals, faith, focus and health. Explore the self-hosted Kickstarter prelaunch, connected apps, shared XP, customizable dashboard and optional bring-your-own-key AI.",
+    "VOID OS is a self-hosted, gamified Life OS for your tasks, goals, faith, focus and health. Buy it once, run it on your own hosting and get two years of updates. AI is optional.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.voidos.io").replace(/\/$/, ""),
-  ogImage: "/og-image.png",
+  // Raise the number when the picture changes: sites that show shared links keep the old one by address.
+  ogImage: "/og-image.png?v=2",
   locale: "en_CA",
   keywords: [
     "VOID OS",

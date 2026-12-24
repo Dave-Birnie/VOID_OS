@@ -16,9 +16,9 @@ function gideonReply(input: string): string {
   if (/life stat|stat|level/.test(q))
     return "Life Stats track six areas — Spiritual, Love, Work, Focus, Mind, Strength. They level up as you use the apps that feed each one.";
   if (/journey|devlog|video|watch/.test(q))
-    return "Watch the Journey holds the devlogs and videos. It unlocks with the Watch-the-Dev pass (via the Kickstarter).";
+    return "Watch the Journey holds the devlogs and videos. It opens with a Dev Pass, which you earn when ten friends join with your link.";
   if (/chat|dev|dave/.test(q))
-    return "Chat with Dev is your private line to the founder — it unlocks with the Watch-the-Dev pass.";
+    return "Chat with Dev is your private line to the founder — it opens with a Dev Pass, which you earn when ten friends join with your link.";
   if (/hi|hello|hey|sup/.test(q))
     return "Hey — I'm Gideon, your VOID OS assistant. Ask me about your apps, the store, Life Stats, or rearranging your dashboard.";
   return "I'm still learning — full AI (bring-your-own-key) is coming soon. For now I can point you around the dashboard: apps, the store, Life Stats, and the Edit Layout tools.";

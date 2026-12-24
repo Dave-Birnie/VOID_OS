@@ -47,7 +47,7 @@ export function ShoutoutDispatcher({ shoutouts }: { shoutouts: Shoutout[] }) {
         </div>
         <div>
           <label className="block text-zinc-400 mb-1 font-bold">Message</label>
-          <textarea value={message} onChange={(e) => setMessage(e.target.value)} required rows={3} placeholder="We just reached $375 toward our $750 goal..." className="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 text-white" />
+          <textarea value={message} onChange={(e) => setMessage(e.target.value)} required rows={3} placeholder="We just reached CA$750 of our CA$1,500 goal..." className="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 text-white" />
         </div>
         {status && (
           <div className={`p-3 rounded-xl flex items-center gap-2 border ${status.ok ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400" : "bg-red-500/10 border-red-500/30 text-red-400"}`}>

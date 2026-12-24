@@ -28,7 +28,7 @@ export default async function AdminMembersPage() {
           </h1>
         </div>
         <p className="text-xs text-zinc-400 mb-6">
-          Grant the Dev Pass to confirmed Kickstarter backers to unlock the Dev Journey portal, or manage admin access.
+          Grant the Dev Pass to open the Dev Journey portal for someone, or manage admin access. The pass is not a Kickstarter reward.
         </p>
         <MembersManager members={members} />
       </main>

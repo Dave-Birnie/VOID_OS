@@ -1,27 +1,43 @@
-// Current planning figures from the pre-existing marketing page. No checkout
-// or guaranteed reward availability until the official campaign is launched.
-/** When the first tier is planned to launch, and how the rest follows. Used wherever the site gives a date. */
+// The proposed Kickstarter figures. No checkout or guaranteed reward availability
+// until the official campaign is launched. Every price and date on the site comes from here.
+
+/** The campaign is in Canadian dollars. */
+export const money = (amount: number) => "CA$" + amount.toLocaleString("en-CA");
+export const CAMPAIGN_GOAL = 1500;
+/** When version one is planned if the campaign is funded, and how the rest follows. */
 export const FIRST_LAUNCH = "end of February 2027";
 /** When all 20 apps are planned to be out. */
 export const ALL_APPS = "end of July 2027";
-export const NEXT_APPS = "The apps come out in stages, not all at once. Our go-live goal for Early Bird and Builder is the end of February 2027. New apps follow every few weeks, with all 20 out by the end of July 2027.";
+export const NEXT_APPS = "The apps come out in stages, not all at once. If the campaign is funded, version one is planned for the end of February 2027. Newly tested apps follow every few weeks, and the goal is to have all 20 out by the end of July 2027.";
+
+/** What every tier gets, and all that the Fan tier gets. */
+const FAN = "backer-only Kickstarter updates, exclusive private app walkthrough videos and feature previews";
+const EARLY_BIRD_PRICE = 129, BUILDER_PRICE = 199;
+const VERSION_ONE = `Goal: ${FIRST_LAUNCH}, if funded`;
 
 export const CAMPAIGN_TIERS = [
-  { name: "Fan", when: "", price: 25, tag: "Supporter", features: ["Unlisted build videos", "Watch-the-Dev Portal"], note: "Follow the build; no software included." },
-  { name: "Early Bird", when: "Go-live goal: end of February 2027", price: 149, tag: "Only 10 spots", features: ["VOID OS Core: dashboard, Brain Dump, Gideon, life areas and XP", "Daily Ops, Field Base, Battle Board, Word & Spirit and Daily Brief", "Bonus exercise library and Fan access"], note: "The same software as Builder for $50 less. Limited to 10 backers, then Builder is the way in." },
-  { name: "Builder", when: "Go-live goal: end of February 2027", price: 199, tag: "First version", features: ["Same software bundle as Early Bird", "Bonus exercise library", "Fan access"], note: "The proposed standard software tier." },
-  { name: "Full", when: "Goal: 7 more apps, March to May 2027", price: 299, tag: "Expanded roadmap", features: ["Everything in Builder", "Nutrition Tracker and Workout Generator as finished", "Meal Planner, Cookbook, Goal Architecture, Journal and Sermon Library as finished"], note: "Everything in Builder, plus seven more planned apps." },
-  { name: "Complete", when: "Goal: all 20 apps by the end of July 2027", price: 499, tag: "Recommended", features: ["Everything in Full", "The Campaign (12-week planner), Money Tracker, Idea Generator, Brainstorm, Pomodoro Timer, Therapy Vault, Habit Forge and Second Brain as finished", "20 apps in all, plus the bonus exercise library"], note: "Every planned app, as it comes out." },
+  { name: "Fan", when: "", price: 5, tag: "Supporter", features: ["Backer-only Kickstarter updates", "Exclusive private app walkthrough videos", "Feature previews"], note: "Support the project. This tier has no software license, no hosted access and no Watch-the-Dev Portal." },
+  { name: "Early Bird", when: VERSION_ONE, price: EARLY_BIRD_PRICE, tag: "Only 10 spots", features: ["VOID OS Core: dashboard, Brain Dump, Gideon, life areas and XP", "Daily Ops, Field Base, Battle Board, Word & Spirit and Daily Brief", "Bonus exercise library", `The Fan benefits: ${FAN}`], note: `The same first-release software as the ${money(BUILDER_PRICE)} Builder tier. You save ${money(BUILDER_PRICE - EARLY_BIRD_PRICE)}. Limited to 10 backers, then Builder is the way in.` },
+  { name: "Builder", when: VERSION_ONE, price: BUILDER_PRICE, tag: "First version", features: ["Same software bundle as Early Bird", "Bonus exercise library", `The Fan benefits: ${FAN}`], note: "The proposed standard software tier." },
+  { name: "Full", when: "Goal: 7 more apps, March to May 2027", price: 299, tag: "Expanded roadmap", features: ["Everything in Builder", "Nutrition Tracker and Workout Generator, once they're tested", "Meal Planner, Cookbook, Goal Architecture, Journal and Sermon Library, once they're tested"], note: "Everything in Builder, plus seven more planned apps." },
+  { name: "Complete", when: `Goal: all 20 apps by the ${ALL_APPS}`, price: 499, tag: "Recommended", features: ["Everything in Full", "The Campaign (12-week planner), Money Tracker, Idea Generator, Brainstorm, Pomodoro Timer, Therapy Vault, Habit Forge and Second Brain, once they're tested", "20 apps in all, plus the bonus exercise library"], note: "Every planned app, as it comes out." },
   { name: "Premium", when: "Each new app before the other tiers", price: 799, tag: "Only 10 spots", features: ["Everything in Complete", "Early access to all apps", "A one-on-one setup call, with setup done for you", "Priority support", "New app releases for two years"], note: "The highest proposed tier, limited to 10 backers. Scope and delivery to be confirmed." },
 ] as const;
 
+const priceOf = (name: (typeof CAMPAIGN_TIERS)[number]["name"]) => money(CAMPAIGN_TIERS.find((t) => t.name === name)!.price);
+/** "Builder CA$199", for lists of tiers. */
+export const tierPrice = (name: (typeof CAMPAIGN_TIERS)[number]["name"]) => `${name} ${priceOf(name)}`;
+export const FAN_ANSWER = `For ${priceOf("Fan")} you support the project and get ${FAN}. It doesn't include a software license, hosted access or the Watch-the-Dev Portal.`;
+
 export const CAMPAIGN_FAQ = [
   { question: "How do I get VOID OS?", answer: "The first Kickstarter offering is planned as a ZIP of self-hostable software. You upload it to compatible PHP hosting, connect a MySQL or MariaDB database and follow the setup wizard. Join the waitlist for the release and campaign announcements." },
-  { question: "Do all the apps come out at once?", answer: "No. The Early Bird and Builder tiers come first, with a go-live goal of the end of February 2027. They have five apps plus the bonus exercise library. New apps then follow every few weeks: the seven Full apps from March to May, then the last eight in June and July. The goal is to have all 20 out by the end of July 2027. Premium backers are planned to get each app early. These dates are estimates, and the official campaign will have the final timing." },
-  { question: "Do I have to pay monthly for the self-hosted version?", answer: "No recurring VOID OS software subscription is planned for the Kickstarter software rewards. The proposed terms are a one-time purchase, ongoing use of the delivered version and two years of updates, with optional paid upgrades after that. Your own hosting and optional AI provider may charge separately." },
-  { question: "Do I need an AI key?", answer: "No AI key is required for ordinary non-AI workflows. Gideon's richer language features use your own supported provider key if you choose to enable them. Provider charges and data-handling terms apply." },
+  { question: "Are all the apps finished?", answer: "No. The apps run in test builds, and they're still being tested and fixed. The screens on this site come from those builds, with made-up data. Each app is released once it has been tested." },
+  { question: "Do all the apps come out at once?", answer: "No. If the campaign is funded, version one has a goal of the end of February 2027. It has the dashboard, five apps and the bonus exercise library, for Early Bird and Builder. Newly tested apps then follow every few weeks: the seven Full apps from March to May, then the last eight in June and July. The goal is to have all 20 out by the end of July 2027. Premium backers are planned to get each app early. These dates are estimates, and the official campaign will have the final timing." },
+  { question: "What does the Fan tier include?", answer: FAN_ANSWER + " Every higher tier gets these benefits too." },
+  { question: "Is there a monthly fee or a hosted plan?", answer: "No. VOID OS is self-hosted: you install it on your own hosting, and there is no monthly VOID OS plan. The proposed terms are a one-time purchase, ongoing use of the delivered version and two years of updates, with optional paid upgrades after that. Your own hosting and optional AI provider may charge separately." },
+  { question: "Do I need an AI key?", answer: "No. AI is optional, and ordinary non-AI workflows need no key. Gideon's richer language features use your own supported provider key if you choose to enable them. Provider charges and data-handling terms apply." },
   { question: "What is a founding-member signup?", answer: "The waitlist is a free way to receive launch news, not a pledge or a guaranteed discount. Existing free community accounts have a referral ladder; five successful signups you refer earn Founding Backer status, and other milestones unlock community perks." },
-  { question: "Are prices or launch dates final?", answer: "No. The listed reward figures and scope are current proposals, subject to the official campaign's final terms. No purchase takes place on voidos.io; the official Kickstarter page will be the place to confirm pledges." },
+  { question: "Are prices or launch dates final?", answer: "No. The listed reward figures are in Canadian dollars. They and the scope are current proposals, subject to the official campaign's final terms. No purchase takes place on voidos.io; the official Kickstarter page will be the place to confirm pledges." },
 ] as const;
 
 export function kickstarterUrl(): string | null {
@@ -34,4 +50,3 @@ export function kickstarterUrl(): string | null {
     return null;
   }
 }
-

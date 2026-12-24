@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { MessageSquare, X, Send, Bot, Sparkles, HelpCircle } from "lucide-react";
 import { ChatTranscript } from "@/lib/supabase/client";
-import { CAMPAIGN_TIERS } from "@/lib/campaign";
+import { CAMPAIGN_GOAL, CAMPAIGN_TIERS, FAN_ANSWER, NEXT_APPS, money } from "@/lib/campaign";
 
 export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -73,18 +73,20 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
       let gideonReply = "";
       const lower = userText.toLowerCase();
 
-      if (/price|pricing|tier|cost|pledge|reward|campaign/.test(lower)) {
-        gideonReply = "The proposed Kickstarter rewards are " + CAMPAIGN_TIERS.map((tier) => tier.name + " $" + tier.price).join(", ") + ". These are planning figures, not final prices or a checkout. See /kickstarter for the details and join the free launch waitlist.";
+      if (/\bfans?\b|watch.the.dev|portal|journey|dev pass|walkthrough/.test(lower)) {
+        gideonReply = FAN_ANSWER + " Every higher tier gets the Fan benefits too.";
+      } else if (/price|pricing|tier|cost|pledge|reward|campaign/.test(lower)) {
+        gideonReply = "The proposed Kickstarter rewards, in Canadian dollars, are " + CAMPAIGN_TIERS.map((tier) => tier.name + " " + money(tier.price)).join(", ") + ". The campaign goal is " + money(CAMPAIGN_GOAL) + ". These are planning figures, not final prices or a checkout. See /kickstarter for the details and join the free launch waitlist.";
       } else if (lower.includes("brain dump") || lower.includes("braindump")) {
         gideonReply = "Brain Dump accepts several thoughts or clear instructions in one place. For example, enter one personal task for Daily Ops and one work task for Field Base. Select Sort it out, review the suggested actions, then decide whether to save. See the animated example on the home page.";
       } else if (/\bai\b|token|byok|gideon|key/.test(lower)) {
         gideonReply = "Basic workflows do not need an AI key. Gideon has built-in help and supported commands; optional richer features can use your own supported AI-provider key. Any provider charges are separate.";
-      } else if (/update|own|self.host|install|hosting|subscription/.test(lower)) {
-        gideonReply = "The planned self-hosted software reward is a one-time purchase. Install on compatible PHP 8.1+ and MySQL hosting. Keep the delivered version, with two years of updates proposed; optional paid upgrades may follow. Your own hosting and any optional AI-provider charges are separate.";
-      } else if (/watch|dev|journey/.test(lower)) {
-        gideonReply = "The proposed Fan reward includes build videos and the Watch-the-Dev Portal, not software. Reward pricing and availability will be confirmed on the official campaign page.";
+      } else if (/update|own|self.host|install|hosting|hosted|month|subscription/.test(lower)) {
+        gideonReply = "The planned self-hosted software reward is a one-time purchase. Install on compatible PHP 8.1+ and MySQL hosting. There are no monthly or hosted plans. Keep the delivered version, with two years of updates proposed; optional paid upgrades may follow. Your own hosting and any optional AI-provider charges are separate.";
       } else if (/register|account|free|waitlist/.test(lower)) {
         gideonReply = "The free launch waitlist is on the home and Kickstarter pages. It is not a purchase or pledge. You can also create a free community account or sign in.";
+      } else if (/\bwhen\b|\bdates?\b|finished|\bready\b|roadmap|launch|release/.test(lower)) {
+        gideonReply = NEXT_APPS;
       } else {
         gideonReply = "VOID OS is a gamified, self-hosted Life OS in development, connecting daily tasks, goals, faith, focus and health. Explore the apps directory, the Brain Dump demo, or the Kickstarter page.";
       }
@@ -184,10 +186,10 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
               Optional AI?
             </button>
             <button
-              onClick={() => setInput("What is Watch-the-Dev pass?")}
+              onClick={() => setInput("What does the Fan tier get?")}
               className="px-2.5 py-1 rounded-full border border-pink-500/20 bg-pink-500/10 hover:bg-pink-500/20 whitespace-nowrap"
             >
-              Watch-the-Dev?
+              Fan tier?
             </button>
           </div>
 

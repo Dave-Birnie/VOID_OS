@@ -6,7 +6,7 @@ import { REFERRAL_TIERS } from "@/lib/referralTiers";
 // the user is now, and how many more sign-ups reach the next unlock.
 export function ReferralLadder({ count }: { count: number }) {
   return (
-    <div className="themed-card border themed-border rounded-2xl p-5">
+    <div id="unlock-path" className="themed-card border themed-border rounded-2xl p-5 scroll-mt-32">
       <h3 className="font-bold themed-text text-sm mb-1">Your unlock path</h3>
       <p className="text-xs themed-muted mb-4">Every friend who joins with your link levels you up toward Backstage.</p>
 

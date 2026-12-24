@@ -9,7 +9,7 @@ export interface ProductFeature {
   description: string;
   pillar: Pillar;
   status: ProductStatus;
-  ai: "No AI required" | "AI optional" | "AI feature planned";
+  ai: "No AI required" | "AI optional";
   highlights: readonly string[];
   connects: readonly string[];
   image?: { src: string; alt: string; portrait?: boolean; width?: number; height?: number };
@@ -85,19 +85,19 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
     connects: ["daily-ops", "field-base", "word-and-spirit"], image: { src: "/screens/brief.webp", alt: "Daily Brief mobile screen with demo weather, today's overview, completed tasks and prayer and history tabs.", portrait: true, width: 640, height: 1385 },
   },
   {
-    slug: "nutrition-tracker", name: "Nutrition Tracker", label: "Make meal logging more practical", pillar: "Health", status: "Expected in 2027", ai: "AI feature planned",
+    slug: "nutrition-tracker", name: "Nutrition Tracker", label: "Make meal logging more practical", pillar: "Health", status: "Expected in 2027", ai: "AI optional",
     description: "A planned tool for keeping a record of meals, with optional photo-based estimates that you can review and adjust.",
     highlights: ["Record meals in a convenient workflow.", "Planned AI-assisted food photo estimates with user review.", "Keep the focus on useful meal information rather than perfection."],
     connects: ["meal-planner", "cookbook"],
   },
   {
-    slug: "workout-generator", name: "Workout Generator", label: "Plan movement that fits", pillar: "Health", status: "Expected in 2027", ai: "AI feature planned",
+    slug: "workout-generator", name: "Workout Generator", label: "Plan movement that fits", pillar: "Health", status: "Expected in 2027", ai: "AI optional",
     description: "A planned tool to assemble workouts around your available equipment, preferences and movement goals.",
     highlights: ["Explore workouts suited to available equipment.", "Use Exercise DB as a movement reference.", "Review any suggested workout and adapt it to your own ability."],
     connects: ["exercise-db", "battle-board"],
   },
   {
-    slug: "meal-planner", name: "Meal Planner", label: "Decide what to cook ahead of time", pillar: "Health", status: "Expected in 2027", ai: "AI feature planned",
+    slug: "meal-planner", name: "Meal Planner", label: "Decide what to cook ahead of time", pillar: "Health", status: "Expected in 2027", ai: "AI optional",
     description: "A planned meal-planning space for organizing the meals that work for your household and schedule.",
     highlights: ["Plan meals for the upcoming week.", "Keep meal decisions in one place.", "Pair meal planning with your own recipes."],
     connects: ["cookbook", "nutrition-tracker"],
