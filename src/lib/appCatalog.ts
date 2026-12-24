@@ -89,7 +89,7 @@ export const APP_CATALOG: CatalogApp[] = [
     name: "The Bunker",
     abbr: "TB",
     tagline: "Your private headspace.",
-    description: "A secure, AI-assisted journaling and therapy vault. Encrypted, private, yours alone.",
+    description: "A secure, AI-assisted journaling and therapy vault. Private, yours alone.",
     href: null,
     status: "coming",
     category: "Wellness",
