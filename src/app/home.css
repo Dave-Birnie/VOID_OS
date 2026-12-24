@@ -1,8 +1,9 @@
 /* The home page's moving parts. Everything also works, and shows its end state, with motion turned off. */
 .home-sky{position:fixed;inset:0;z-index:-10;pointer-events:none;overflow:hidden}
-.home-sky i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(70px);opacity:.2;will-change:transform}
-.home-sky i:nth-child(1){left:-22vmax;top:-26vmax;background:radial-gradient(circle,#6d3be0,transparent 65%);animation:drift 26s ease-in-out infinite alternate}
-.home-sky i:nth-child(2){right:-26vmax;top:4vmax;background:radial-gradient(circle,#0e7490,transparent 65%);animation:drift 32s ease-in-out infinite alternate-reverse}
+/* The soft edge is made of colour stops. A blur filter looks the same, but has to be worked out again for every picture, which slows a phone down. */
+.home-sky i{position:absolute;width:calc(62vmax + 280px);height:calc(62vmax + 280px);opacity:.2;will-change:transform;background:radial-gradient(closest-side,rgba(var(--c),.72),rgba(var(--c),.688) 10%,rgba(var(--c),.6) 20%,rgba(var(--c),.48) 30%,rgba(var(--c),.35) 40%,rgba(var(--c),.222) 50%,rgba(var(--c),.118) 60%,rgba(var(--c),.049) 70%,rgba(var(--c),.015) 80%,transparent 92%)}
+.home-sky i:nth-child(1){--c:109,59,224;left:calc(-22vmax - 140px);top:calc(-26vmax - 140px);animation:drift 26s ease-in-out infinite alternate}
+.home-sky i:nth-child(2){--c:14,116,144;right:calc(-26vmax - 140px);top:calc(4vmax - 140px);animation:drift 32s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translate3d(12vmax,9vmax,0) scale(1.18)}}
 .home h2:not(.small){font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.08;font-weight:900;letter-spacing:-.025em;color:#fff;text-wrap:balance}
 .home h2 span,.home h1 span{background:linear-gradient(90deg,#a78bfa,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
