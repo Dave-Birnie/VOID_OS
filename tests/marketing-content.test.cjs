@@ -53,3 +53,15 @@ test("Only established proposal prices, no checkout fallback or hosted upsell", 
   assert.doesNotMatch(text, /VOID Online|AI Upgrade|\$10\/mo/);
 });
 
+test("first-version target is conditional on funding and later staged releases depend on testing", () => {
+  const { NEXT_APPS, FIRST_LAUNCH } = importTs("src/lib/campaign.ts");
+  assert.equal(FIRST_LAUNCH, "end of February 2027");
+  assert.match(NEXT_APPS, /If Kickstarter is successfully funded/);
+  assert.match(NEXT_APPS, /only as they pass testing/);
+  assert.match(NEXT_APPS, /not guarantees/);
+  for (const name of ["Early Bird","Builder"]) assert.match(CAMPAIGN_TIERS.find(t => t.name === name).when,/if funded and tested/);
+  for (const name of ["Full","Complete","Premium"]) assert.match(CAMPAIGN_TIERS.find(t => t.name === name).when,/testing/);
+  for (const file of ["src/app/page.tsx","src/app/kickstarter/page.tsx","src/app/apps/page.tsx","src/app/apps/[slug]/page.tsx","src/components/home/Roadmap.tsx","src/lib/campaign.ts","src/lib/marketingCatalog.ts"]) {
+    assert.doesNotMatch(fs.readFileSync(file, "utf8"), /roughly monthly|New apps follow monthly/);
+  }
+});

@@ -2,30 +2,39 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const ts = require("typescript");
-const { outputText } = ts.transpileModule(fs.readFileSync("src/lib/beta-interest.ts", "utf8"), { compilerOptions: { target: ts.ScriptTarget.ES2017, module: ts.ModuleKind.CommonJS } });
-const mod = { exports: {} }; new Function("module", "exports", "require", outputText)(mod,mod.exports,require);
-const { validateBetaInterest, BETA_CONTACT_CONSENT, betaOriginAllowed } = mod.exports;
-const form = { email:" TEST@example.invalid ", name:" Test ", installEnvironment:"shared-hosting", consent:true, consentVersion:BETA_CONTACT_CONSENT, website:"" };
-test("normalizes valid separate beta consent", () => assert.deepEqual(validateBetaInterest(form), { ok:true, value:{ email:"test@example.invalid", name:"Test", installEnvironment:"shared-hosting", consentVersion:BETA_CONTACT_CONSENT } }));
-test("blocks missing consent, invalid payload, excessive input and honeypot", () => {
-  for (const body of [null, [], {}, {...form,consent:false}, {...form,consentVersion:"launch-waitlist"}, {...form,email:"bad"}, {...form,email:"a".repeat(255)+"@example.invalid"}, {...form,email:"foo\u0007@example.invalid"}, {...form,name:"x".repeat(81)}, {...form,name:"bad\x01"}, {...form,installEnvironment:"unknown freeform"}, {...form,website:"spam"}]) assert.equal(validateBetaInterest(body).ok,false);
-});
-test("optional name/environment stay empty, no waitlist writes", () => {
-  const result=validateBetaInterest({...form,name:"",installEnvironment:""});
-  assert.equal(result.ok,true);
-  assert.equal(result.value.name,null);
-  assert.equal(result.value.installEnvironment,null);
-  const route=fs.readFileSync("src/app/api/beta-interest/route.ts","utf8");
-  assert.doesNotMatch(route,/void_waitlist|service.role/i);
-  assert.match(route,/reply\(\{ ok: true \}, 200\)/);
+
+const read = (path) => fs.readFileSync(path, "utf8");
+
+test("Retired beta links converge on existing Kickstarter notification form", () => {
+  assert.match(read("src/app/beta/page.tsx"), /redirect\("\/kickstarter#waitlist"\)/);
+  for (const path of ["src/components/Header.tsx","src/components/MarketingFooter.tsx","src/app/page.tsx","src/app/kickstarter/page.tsx","src/app/sitemap.ts"]) {
+    assert.doesNotMatch(read(path), /href=["']\/beta|path:\s*["']\/beta|Beta testing|BetaInterestCallout|BetaInterestForm/);
+  }
+  assert.doesNotMatch(read("src/app/admin/page.tsx"), /href:\s*["']\/admin\/beta/);
+  const waitlist = read("src/components/Waitlist.tsx");
+  assert.match(waitlist, /Get notified when VOID OS launches on Kickstarter\./);
+  assert.match(waitlist, /\.from\("void_waitlist"\)/);
+  assert.match(waitlist, /rpc\("void_waitlist_count"\)/);
+  assert.doesNotMatch(waitlist, /void_beta_interest|consentVersion|beta-interest/);
+  assert.equal(fs.existsSync("src/components/BetaInterestForm.tsx"), false);
+  assert.equal(fs.existsSync("src/components/BetaInterestCallout.tsx"), false);
 });
 
+test("Retired beta POST returns Gone without reading or writing contacts", async () => {
+  const source = read("src/app/api/beta-interest/route.ts");
+  assert.doesNotMatch(source, /supabase|request\.(json|text|formData)|createBetaInterestClient|register_void_beta_interest|\.insert\(|\.rpc\(/);
+  const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2017, module: ts.ModuleKind.CommonJS } });
+  const module = { exports: {} };
+  new Function("module", "exports", "require", outputText)(module, module.exports, require);
+  const response = await module.exports.POST();
+  assert.equal(response.status, 410);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.deepEqual(await response.json(), { error: "This signup path has been retired. Get notified when VOID OS launches on Kickstarter.", url: "/kickstarter#waitlist" });
+});
 
-test("same-origin validation accepts actual reverse-proxy host but rejects a third-party origin", () => {
-  assert.equal(betaOriginAllowed("http://127.0.0.1:4782","http://localhost:4782/api/beta-interest","127.0.0.1:4782"),true);
-  assert.equal(betaOriginAllowed("https://www.voidos.io","http://localhost:3000/api/beta-interest","www.voidos.io","https://www.voidos.io"),true);
-  assert.equal(betaOriginAllowed("https://evil.invalid","http://localhost:3000/api/beta-interest","evil.invalid","https://www.voidos.io"),false);
-  assert.equal(betaOriginAllowed("http://www.voidos.io","http://localhost:3000/api/beta-interest","www.voidos.io"),false);
-  assert.equal(betaOriginAllowed("null","http://localhost:3000/api/beta-interest","www.voidos.io"),false);
-  assert.equal(betaOriginAllowed("https://www.voidos.io/some-path","https://www.voidos.io/api/beta-interest","www.voidos.io"),false);
+test("Historical beta archive remains private and separate", () => {
+  assert.match(read("src/app/admin/beta/page.tsx"), /\.from\("void_beta_interest"\)/);
+  assert.match(read("src/app/admin/beta/page.tsx"), /Archived beta interest/);
+  assert.match(read("src/app/admin/layout.tsx"), /profile\?\.role !== "admin"/);
+  assert.ok(fs.existsSync("supabase/migrations/20261224013827_void_beta_interest.sql"));
 });

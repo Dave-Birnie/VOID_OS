@@ -8,9 +8,9 @@ import { PRODUCT_FEATURES, ROADMAP_STAGES } from "@/lib/marketingCatalog";
 const price = (name: string) => `${name} $${CAMPAIGN_TIERS.find((t) => t.name === name)?.price}`;
 const FIRST = PRODUCT_FEATURES.filter((f) => f.status === "First release planned");
 const STOPS = [
-  { when: `Go-live goal: ${FIRST_LAUNCH}`, title: "Early Bird and Builder launch", text: "The dashboard, Gideon and your first five apps, plus the exercise library as a bonus.", tiers: [price("Early Bird"), price("Builder")], apps: FIRST },
-  { when: "Then, roughly monthly", title: "Seven more apps roll out", text: "Food, workouts, goals, journaling and sermons.", tiers: [price("Full")], apps: ROADMAP_STAGES[0].features },
-  { when: "Through 2027", title: "All 20 apps", text: "Money, ideas, focus, habits and your second brain. Premium gets each app early.", tiers: [price("Complete"), price("Premium")], apps: ROADMAP_STAGES[1].features },
+  { when: `Target if funded and tested: ${FIRST_LAUNCH}`, title: "Early Bird and Builder first release", text: "The dashboard, Gideon and your first five apps, plus the exercise library as a bonus, subject to successful funding and testing.", tiers: [price("Early Bird"), price("Builder")], apps: FIRST },
+  { when: "After first release, as testing passes", title: "Seven more apps planned", text: "Food, workouts, goals, journaling and sermons.", tiers: [price("Full")], apps: ROADMAP_STAGES[0].features },
+  { when: "Planned throughout 2027", title: "Toward all 20 planned apps", text: "Money, ideas, focus, habits and your second brain. Planned early access for Premium backers as apps pass testing.", tiers: [price("Complete"), price("Premium")], apps: ROADMAP_STAGES[1].features },
 ];
 
 /** What comes out when, and which tier has it. */

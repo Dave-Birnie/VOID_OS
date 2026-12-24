@@ -80,3 +80,44 @@ test("migration: guarded signup/dedupe, admin-only contact read, no waitlist cha
   } finally { await db.close(); }
 });
 
+const retirement = fs.readFileSync(path.join("supabase", "migrations", "20261224133729_retire_beta_interest_signup.sql"), "utf8");
+
+test("retirement revokes all public beta intake, preserves private admin records and original waitlist", { skip: !PGlite ? "Provide PGLITE_MODULE for isolated PostgreSQL fixture" : false }, async () => {
+  const db = await dbFixture();
+  try {
+    await claims(db, "anon");
+    assert.equal(await rpc(db), "accepted");
+    await db.exec("reset role");
+    const before = (await db.query("select * from public.void_beta_interest")).rows;
+    const waitlistBefore = (await db.query("select * from public.void_waitlist")).rows;
+    assert.equal(before.length, 1);
+    await db.exec(retirement);
+    await db.exec(retirement);
+    await claims(db, "anon");
+    await assert.rejects(rpc(db, {email:"not-enrolled@example.invalid"}), /permission denied/i);
+    await assert.rejects(db.query("select public.void_beta_interest_available()"), /permission denied/i);
+    await assert.rejects(db.query("select void_beta_private.register_interest('not-enrolled@example.invalid',null,null,'beta-contact-v1',true,'')"), /permission denied/i);
+    await claims(db, "authenticated", memberUid);
+    await assert.rejects(rpc(db), /permission denied/i);
+    await assert.rejects(db.query("select public.void_beta_interest_available()"), /permission denied/i);
+    await assert.rejects(db.query("select void_beta_private.register_interest('not-enrolled@example.invalid',null,null,'beta-contact-v1',true,'')"), /permission denied/i);
+    assert.equal((await db.query("select * from public.void_beta_interest")).rows.length, 0);
+    await claims(db, "authenticated", adminUid);
+    assert.deepEqual((await db.query("select * from public.void_beta_interest")).rows, before);
+    await db.exec("reset role");
+    assert.deepEqual((await db.query("select * from public.void_waitlist")).rows, waitlistBefore);
+    assert.deepEqual((await db.query("select * from public.void_beta_interest")).rows, before);
+  } finally {
+    await db.close();
+  }
+});
+
+test("retirement safely skips absent beta schema/functions", { skip: !PGlite ? "Provide PGLITE_MODULE for isolated PostgreSQL fixture" : false }, async () => {
+  const db = new PGlite();
+  try {
+    await db.exec("create role anon; create role authenticated; create table public.void_waitlist(email text primary key); insert into public.void_waitlist values ('sample@example.invalid');");
+    await db.exec(retirement);
+    assert.deepEqual((await db.query("select * from public.void_waitlist")).rows,[{email:"sample@example.invalid"}]);
+    assert.equal((await db.query("select to_regclass('public.void_beta_interest') as table_name")).rows[0].table_name,null);
+  } finally { await db.close(); }
+});

@@ -69,14 +69,14 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
         // Unique-violation => already signed up. Treat as a friendly success.
         if ((error as { code?: string }).code === "23505") {
           setStatus("joined");
-          setMessage("You're already on the list — see you at launch!");
+          setMessage("You're already on the Kickstarter launch-notification list.");
           return;
         }
         throw error;
       }
       setCount((c) => (c === null ? 1 : c + 1));
       setStatus("joined");
-      setMessage("You're on the VOID OS launch list! Thank you for your support.");
+      setMessage("You're on the Kickstarter launch-notification list. Thanks for your support!");
     } catch {
       setStatus("error");
       setMessage("Something went wrong. Please try again in a moment.");
@@ -96,10 +96,10 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
           {/* Copy + form */}
           <div className="flex-1 w-full">
             <h2 className="text-3xl md:text-4xl font-black tracking-tight text-white">
-              Be first in line when we launch.
+              Get notified when VOID OS launches on Kickstarter.
             </h2>
             <p className="text-zinc-300 text-base mt-3 leading-relaxed">
-              Leave your email for Kickstarter updates and help us reach <strong className="text-white">{GOAL} people</strong> before launch. Signup is free; it is not a pledge or a guaranteed reward.
+              Leave your email to join the Kickstarter launch-notification list. Help us reach <strong className="text-white">{GOAL} people</strong> before launch. Signup is free; it is not a pledge or a guaranteed reward.
             </p>
 
             {status === "joined" ? (
@@ -133,7 +133,7 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
                   disabled={status === "loading"}
                   className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-void-purple to-void-blue text-white glow-purple hover:opacity-95 transition-all min-h-[44px] disabled:opacity-60"
                 >
-                  {status === "loading" ? "Joining…" : "Join the Waitlist →"}
+                  {status === "loading" ? "Joining…" : "Notify me at launch →"}
                 </button>
                 {status === "error" && <p role="alert" className="text-xs text-red-400">{message}</p>}
               </form>

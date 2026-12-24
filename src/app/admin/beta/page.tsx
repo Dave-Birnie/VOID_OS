@@ -18,9 +18,9 @@ export default async function BetaInterestAdmin() {
   return (
     <main className="max-w-6xl mx-auto px-4 md:px-6 py-10">
       <Link href="/admin" className="text-sm font-bold text-purple-300 hover:text-white">← Admin CMS</Link>
-      <h1 className="text-3xl font-black text-white mt-4">Self-hosted beta interest</h1>
-      <p className="text-zinc-400 text-sm leading-relaxed mt-3">Contact details from people who separately opted into beta testing logistics. Not the general Kickstarter waitlist; these are volunteers, not confirmed or invited testers. Review only, no messages are sent here.</p>
-      {error ? <div role="status" className="mt-6 rounded-xl border border-amber-500/40 bg-amber-950/30 p-4 text-sm text-amber-200">Beta interest storage is not available. Apply the reviewed additive migration and verify admin RLS on the correct project before enabling signup.</div> : (
+      <h1 className="text-3xl font-black text-white mt-4">Archived beta interest</h1>
+      <p className="text-zinc-400 text-sm leading-relaxed mt-3">Historical, private beta-contact records only. Beta recruitment is closed. They are not Kickstarter launch-notification opt-ins; do not copy, transfer or reuse them for launch messages. Review only, no messages are sent here.</p>
+      {error ? <div role="status" className="mt-6 rounded-xl border border-amber-500/40 bg-amber-950/30 p-4 text-sm text-amber-200">The historical beta-interest archive is unavailable. Recruitment remains closed.</div> : (
         <div className="mt-6 rounded-xl border border-zinc-800 overflow-x-auto bg-void-card/60">
           <p className="text-sm text-zinc-300 p-4">{rows.length === 200 ? "Showing up to 200 most recent interests." : rows.length + " beta interest record" + (rows.length === 1 ? "" : "s") + "."}</p>
           {rows.length === 0 ? <p className="px-4 pb-5 text-zinc-400 text-sm">No beta interest records yet.</p> :

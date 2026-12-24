@@ -74,7 +74,7 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
       const lower = userText.toLowerCase();
 
       if (/price|pricing|tier|cost|pledge|reward|campaign/.test(lower)) {
-        gideonReply = "The proposed Kickstarter rewards are " + CAMPAIGN_TIERS.map((tier) => tier.name + " $" + tier.price).join(", ") + ". These are planning figures, not final prices or a checkout. See /kickstarter for the details and join the free launch waitlist.";
+        gideonReply = "The proposed Kickstarter rewards are " + CAMPAIGN_TIERS.map((tier) => tier.name + " $" + tier.price).join(", ") + ". These are planning figures, not final prices or a checkout. See /kickstarter for the details and get notified when VOID OS launches on Kickstarter.";
       } else if (lower.includes("brain dump") || lower.includes("braindump")) {
         gideonReply = "Brain Dump accepts several thoughts or clear instructions in one place. For example, enter one personal task for Daily Ops and one work task for Field Base. Select Sort it out, review the suggested actions, then decide whether to save. See the animated example on the home page.";
       } else if (/\bai\b|token|byok|gideon|key/.test(lower)) {
@@ -84,7 +84,7 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
       } else if (/watch|dev|journey/.test(lower)) {
         gideonReply = "The proposed Fan reward includes build videos and the Watch-the-Dev Portal, not software. Reward pricing and availability will be confirmed on the official campaign page.";
       } else if (/register|account|free|waitlist/.test(lower)) {
-        gideonReply = "The free launch waitlist is on the home and Kickstarter pages. It is not a purchase or pledge. You can also create a free community account or sign in.";
+        gideonReply = "Get notified when VOID OS launches on Kickstarter. The free launch-notification list is on the home and Kickstarter pages; it is not a purchase or pledge. You can also create a free community account or sign in.";
       } else {
         gideonReply = "VOID OS is a gamified, self-hosted Life OS in development, connecting daily tasks, goals, faith, focus and health. Explore the apps directory, the Brain Dump demo, or the Kickstarter page.";
       }

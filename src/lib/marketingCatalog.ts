@@ -179,8 +179,8 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
 /** Apps come out in stages, never all at once: the first release, then the Full tier's apps, then the rest. */
 const LATER_STAGE: readonly string[] = ["the-campaign", "money-tracker", "idea-generator", "brainstorm", "pomodoro-timer", "therapy-vault", "habit-forge", "second-brain"];
 export const ROADMAP_STAGES = [
-  { title: "Next, after February", note: "Planned for the Full, Complete and Premium rewards, roughly monthly as they are finished.", features: PRODUCT_FEATURES.filter((f) => f.status === "Expected in 2027" && !LATER_STAGE.includes(f.slug)) },
-  { title: "Later on", note: "Planned for the Complete and Premium rewards, once the apps above are out.", features: PRODUCT_FEATURES.filter((f) => f.status === "Expected in 2027" && LATER_STAGE.includes(f.slug)) },
+  { title: "Next, after the first release", note: "Planned for the Full, Complete and Premium rewards throughout 2027, released as testing passes.", features: PRODUCT_FEATURES.filter((f) => f.status === "Expected in 2027" && !LATER_STAGE.includes(f.slug)) },
+  { title: "Later on", note: "Planned for the Complete and Premium rewards after earlier releases, only as each app passes testing.", features: PRODUCT_FEATURES.filter((f) => f.status === "Expected in 2027" && LATER_STAGE.includes(f.slug)) },
 ] as const;
 
 export function getProductFeature(slug: string) {

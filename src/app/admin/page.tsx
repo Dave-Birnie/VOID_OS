@@ -83,7 +83,6 @@ export default async function AdminHome() {
     { href: "/admin/analytics", title: "Analytics", desc: "Site-wide traffic & platform pulse", icon: BarChart3 },
     { href: "/admin/blog", title: "Blog CMS", desc: "Write & publish public posts", icon: FileText, count: posts, countLabel: "posts" },
     { href: "/admin/devlogs", title: "Dev Journey", desc: "Watch-the-Dev devlog entries", icon: Rocket, count: devlogs, countLabel: "devlogs" },
-    { href: "/admin/beta", title: "Beta interest", desc: "Review separate beta-contact opt-ins", icon: Users },
     { href: "/admin/members", title: "Members", desc: "Grant Dev Pass & roles", icon: Users, count: users, countLabel: "users" },
     { href: "/admin/inbox", title: "Inbox", desc: "Reply to member DMs", icon: Inbox, count: messages, countLabel: "messages" },
     { href: "/admin/shoutouts", title: "Shoutouts", desc: "Broadcast to every user", icon: Megaphone, count: shoutouts, countLabel: "sent" },

@@ -37,8 +37,8 @@ export default function HomePage() {
             <p className="slogan">Upgrade your life. Remove the <em>void</em>.</p>
             <h1>Level up <span>in real life.</span></h1>
             <p className="hero-lead">VOID OS puts your to-dos, workouts, prayers and goals on one dashboard, and turns doing them into a game. It runs on your own hosting, with no monthly fee.</p>
-            <div className="hero-go"><a href="#waitlist" className="go">Get launch updates <ArrowRight aria-hidden="true" /></a><Link href="/kickstarter#reward-tiers" className="go-2">See the tiers</Link></div>
-            <p className="hero-when"><b>Go-live goal for Early Bird and Builder: {FIRST_LAUNCH}.</b> New apps follow roughly monthly through 2027.</p>
+            <div className="hero-go"><a href="#waitlist" className="go">Notify me at launch <ArrowRight aria-hidden="true" /></a><Link href="/kickstarter#reward-tiers" className="go-2">See the tiers</Link></div>
+            <p className="hero-when"><b>First-version target for Early Bird and Builder, if Kickstarter is successfully funded: {FIRST_LAUNCH}.</b> Later apps are planned throughout 2027, released as testing passes. Dates are not guaranteed.</p>
           </div>
           <LifeRing />
         </section>

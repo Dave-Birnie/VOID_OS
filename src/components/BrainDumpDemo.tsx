@@ -119,7 +119,7 @@ export function BrainDumpDemo({ detail = false }: { detail?: boolean }) {
           </div>
         </div>
       </div>
-      {detail && <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:justify-between rounded-2xl border border-purple-500/30 bg-purple-950/25 p-4 sm:p-5"><p className="text-sm text-zinc-300"><strong className="text-white">Want to try it in your own Life OS?</strong> Get free updates on the first release and proposed Kickstarter rewards. No payment required.</p><Link href={detail ? "/kickstarter#waitlist" : "#waitlist"} className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 min-h-[44px] bg-void-purple hover:bg-purple-600 font-bold text-white text-sm">Join the waitlist <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link></div>}
+      {detail && <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:justify-between rounded-2xl border border-purple-500/30 bg-purple-950/25 p-4 sm:p-5"><p className="text-sm text-zinc-300"><strong className="text-white">Want to try it in your own Life OS?</strong> Get notified when VOID OS launches on Kickstarter. No payment required.</p><Link href={detail ? "/kickstarter#waitlist" : "#waitlist"} className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 min-h-[44px] bg-void-purple hover:bg-purple-600 font-bold text-white text-sm">Notify me at launch <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link></div>}
     </section>
   );
 }
