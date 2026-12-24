@@ -14,11 +14,15 @@
 .hero{max-width:1240px;margin:auto;padding:clamp(28px,5vw,64px) 20px clamp(36px,5vw,64px);display:grid;gap:36px;align-items:center}
 .hero>*{min-width:0}
 .hero h1{font-size:clamp(2.9rem,8.4vw,5.6rem);line-height:.98;font-weight:900;letter-spacing:-.045em;color:#fff}
+.slogan{margin-bottom:18px;font-size:clamp(1.15rem,2.1vw,1.5rem);line-height:1.3;font-weight:700;letter-spacing:-.015em;color:#fff}
+.slogan{text-wrap:balance}
+.slogan em{font-style:normal;letter-spacing:.05em;color:transparent;-webkit-text-stroke:1px #c4b5fd;animation:void-out 1.6s 1.5s ease-in-out backwards}
+@keyframes void-out{from{color:#fff;-webkit-text-stroke-color:transparent}45%{color:#a78bfa;text-shadow:0 0 22px #8b5cf6}to{color:transparent;text-shadow:none}}
 .hero h1 span{display:block;padding-bottom:.08em}
 .hero-lead{margin-top:20px;font-size:clamp(1.08rem,1.8vw,1.3rem);line-height:1.55;color:#d4d4d8;max-width:32em}
 .hero-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-when{margin-top:22px;color:#a1a1aa;font-size:.97rem;line-height:1.55;max-width:34em}.hero-when b{color:#67e8f9;font-weight:650}
-.hero-text>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.hero-text>:nth-child(2){animation-delay:.1s}.hero-text>:nth-child(3){animation-delay:.2s}.hero-text>:nth-child(4){animation-delay:.3s}
+.hero-text>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.hero-text>:nth-child(2){animation-delay:.1s}.hero-text>:nth-child(3){animation-delay:.2s}.hero-text>:nth-child(4){animation-delay:.3s}.hero-text>:nth-child(5){animation-delay:.4s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 
 .life{position:relative;display:grid;justify-items:center;gap:14px;min-width:0}
@@ -90,6 +94,6 @@
 .road-tiers{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px}.road-tiers b{color:#fff;font-weight:700}
 .road-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:40px;color:#a1a1aa;font-size:.95rem}.road-foot span{flex:1 1 260px;line-height:1.5}
 @media(min-width:1024px){.road>ol{grid-template-columns:1fr 1.05fr 1.15fr;gap:44px;padding:42px 0 0}.road>ol::before,.road>ol::after{left:0;right:0;top:8px;bottom:auto;width:auto;height:3px}.road>ol::after{transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#8b5cf6,#22d3ee)}.road-dot{left:0;top:-42px}}
-@media(prefers-reduced-motion:reduce){.road li ul li{transition-delay:0s!important}.home-sky i,.life-orbit,.life-ring::before{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.road li ul li{transition-delay:0s!important}.slogan em,.home-sky i,.life-orbit,.life-ring::before{animation:none!important}}
 /* Without scripts, nothing stays hidden. */
 @media(scripting:none){.road li ul li{opacity:1;transform:none}.road>ol::after{transform:none}}

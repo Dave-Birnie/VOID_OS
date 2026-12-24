@@ -34,6 +34,7 @@ export default function HomePage() {
       <main id="main-content" className="flex-1">
         <section className="hero">
           <div className="hero-text">
+            <p className="slogan">Upgrade your life. Remove the <em>void</em>.</p>
             <h1>Level up <span>in real life.</span></h1>
             <p className="hero-lead">VOID OS puts your to-dos, workouts, prayers and goals on one dashboard, and turns doing them into a game. It runs on your own hosting, with no monthly fee.</p>
             <div className="hero-go"><a href="#waitlist" className="go">Get launch updates <ArrowRight aria-hidden="true" /></a><Link href="/kickstarter#reward-tiers" className="go-2">See the tiers</Link></div>
