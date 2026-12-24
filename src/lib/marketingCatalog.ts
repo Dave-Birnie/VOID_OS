@@ -168,7 +168,20 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
     highlights: ["Choose every day, certain days or a few times a week.", "Set a small version of each habit for hard days.", "Count the days since you quit something, kept on its own private page."],
     connects: ["daily-brief", "goal-architecture"],
   },
+  {
+    slug: "second-brain", name: "Second Brain", label: "Write it down once, find it again", pillar: "Focus", status: "Roadmap preview", ai: "AI optional",
+    description: "A planned home for everything you want to remember. Write a note, find it later with one word, and link notes that belong together.",
+    highlights: ["Search every note, and sort them into notebooks if you like.", "Have a note come back on a day you choose.", "Add your own AI key to ask your notes a question. Notes you mark private are never sent."],
+    connects: ["brain-dump", "journal", "brainstorm"],
+  },
 ];
+
+/** Apps come out in stages, never all at once: the first release, then the Full tier's apps, then the Premium tier's. */
+const PREMIUM_STAGE: readonly string[] = ["the-campaign", "money-tracker", "idea-generator", "brainstorm", "pomodoro-timer", "therapy-vault", "habit-forge", "second-brain"];
+export const ROADMAP_STAGES = [
+  { title: "Next, after the first release", note: "Planned for the Full and Premium rewards, a few at a time as they are finished.", features: PRODUCT_FEATURES.filter((f) => f.status === "Roadmap preview" && !PREMIUM_STAGE.includes(f.slug)) },
+  { title: "Later on", note: "Planned for the Premium reward, a few at a time once the apps above are out.", features: PRODUCT_FEATURES.filter((f) => f.status === "Roadmap preview" && PREMIUM_STAGE.includes(f.slug)) },
+] as const;
 
 export function getProductFeature(slug: string) {
   return PRODUCT_FEATURES.find((feature) => feature.slug === slug);

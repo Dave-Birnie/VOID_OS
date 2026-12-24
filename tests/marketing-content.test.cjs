@@ -12,12 +12,12 @@ function importTs(file) {
   new Function("module", "exports", "require", code)(result, result.exports, require);
   return result.exports;
 }
-const { PRODUCT_FEATURES, PRODUCT_STATUS_ORDER, PILLARS, getProductFeature } = importTs("src/lib/marketingCatalog.ts");
+const { PRODUCT_FEATURES, PRODUCT_STATUS_ORDER, ROADMAP_STAGES, PILLARS, getProductFeature } = importTs("src/lib/marketingCatalog.ts");
 const { CAMPAIGN_TIERS, CAMPAIGN_FAQ, kickstarterUrl } = importTs("src/lib/campaign.ts");
 test("Directory has unique, internally connected feature pages", () => {
   const ids = PRODUCT_FEATURES.map(f => f.slug);
   assert.equal(new Set(ids).size, ids.length);
-  assert.equal(ids.length, 23);
+  assert.equal(ids.length, 24);
   assert.equal(PILLARS.length, 5);
   for (const f of PRODUCT_FEATURES) {
     assert.match(f.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -30,6 +30,8 @@ test("Directory has unique, internally connected feature pages", () => {
       } else assert.ok(fs.existsSync(path.join("public", f.image.src.slice(1))), f.image.src);
     }
   }
+  assert.deepEqual(ROADMAP_STAGES.map(s => s.features.length), [7, 8]);
+  assert.equal(new Set(ROADMAP_STAGES.flatMap(s => s.features)).size, PRODUCT_FEATURES.filter(f => f.status === "Roadmap preview").length);
   for (const pillar of PILLARS) for (const slug of pillar.apps) assert.ok(getProductFeature(slug));
 });
 test("Only established proposal prices, no checkout fallback or hosted upsell", () => {

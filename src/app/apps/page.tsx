@@ -4,7 +4,7 @@ import { ArrowRight, ChevronLeft } from "lucide-react";
 import { MarketingHeader } from "@/components/MarketingHeader";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { ProductScreenshot } from "@/components/ProductScreenshot";
-import { PRODUCT_FEATURES, PRODUCT_STATUS_ORDER } from "@/lib/marketingCatalog";
+import { PRODUCT_FEATURES, PRODUCT_STATUS_ORDER, ROADMAP_STAGES, type ProductFeature } from "@/lib/marketingCatalog";
 export const metadata: Metadata = {
   title: "Apps & Features",
   description: "Explore VOID OS apps including Daily Ops, Battle Board, Brain Dump, Gideon and more. See first-release features, AI requirements and the roadmap.",
@@ -14,8 +14,18 @@ export const metadata: Metadata = {
 const intros = {
   "Core feature": "The connected dashboard and capture tools at the heart of VOID OS.",
   "First release planned": "The initial Kickstarter software bundle is planned around five apps plus the bonus exercise database. These are features from development, not a statement that a public download is available.",
-  "Roadmap preview": "A look at apps already proposed for expanded bundles. These are planned features; timing, scope and AI requirements may change before delivery.",
+  "Roadmap preview": "These apps come out in stages, not all at once. They are planned features; timing, scope and AI requirements may change before delivery.",
 } as const;
+const grid = "grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4";
+function AppCard({ feature, level: Title = "h3" }: { feature: ProductFeature; level?: "h3" | "h4" }) {
+  return (
+    <article className="rounded-2xl p-4 bg-void-card/60 border border-zinc-800 flex flex-col hover:border-purple-500/40">
+      <ProductScreenshot feature={feature} card/>
+      <div className="flex flex-wrap items-center gap-1.5 mt-4 text-[10px] font-mono"><span className="rounded-full border border-zinc-700 text-zinc-300 px-2 py-1">{feature.pillar}</span><span className={"rounded-full px-2 py-1 border " + (feature.ai === "No AI required" ? "text-emerald-300 border-emerald-500/30 bg-emerald-950/30" : feature.ai === "AI optional" ? "text-purple-300 border-purple-500/30 bg-purple-950/30" : "text-amber-300 border-amber-500/30 bg-amber-950/30")}>{feature.ai}</span></div>
+      <Title className="text-xl font-bold text-white mt-3">{feature.name}</Title><p className="text-zinc-400 mt-2 text-sm leading-relaxed flex-1">{feature.description}</p><Link href={"/apps/" + feature.slug} className="mt-4 min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-purple-300 hover:text-white" aria-label={"Explore " + feature.name}>Explore feature <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link>
+    </article>
+  );
+}
 export default function AppDirectoryPage() {
   return (
     <div className="min-h-screen flex flex-col">
@@ -29,15 +39,13 @@ export default function AppDirectoryPage() {
         {PRODUCT_STATUS_ORDER.map((status, i) => (
           <section id={"section-" + i} key={status} className="mt-12 scroll-mt-32">
             <div className="max-w-3xl"><h2 className="text-2xl font-black text-white">{status === "Core feature" ? "The foundation" : status === "First release planned" ? "The first release" : "What's on the roadmap"}</h2><p className="text-sm text-zinc-400 leading-relaxed mt-2">{intros[status]}</p></div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-6">
-              {PRODUCT_FEATURES.filter((feature) => feature.status === status).map((feature) => (
-                <article key={feature.slug} className="rounded-2xl p-4 bg-void-card/60 border border-zinc-800 flex flex-col hover:border-purple-500/40">
-                  <ProductScreenshot feature={feature} card/>
-                  <div className="flex flex-wrap items-center gap-1.5 mt-4 text-[10px] font-mono"><span className="rounded-full border border-zinc-700 text-zinc-300 px-2 py-1">{feature.pillar}</span><span className={"rounded-full px-2 py-1 border " + (feature.ai === "No AI required" ? "text-emerald-300 border-emerald-500/30 bg-emerald-950/30" : feature.ai === "AI optional" ? "text-purple-300 border-purple-500/30 bg-purple-950/30" : "text-amber-300 border-amber-500/30 bg-amber-950/30")}>{feature.ai}</span></div>
-                  <h3 className="text-xl font-bold text-white mt-3">{feature.name}</h3><p className="text-zinc-400 mt-2 text-sm leading-relaxed flex-1">{feature.description}</p><Link href={"/apps/" + feature.slug} className="mt-4 min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-purple-300 hover:text-white" aria-label={"Explore " + feature.name}>Explore feature <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link>
-                </article>
-              ))}
-            </div>
+            {status === "Roadmap preview" ? ROADMAP_STAGES.map((stage) => (
+              <div key={stage.title} className="mt-8"><h3 className="text-xl font-bold text-white">{stage.title}</h3><p className="text-sm text-zinc-400 mt-1">{stage.note}</p>
+                <div className={grid + " mt-4"}>{stage.features.map((feature) => <AppCard key={feature.slug} feature={feature} level="h4"/>)}</div>
+              </div>
+            )) : <div className={grid + " mt-6"}>
+              {PRODUCT_FEATURES.filter((feature) => feature.status === status).map((feature) => <AppCard key={feature.slug} feature={feature}/>)}
+            </div>}
           </section>
         ))}
         <div className="mt-14 text-center border border-purple-500/30 bg-purple-950/20 rounded-2xl p-7"><h2 className="text-2xl font-black text-white">Follow the first release.</h2><p className="text-sm text-zinc-300 mt-3">See what&apos;s planned for Kickstarter, how self-hosting works and how to join the launch list.</p><Link href="/kickstarter" className="inline-flex items-center gap-2 mt-5 px-5 py-3 rounded-xl bg-gradient-to-r from-void-purple to-indigo-600 text-white font-bold text-sm min-h-[44px]">Explore Kickstarter <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link></div>
