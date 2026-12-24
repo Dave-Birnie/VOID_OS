@@ -3,55 +3,57 @@ import Link from "next/link";
 import { ArrowRight, ChevronLeft } from "lucide-react";
 import { MarketingHeader } from "@/components/MarketingHeader";
 import { MarketingFooter } from "@/components/MarketingFooter";
-import { ProductScreenshot } from "@/components/ProductScreenshot";
-import { PRODUCT_FEATURES, PRODUCT_STATUS_ORDER, ROADMAP_STAGES, type ProductFeature } from "@/lib/marketingCatalog";
+import { AppIcon } from "@/components/AppIcon";
+import { Showcase, type ShownApp } from "@/components/Showcase";
+import { FIRST_LAUNCH, tierPrice } from "@/lib/campaign";
+import { DEMOS } from "@/lib/demos";
+import { PACKAGES, ROADMAP_STAGES } from "@/lib/marketingCatalog";
+import { siteConfig } from "@/lib/site";
+import "../home.css";
+
+const description = "Watch every VOID OS app at work: short recordings of Daily Ops, Battle Board, Brain Dump, Gideon and more, grouped by Kickstarter package. AI is optional.";
 export const metadata: Metadata = {
-  title: "Apps & Features",
-  description: "Explore VOID OS apps including Daily Ops, Battle Board, Brain Dump, Gideon and more. See first-release features, AI requirements and the roadmap.",
+  title: "Apps & Features", description,
   alternates: { canonical: "/apps" },
-  openGraph: { title: "VOID OS Apps & Features", description: "Explore the modular tools behind a gamified, self-hosted Life OS.", url: "/apps" },
+  openGraph: { title: "See every VOID OS app in action", description, url: "/apps", images: [siteConfig.ogImage] },
 };
-const intros = {
-  "Core feature": "The connected dashboard and capture tools at the heart of VOID OS.",
-  "First release planned": "Early Bird and Builder: five apps plus the bonus exercise database. If the campaign is funded, the goal is the end of February 2027. There is no public download yet.",
-  "Expected in 2027": "New apps come out every few weeks, not all at once. The goal is to have all 20 out by the end of July 2027. They are still being tested, so timing and scope may change before delivery.",
+const SAY = {
+  builder: { title: "the first release", when: `Goal: ${FIRST_LAUNCH}, if funded`, text: "The dashboard, Brain Dump and Gideon come with every software package. Then there are five apps and a bonus exercise library. Early Bird is the same software at a lower price, for 10 backers.", price: [tierPrice("Early Bird"), tierPrice("Builder")], jump: "First release" },
+  full: { title: "seven more apps", when: ROADMAP_STAGES[0].title, text: "Everything in Builder, plus food, workouts, goals, a journal and sermons. They come out a few at a time, once each one is tested.", price: [tierPrice("Full")], jump: "7 more apps" },
+  complete: { title: "all 20 apps", when: ROADMAP_STAGES[1].title, text: "Everything in Full, plus these eight. Premium has the same apps, and is planned to get each one early.", price: [tierPrice("Complete"), tierPrice("Premium")], jump: "8 more apps" },
 } as const;
-const grid = "grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4";
-function AppCard({ feature, level: Title = "h3" }: { feature: ProductFeature; level?: "h3" | "h4" }) {
-  return (
-    <article className="rounded-2xl p-4 bg-void-card/60 border border-zinc-800 flex flex-col hover:border-purple-500/40">
-      <ProductScreenshot feature={feature} card/>
-      <div className="flex flex-wrap items-center gap-1.5 mt-4 text-[10px] font-mono"><span className="rounded-full border border-zinc-700 text-zinc-300 px-2 py-1">{feature.pillar}</span><span className={"rounded-full px-2 py-1 border " + (feature.ai === "No AI required" ? "text-emerald-300 border-emerald-500/30 bg-emerald-950/30" : "text-purple-300 border-purple-500/30 bg-purple-950/30")}>{feature.ai}</span>{feature.status === "Expected in 2027" && <span className="rounded-full border border-cyan-500/30 bg-cyan-950/30 text-void-cyan px-2 py-1">{feature.status}</span>}</div>
-      <Title className="text-xl font-bold text-white mt-3">{feature.name}</Title><p className="text-zinc-400 mt-2 text-sm leading-relaxed flex-1">{feature.description}</p><Link href={"/apps/" + feature.slug} className="mt-4 min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-purple-300 hover:text-white" aria-label={"Explore " + feature.name}>Explore feature <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link>
-    </article>
-  );
-}
+
 export default function AppDirectoryPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="home min-h-screen flex flex-col">
+      <div className="home-sky" aria-hidden="true"><i /><i /></div>
       <MarketingHeader />
-      <main id="main-content" className="flex-1 w-full max-w-7xl mx-auto px-4 md:px-6 py-12">
-        <Link href="/" className="inline-flex items-center gap-1 text-purple-300 text-sm hover:text-white"><ChevronLeft className="w-4 h-4"/>Overview</Link>
-        <div className="mt-4 max-w-3xl"><p className="text-void-cyan font-mono text-xs font-bold uppercase tracking-widest">Build your own Life OS</p><h1 className="text-4xl sm:text-5xl font-black text-white mt-3">Apps &amp; features</h1><p className="text-zinc-300 text-base leading-relaxed mt-4">Choose the tools that suit your life. Discover what each one does, how it connects to your daily workflow and whether it needs AI.</p>
-          <div className="flex flex-wrap gap-2 mt-5 text-xs text-zinc-300"><span className="rounded-full border border-emerald-500/35 bg-emerald-950/30 px-3 py-1.5">No AI required = core workflow does not need a model</span><span className="rounded-full border border-purple-500/35 bg-purple-950/30 px-3 py-1.5">AI optional = more capabilities with your own key</span></div>
+      <main id="main-content" className="flex-1 w-full">
+        <div className="max-w-[1240px] mx-auto px-5 pt-10">
+          <Link href="/" className="inline-flex min-h-[44px] items-center gap-1 text-purple-300 text-sm hover:text-white"><ChevronLeft className="w-4 h-4" aria-hidden="true" />Overview</Link>
+          <h1 className="mt-2 text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.05]">See every app <span>in action.</span></h1>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-zinc-300">These are real recordings of our test build, with sample data. Every app is still being tested, so things can change before release. They all work without AI; “AI optional” means an app can do more with your own AI key.</p>
+          <nav aria-label="Kickstarter packages" className="grid grid-cols-3 sm:flex gap-2 mt-6">{PACKAGES.map((p) => <a key={p.id} href={"#" + p.id} className="rounded-xl border border-zinc-700 bg-void-card/70 text-white px-3 sm:px-4 py-2 min-h-[46px] sm:flex items-center gap-2 font-bold hover:border-purple-500">{p.name}<span className="block text-sm sm:text-base font-medium text-zinc-400">{SAY[p.id].jump}</span></a>)}</nav>
         </div>
-        <nav aria-label="Directory sections" className="flex flex-wrap gap-2 mt-8">{PRODUCT_STATUS_ORDER.map((status, i) => <a key={status} className="rounded-xl border border-zinc-700 bg-void-card/70 text-zinc-200 px-4 py-2 min-h-[44px] flex items-center text-sm font-bold hover:border-purple-500/60" href={"#section-" + i}>{status}</a>)}</nav>
-        {PRODUCT_STATUS_ORDER.map((status, i) => (
-          <section id={"section-" + i} key={status} className="mt-12 scroll-mt-32">
-            <div className="max-w-3xl"><h2 className="text-2xl font-black text-white">{status === "Core feature" ? "The foundation" : status === "First release planned" ? "Version one: end of February 2027, if funded" : "Expected in 2027"}</h2><p className="text-sm text-zinc-400 leading-relaxed mt-2">{intros[status]}</p></div>
-            {status === "Expected in 2027" ? ROADMAP_STAGES.map((stage) => (
-              <div key={stage.title} className="mt-8"><h3 className="text-xl font-bold text-white">{stage.title}</h3><p className="text-sm text-zinc-400 mt-1">{stage.note}</p>
-                <div className={grid + " mt-4"}>{stage.features.map((feature) => <AppCard key={feature.slug} feature={feature} level="h4"/>)}</div>
-              </div>
-            )) : <div className={grid + " mt-6"}>
-              {PRODUCT_FEATURES.filter((feature) => feature.status === status).map((feature) => <AppCard key={feature.slug} feature={feature}/>)}
-            </div>}
-          </section>
-        ))}
-        <div className="mt-14 text-center border border-purple-500/30 bg-purple-950/20 rounded-2xl p-7"><h2 className="text-2xl font-black text-white">Follow the first release.</h2><p className="text-sm text-zinc-300 mt-3">See what&apos;s planned for Kickstarter, how self-hosting works and how to join the launch list.</p><Link href="/kickstarter" className="inline-flex items-center gap-2 mt-5 px-5 py-3 rounded-xl bg-gradient-to-r from-void-purple to-indigo-600 text-white font-bold text-sm min-h-[44px]">Explore Kickstarter <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link></div>
+        {PACKAGES.map((p) => {
+          const say = SAY[p.id];
+          const apps: ShownApp[] = p.features.map((f) => ({ slug: f.slug, name: f.name, label: f.label, ai: f.ai, demo: DEMOS[f.slug], icon: <AppIcon slug={f.slug} pillar={f.pillar} /> }));
+          return (
+            <Showcase key={p.id} id={p.id} apps={apps}>
+              <p className="show-when"><i className={p.first ? "" : "later"}>{p.first ? "First release" : "Later"}</i>{say.when}</p>
+              <h2>{p.name}: <span>{say.title}</span></h2>
+              <p className="show-lead">{say.text}</p>
+              <p className="show-price">{say.price.map((t) => <b key={t}>{t}</b>)}</p>
+            </Showcase>
+          );
+        })}
+        <section className="max-w-[1240px] mx-auto px-5 pb-16"><div className="rounded-3xl border border-purple-500/30 bg-purple-950/20 p-7 sm:p-10">
+          <h2>Pick what fits you.</h2>
+          <p className="mt-4 text-zinc-300 max-w-2xl leading-relaxed">You buy it once, install it on your own hosting and get two years of updates. Dates are goals, not promises.</p>
+          <div className="hero-go"><Link href="/kickstarter#reward-tiers" className="go">Compare the tiers <ArrowRight aria-hidden="true" /></Link><Link href="/kickstarter#waitlist" className="go-2">Get launch updates</Link></div>
+        </div></section>
       </main>
-      <MarketingFooter/>
+      <MarketingFooter />
     </div>
   );
 }
-

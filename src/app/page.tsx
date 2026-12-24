@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { SplashScreen } from "@/components/SplashScreen";
 import { VisitorAiChatbot } from "@/components/VisitorAiChatbot";
 import { Waitlist } from "@/components/Waitlist";
-import { BrainDumpDemo } from "@/components/BrainDumpDemo";
+import { Showcase } from "@/components/Showcase";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { useSessionProfile } from "@/lib/useSessionProfile";
 import { ArrowRight } from "lucide-react";
@@ -14,7 +14,10 @@ import { DayWalk } from "@/components/home/DayWalk";
 import { Stats } from "@/components/home/Stats";
 import { Roadmap } from "@/components/home/Roadmap";
 import { ALL_APPS, FIRST_LAUNCH } from "@/lib/campaign";
+import { DEMOS } from "@/lib/demos";
 import "./home.css";
+
+const BRAIN_DUMP = [{ slug: "brain-dump", name: "Brain Dump", label: "Get it out of your head", ai: "AI optional", demo: DEMOS["brain-dump"] }];
 
 export default function HomePage() {
   const [showSplash, setShowSplash] = useState(false);
@@ -44,7 +47,10 @@ export default function HomePage() {
         </section>
         <Stats />
         <DayWalk />
-        <BrainDumpDemo />
+        <Showcase id="brain-dump-demo" flip apps={BRAIN_DUMP} after={<><Link href="/apps" className="go">See every app in action <ArrowRight aria-hidden="true" /></Link><Link href="/apps/brain-dump" className="go-2">More about Brain Dump</Link></>}>
+          <h2>One brain dump. <span>Two organized lists.</span></h2>
+          <p className="show-lead">Type or say what&apos;s on your mind. VOID OS sorts it into the right apps, and saves nothing until you say yes.</p>
+        </Showcase>
         <Roadmap />
         <Waitlist developer />
         <p className="text-center text-sm text-zinc-400 px-4 pt-2 pb-14">Already following the build? <Link href={user ? "/dev-journey" : "/login"} className="text-purple-300 font-bold hover:text-white">{user ? "Open the Dev Journey portal" : "Sign in or create a free account"}</Link></p>
