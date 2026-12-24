@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Plus, Save, Trash2, Eye, EyeOff, FileText } from "lucide-react";
 import { readBlogMedia, safeImageUrl } from "@/lib/blog-media";
+import { BLOG_IMAGE_ACCEPT, clipboardImage, imageUploadError } from "@/lib/blog-image-data";
 import type { BlogPost } from "@/lib/blog";
 import { savePost, deletePost, togglePublish, importSeoDrafts } from "@/app/admin/blog/actions";
 
@@ -70,9 +71,10 @@ export function BlogAdmin({ posts, scheduleAvailable, loadError }: { posts: Blog
   };
 
   const uploadImage = async (file: File | undefined, featured: boolean) => {
-    if (!file || uploading) return;
-    if (file.size > 1_500_000) {
-      setStatus({ kind: "err", msg: "Choose an image under 1.5 MB (resize or export as WebP first)." });
+    if (!file || uploading || busy) return;
+    const validationError = imageUploadError(file);
+    if (validationError) {
+      setStatus({ kind: "err", msg: validationError });
       return;
     }
     setUploading(true);
@@ -85,10 +87,25 @@ export function BlogAdmin({ posts, scheduleAvailable, loadError }: { posts: Blog
       if (!res.ok || !result.url) throw new Error(result.error || "Upload failed.");
       if (featured) setDraft(d => ({ ...d, cover_url: result.url }));
       else setInlineUrl(result.url);
-      setStatus({ kind: "ok", msg: "Image uploaded. Add its description before saving." });
+      setStatus({ kind: "ok", msg: featured ? "Featured image uploaded. Add its description before saving." : "Article image uploaded. Add its description and select Insert image at cursor." });
     } catch (err) {
       setStatus({ kind: "err", msg: err instanceof Error ? err.message : "Upload failed." });
     } finally { setUploading(false); }
+  };
+
+  const pasteImage = (event: React.ClipboardEvent<HTMLElement>, featured: boolean, allowText = false) => {
+    const file = clipboardImage(event.clipboardData);
+    if (!file && allowText) return; // Normal Markdown and URL paste in the editor is unchanged.
+    event.preventDefault();
+    if (!file) {
+      setStatus({ kind: "err", msg: "Copy an image or screenshot first, then paste here. For a link, use the Image URL field." });
+      return;
+    }
+    if (uploading || busy) {
+      setStatus({ kind: "err", msg: "Wait for the current upload or save to finish, then paste again." });
+      return;
+    }
+    void uploadImage(file, featured);
   };
 
   const startNew = () => {
@@ -188,6 +205,7 @@ export function BlogAdmin({ posts, scheduleAvailable, loadError }: { posts: Blog
 
         {status && (
           <div
+            role={status.kind === "err" ? "alert" : "status"}
             className={`mb-4 px-4 py-2.5 rounded-xl text-xs border ${
               status.kind === "ok"
                 ? "bg-emerald-950/30 border-emerald-500/40 text-emerald-300"
@@ -280,13 +298,20 @@ export function BlogAdmin({ posts, scheduleAvailable, loadError }: { posts: Blog
             </label>
             <div className="md:col-span-3 rounded-xl border border-zinc-800 p-4 space-y-3">
               <h3 className="text-xs font-bold text-white">Featured image</h3>
-              <p className="text-[11px] text-zinc-400">Shown on the blog card, article and social previews. Only upload images intended for public use. PNG, JPEG or WebP, up to 1.5 MB.</p>
+              <p className="text-[11px] text-zinc-400">Shown on the blog card, article and social previews. Only upload images intended for public use. PNG, JPEG, WebP or GIF, up to 1.5 MB. Avoid rapidly flashing animations.</p>
               <label className="block text-xs">Image URL
                 <input value={draft.cover_url} onChange={e => setDraft({ ...draft, cover_url: e.target.value })}
                   className="mt-1 w-full px-3 py-2 rounded-lg bg-black border border-zinc-800 text-xs" placeholder="https://… or upload below" />
               </label>
-              <input aria-label="Upload featured image" type="file" accept="image/png,image/jpeg,image/webp" disabled={uploading || busy}
+              <input aria-label="Upload featured image" type="file" accept={BLOG_IMAGE_ACCEPT} disabled={uploading || busy}
                 className="block text-xs w-full" onChange={e => { void uploadImage(e.target.files?.[0], true); e.target.value = ""; }} />
+              <label className="block text-xs">Paste featured image
+                <textarea aria-describedby="featured-paste-help" rows={2} value="" onChange={() => {}} disabled={uploading || busy}
+                  onPaste={e => pasteImage(e, true)}
+                  className="mt-1 w-full resize-none rounded-lg border border-dashed border-zinc-600 bg-black px-3 py-2 text-xs focus:border-void-purple focus:outline-none focus:ring-2 focus:ring-void-purple/50"
+                  placeholder="Click here, then paste the copied image" />
+              </label>
+              <p id="featured-paste-help" className="text-[11px] text-zinc-400">Copy a screenshot or image, then press Ctrl+V (Windows) or Command+V (Mac) here. Add alt text after uploading.</p>
               <label className="block text-xs">Image description (alt text)
                 <input value={draft.cover_alt} onChange={e => setDraft({ ...draft, cover_alt: e.target.value })}
                   className="mt-1 w-full px-3 py-2 rounded-lg bg-black border border-zinc-800 text-xs" placeholder="Describe what the image shows" />
@@ -301,11 +326,23 @@ export function BlogAdmin({ posts, scheduleAvailable, loadError }: { posts: Blog
             </div>
             <div className="md:col-span-3 rounded-xl border border-zinc-800 p-4 space-y-2">
               <h3 className="text-xs font-bold text-white">Insert an image into the article</h3>
+              <p className="text-[11px] text-zinc-400">PNG, JPEG, WebP or GIF, up to 1.5 MB. Images are publicly accessible after upload.</p>
               <label className="block text-xs">Image URL
                 <input value={inlineUrl} onChange={e => setInlineUrl(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg bg-black border border-zinc-800 text-xs" placeholder="https://… or upload below" />
               </label>
-              <input type="file" aria-label="Upload article image" accept="image/png,image/jpeg,image/webp" disabled={uploading || busy}
+              <input type="file" aria-label="Upload article image" accept={BLOG_IMAGE_ACCEPT} disabled={uploading || busy}
                 className="block w-full text-xs" onChange={e => { void uploadImage(e.target.files?.[0], false); e.target.value = ""; }} />
+              <label className="block text-xs">Paste article image
+                <textarea aria-describedby="inline-paste-help" rows={2} value="" onChange={() => {}} disabled={uploading || busy}
+                  onPaste={e => pasteImage(e, false)}
+                  className="mt-1 w-full resize-none rounded-lg border border-dashed border-zinc-600 bg-black px-3 py-2 text-xs focus:border-void-purple focus:outline-none focus:ring-2 focus:ring-void-purple/50"
+                  placeholder="Click here, then paste the copied image" />
+              </label>
+              <p id="inline-paste-help" className="text-[11px] text-zinc-400">Paste here or directly in the Markdown editor. Add alt text, then insert the uploaded image at the cursor. For an animated GIF, upload the original file if your clipboard converts it to a still image.</p>
+              {safeImageUrl(inlineUrl) && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img src={safeImageUrl(inlineUrl)!} alt={inlineAlt || "Article image preview"} className="max-h-40 max-w-full rounded-lg object-contain" referrerPolicy="no-referrer" />
+              )}
               <label className="block text-xs">Image description
                 <input value={inlineAlt} onChange={e => setInlineAlt(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg bg-black border border-zinc-800 text-xs" />
               </label>
@@ -316,6 +353,8 @@ export function BlogAdmin({ posts, scheduleAvailable, loadError }: { posts: Blog
               <span className="text-[10px] text-zinc-400 uppercase">Content (Markdown)</span>
               <textarea
                 ref={bodyRef}
+                onPaste={e => pasteImage(e, false, true)}
+                aria-describedby="inline-paste-help"
                 value={draft.content_md}
                 onChange={(e) => setDraft({ ...draft, content_md: e.target.value })}
                 rows={12}

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { imageMime, MAX_BLOG_IMAGE_BYTES, mediaKey } from "@/lib/blog-image-data";
+import { matchesImageMime, imageUploadError, MAX_BLOG_IMAGE_BYTES, mediaKey } from "@/lib/blog-image-data";
 
 export const runtime = "nodejs";
 
@@ -16,10 +16,12 @@ export async function POST(request: Request) {
     const length = Number(request.headers.get("content-length") || 0);
     if (length > MAX_BLOG_IMAGE_BYTES + 10000) return NextResponse.json({ error: "Image is too large (1.5 MB maximum)." }, { status: 413 });
     const file = (await request.formData()).get("image");
-    if (!(file instanceof Blob) || file.size > MAX_BLOG_IMAGE_BYTES) return NextResponse.json({ error: "Choose an image under 1.5 MB." }, { status: 400 });
+    if (!(file instanceof Blob)) return NextResponse.json({ error: "Choose an image." }, { status: 400 });
+    const validationError = imageUploadError(file);
+    if (validationError) return NextResponse.json({ error: validationError }, { status: 400 });
     const bytes = Buffer.from(await file.arrayBuffer());
-    const mime = imageMime(bytes);
-    if (!mime) return NextResponse.json({ error: "Use a PNG, JPEG or WebP image." }, { status: 400 });
+    const mime = matchesImageMime(bytes, file.type);
+    if (!mime) return NextResponse.json({ error: "Use a valid PNG, JPEG, WebP or GIF image." }, { status: 400 });
     const id = randomUUID();
     const client = await createClient();
     const { error } = await client.from("site_content").insert({
