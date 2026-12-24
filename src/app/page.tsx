@@ -13,7 +13,7 @@ import { LifeRing } from "@/components/home/LifeRing";
 import { DayWalk } from "@/components/home/DayWalk";
 import { Stats } from "@/components/home/Stats";
 import { Roadmap } from "@/components/home/Roadmap";
-import { FIRST_LAUNCH } from "@/lib/campaign";
+import { ALL_APPS, FIRST_LAUNCH } from "@/lib/campaign";
 import "./home.css";
 
 export default function HomePage() {
@@ -38,7 +38,7 @@ export default function HomePage() {
             <h1>Level up <span>in real life.</span></h1>
             <p className="hero-lead">VOID OS puts your to-dos, workouts, prayers and goals on one dashboard, and turns doing them into a game. It runs on your own hosting, with no monthly fee.</p>
             <div className="hero-go"><a href="#waitlist" className="go">Get launch updates <ArrowRight aria-hidden="true" /></a><Link href="/kickstarter#reward-tiers" className="go-2">See the tiers</Link></div>
-            <p className="hero-when"><b>Go-live goal for Early Bird and Builder: {FIRST_LAUNCH}.</b> New apps follow roughly monthly through 2027.</p>
+            <p className="hero-when"><b>Go-live goal for Early Bird and Builder: {FIRST_LAUNCH}.</b> New apps follow every few weeks, with all 20 out by the {ALL_APPS}.</p>
           </div>
           <LifeRing />
         </section>
