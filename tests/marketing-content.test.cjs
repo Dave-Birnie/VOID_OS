@@ -17,7 +17,7 @@ const { CAMPAIGN_TIERS, CAMPAIGN_FAQ, kickstarterUrl } = importTs("src/lib/campa
 test("Directory has unique, internally connected feature pages", () => {
   const ids = PRODUCT_FEATURES.map(f => f.slug);
   assert.equal(new Set(ids).size, ids.length);
-  assert.equal(ids.length, 22);
+  assert.equal(ids.length, 23);
   assert.equal(PILLARS.length, 5);
   for (const f of PRODUCT_FEATURES) {
     assert.match(f.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);

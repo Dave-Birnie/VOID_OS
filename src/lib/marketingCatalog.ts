@@ -162,6 +162,12 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
     highlights: ["Keep a list of what to bring up next time.", "Write about your sessions, or just let it out.", "Gather what helps you, and who to call, for a hard day."],
     connects: ["journal"],
   },
+  {
+    slug: "habit-forge", name: "Habit Forge", label: "Small habits that get stronger", pillar: "Focus", status: "Roadmap preview", ai: "No AI required",
+    description: "A planned habit tracker that doesn't punish a missed day. Tick off a small habit and watch it grow from Spark to Forged. When life gets in the way, do the small version and it still counts.",
+    highlights: ["Choose every day, certain days or a few times a week.", "Set a small version of each habit for hard days.", "Count the days since you quit something, kept on its own private page."],
+    connects: ["daily-brief", "goal-architecture"],
+  },
 ];
 
 export function getProductFeature(slug: string) {
