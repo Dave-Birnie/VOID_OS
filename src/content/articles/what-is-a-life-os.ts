@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["life os", "productivity"],
   seoDescription: "A Life OS is one system for your tasks, goals, habits and notes. Learn what goes in one, the main ways to build it, and whether you need it.",
   excerpt: "What people mean by a Life OS, what goes in one, and how to tell if you need it.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/screens/dashboard.webp","alt":"VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks"} -->
+
 A Life OS, short for life operating system, is one place to run your life. Your tasks, goals, habits, notes and plans live together, so they can work together.
 
 The name comes from computers. An operating system sits underneath your apps and keeps them working as one. A Life OS tries to do the same for the parts of your day.
@@ -61,6 +62,8 @@ Don't build the whole thing in a weekend. Try this for two weeks:
 3. Do a five-minute review every Sunday.
 
 If that helps, add one more piece. If it doesn't, you've lost very little.
+
+![VOID OS demonstration of the Daily Brief with task priorities and progress](/screens/brief.webp)
 
 ## Where VOID OS fits
 

@@ -3,15 +3,16 @@
 import React, { useState, useEffect, useRef } from "react";
 import { MessageSquare, X, Send, Bot, Sparkles, HelpCircle } from "lucide-react";
 import { ChatTranscript } from "@/lib/supabase/client";
+import { CAMPAIGN_TIERS } from "@/lib/campaign";
 
-export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = ({ developer = false }) => {
+export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<
     { sender: "user" | "gideon"; text: string; time: string }[]
   >([
     {
       sender: "gideon",
-      text: "Greetings! I'm Gideon, your VOID OS Assistant. Are you interested in VOID Online (our ready-to-use hosted version) or self-hosting as a Developer? Ask me anything about our passes, BYOK AI model, or Watch-the-Dev logs!",
+      text: "Hi! I’m the VOID OS product guide. Ask about the self-hosted Kickstarter, Brain Dump, optional AI, or the proposed backer rewards.",
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     },
   ]);
@@ -42,7 +43,7 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = ({ developer 
       session_id: sessionIdRef.current,
       messages: updatedMessages,
       summary: "Visitor inquiring about VOID OS tiers & setup",
-      pinch_points: ["Interested in SaaS vs BYOK difference", "Evaluating Watch-the-Dev pass price"],
+      pinch_points: ["Interested in self-hosting and optional AI", "Evaluating proposed rewards"],
       created_at: new Date().toISOString(),
     };
 
@@ -72,23 +73,20 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = ({ developer 
       let gideonReply = "";
       const lower = userText.toLowerCase();
 
-      if (lower.includes("price") || lower.includes("pricing") || lower.includes("tier") || lower.includes("cost") || lower.includes("plan")) {
-        gideonReply =
-          developer ? "The Kickstarter tiers are all one-time pledges: Fan $25 (build videos), Early Bird $149 (10 spots), Builder $199, Full $299, and Premium $649 (10 spots, set up for you)." :
-          "VOID OS offers two paths! 1) VOID Online (our hosted version) starting at $10/mo ($15/mo Pro, $25/mo All-Access) with an optional $10/mo AI Upgrade. 2) Kickstarter tiers, all one-time pledges: Fan $25 (build videos), Early Bird $149 (10 spots), Builder $199, Full $299, and Premium $649 (10 spots, set up for you).";
-      } else if (lower.includes("ai") || lower.includes("token") || lower.includes("byok")) {
-        gideonReply =
-          developer ? "You bring your own AI key: plug in one from Claude, OpenAI, Gemini, or Grok, and you pay that company directly for what you use." :
-          "Every app is AI-integrated via Bring-Your-Own-Key (BYOK) — plug in your own key for Claude, OpenAI, Gemini, or Grok. The optional $10/mo VOID Online AI Upgrade uses server-side credits with two credit banks: Monthly Allowance (resets monthly) and non-expiring Top-Up Credits!";
-      } else if (lower.includes("watch") || lower.includes("dev") || lower.includes("journey")) {
-        gideonReply =
-          "The $25 Fan tier on Kickstarter includes the Watch-the-Dev Pass, which unlocks unfiltered weekly YouTube unlisted devlog videos, written engineering deep dives, beta app testing, and community chat access directly with Dave!";
-      } else if (lower.includes("register") || lower.includes("account") || lower.includes("free")) {
-        gideonReply =
-          "You can click 'Register Free' in the header to create an account via Email, Google OAuth, or Facebook OAuth to access the user portal!";
+      if (/price|pricing|tier|cost|pledge|reward|campaign/.test(lower)) {
+        gideonReply = "The proposed Kickstarter rewards are " + CAMPAIGN_TIERS.map((tier) => tier.name + " $" + tier.price).join(", ") + ". These are planning figures, not final prices or a checkout. See /kickstarter for the details and join the free launch waitlist.";
+      } else if (lower.includes("brain dump") || lower.includes("braindump")) {
+        gideonReply = "Brain Dump accepts several thoughts or clear instructions in one place. For example, enter one personal task for Daily Ops and one work task for Field Base. Select Sort it out, review the suggested actions, then decide whether to save. See the animated example on the home page.";
+      } else if (/\bai\b|token|byok|gideon|key/.test(lower)) {
+        gideonReply = "Basic workflows do not need an AI key. Gideon has built-in help and supported commands; optional richer features can use your own supported AI-provider key. Any provider charges are separate.";
+      } else if (/update|own|self.host|install|hosting|subscription/.test(lower)) {
+        gideonReply = "The planned self-hosted software reward is a one-time purchase. Install on compatible PHP 8.1+ and MySQL hosting. Keep the delivered version, with two years of updates proposed; optional paid upgrades may follow. Your own hosting and any optional AI-provider charges are separate.";
+      } else if (/watch|dev|journey/.test(lower)) {
+        gideonReply = "The proposed Fan reward includes build videos and the Watch-the-Dev Portal, not software. Reward pricing and availability will be confirmed on the official campaign page.";
+      } else if (/register|account|free|waitlist/.test(lower)) {
+        gideonReply = "The free launch waitlist is on the home and Kickstarter pages. It is not a purchase or pledge. You can also create a free community account or sign in.";
       } else {
-        gideonReply =
-          "VOID OS is built for high-performance habit tracking and life management with complete data sovereignty. Would you like to explore the interactive simulator sandbox or register a free account?";
+        gideonReply = "VOID OS is a gamified, self-hosted Life OS in development, connecting daily tasks, goals, faith, focus and health. Explore the apps directory, the Brain Dump demo, or the Kickstarter page.";
       }
 
       const finalMsgs = [...newMsgs, { sender: "gideon" as const, text: gideonReply, time: timeStr }];
@@ -128,9 +126,9 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = ({ developer 
               </div>
               <div>
                 <h4 className="font-mono font-bold text-sm text-white flex items-center gap-1.5">
-                  Gideon AI <Sparkles className="w-3 h-3 text-purple-400" />
+                  Gideon Guide <Sparkles className="w-3 h-3 text-purple-400" />
                 </h4>
-                <span className="text-[9px] font-mono text-zinc-400 block">VOID OS Public Sales Assistant</span>
+                <span className="text-[9px] font-mono text-zinc-400 block">VOID OS Product Guide</span>
               </div>
             </div>
             <button
@@ -165,7 +163,7 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = ({ developer 
             {isTyping && (
               <div className="flex items-center gap-1.5 text-void-cyan text-xs">
                 <Bot className="w-3.5 h-3.5 animate-spin" />
-                <span className="animate-pulse">Gideon is thinking...</span>
+                <span className="animate-pulse">Preparing an answer...</span>
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -180,10 +178,10 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = ({ developer 
               Pricing Tiers?
             </button>
             <button
-              onClick={() => setInput(developer ? "How does the AI work?" : "How does the $10 AI upgrade work?")}
+              onClick={() => setInput("How does optional AI work?")}
               className="px-2.5 py-1 rounded-full border border-cyan-500/20 bg-cyan-500/10 hover:bg-cyan-500/20 whitespace-nowrap"
             >
-              {developer ? "How does the AI work?" : "$10 AI Upgrade?"}
+              Optional AI?
             </button>
             <button
               onClick={() => setInput("What is Watch-the-Dev pass?")}

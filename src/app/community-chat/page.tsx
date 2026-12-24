@@ -22,7 +22,7 @@ export default async function CommunityChatPage() {
 
   return (
     <div className="min-h-screen flex flex-col font-mono selection:bg-void-purple selection:text-white">
-      <Header mode="consumer" user={profile} />
+      <Header mode="developer" user={profile} />
 
       <main id="main-content" className="flex-1 max-w-4xl mx-auto px-4 md:px-6 py-10 w-full">
         <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-purple-400 hover:text-white mb-6">

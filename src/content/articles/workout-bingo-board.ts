@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["workout bingo", "fitness"],
   seoDescription: "Make a workout bingo board that fits the equipment you own. Includes a ready-made 5x5 board, simple rules and ideas for prizes.",
   excerpt: "Twenty-five small squares are easier to start than one big fitness goal.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/screens/board.webp","alt":"VOID OS demonstration Battle Board with exercise and habit squares, progress checkmarks and categories"} -->
+
 Workout bingo is simple. You fill a grid with small fitness tasks, cross them off as you do them, and win when you complete a line. It works because each square is small, and you get to choose which one to do next.
 
 Here's how to make a board you'll finish.
@@ -18,6 +19,8 @@ Here's how to make a board you'll finish.
 Write down what's really in the house: dumbbells, a mat, a resistance band, a bike, a set of stairs. If you have nothing, that's fine. Your body, a wall and a chair go a long way.
 
 Only use exercises you can do with what's on that list. A square you can't do is a square that kills the board.
+
+![VOID OS demonstration Exercise DB with body-area, equipment and difficulty filters](/screens/exercises.webp)
 
 ## Step 2: Mix four kinds of squares
 

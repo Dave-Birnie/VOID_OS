@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["morning routine", "daily planning"],
   seoDescription: "Plan your day in five minutes with five quick questions. Includes a daily brief template you can copy and a two-minute evening version.",
   excerpt: "Five questions that take five minutes and stop your inbox from planning the day for you.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/blog-art/flexible-time-blocking.webp","alt":"Editorial illustration of flexible time blocks and daily planning"} -->
+
 If you don't plan your day, your inbox will do it for you. You don't need a two-hour morning routine to fix that. You need five minutes and five questions, before you open your messages.
 
 ## The five questions
@@ -56,6 +57,8 @@ If mornings are chaos, plan the night before. Write tomorrow's three tasks and c
 ## What if the list is too long?
 
 If choosing three feels impossible, the list needs a trim before the day does. Try the [20-minute to-do list reset](/blog/overwhelmed-by-your-to-do-list) first, then come back to this tomorrow.
+
+![VOID OS demonstration of the Daily Brief with task priorities and progress](/screens/brief.webp)
 
 Daily Brief, planned for VOID OS, will put this together for you from your tasks, your overdue items and the areas you've been neglecting. The paper version works today.
 `,

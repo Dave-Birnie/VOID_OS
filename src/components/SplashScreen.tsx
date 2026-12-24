@@ -12,11 +12,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
   const [isFading, setIsFading] = useState(false);
 
   const bootMessages = [
-    "[SYS_INIT] Booting VOID OS Kernel v2.4.0...",
+    "[SYS_INIT] Loading VOID OS preview...",
     "[SECURITY] Loading Access Policy Handlers...",
-    "[INTEGRATION] Mounting Stripe Billing Engine Hooks...",
+    "[WORKFLOWS] Preparing Life OS tools...",
     "[AI_CORE] Initializing Gideon Assistant...",
-    "[STORAGE] Verifying Data Sovereignty Vaults...",
+    "[STORAGE] Preparing dashboard preview...",
     "[SYSTEM_READY] VOID OS Active. Initializing User Interface...",
   ];
 

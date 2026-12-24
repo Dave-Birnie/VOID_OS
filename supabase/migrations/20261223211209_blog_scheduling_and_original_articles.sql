@@ -14,7 +14,8 @@ create policy "blog: scheduled publication gate" on public.blog_posts
 
 -- Preserve existing CMS entries, including intentional drafts, and every original slug.
 insert into public.blog_posts (slug,title,excerpt,cover_emoji,content_md,tags,seo_description,published,publish_at,created_at) values
-('how-to-do-a-brain-dump', 'How to Do a Brain Dump (and Sort It After)', 'Get everything out of your head in ten minutes, then sort it into something you can actually finish.', '🧠', '
+('how-to-do-a-brain-dump', 'How to Do a Brain Dump (and Sort It After)', 'Get everything out of your head in ten minutes, then sort it into something you can actually finish.', '🧠', '<!-- void-os-cover:{"url":"/blog-art/work-personal.webp","alt":"Editorial illustration of organizing personal and work commitments"} -->
+
 A brain dump is exactly what it sounds like. You write down everything on your mind, in any order, without judging it. The point is to stop using your head as a storage unit.
 
 The dump is the easy part. Most people stop there and end up with a messy page they never look at again. The sorting is what makes it useful.
@@ -78,9 +79,12 @@ After sorting:
 
 It is the same list, but now you can act on it.
 
+![VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks](/screens/dashboard.webp)
+
 This is also the idea behind Brain Dump in VOID OS, the Life OS we''re building. You talk, it sorts your words into tasks, and you check the list before anything is saved. Until then, a pen and a timer work very well.
 ', ARRAY['brain dump','planning']::text[], 'A simple 10-minute brain dump method: get everything out of your head, sort it into four piles, and turn it into a list you can finish.', true, '2026-12-23T13:00:00Z'::timestamptz, '2026-12-23T13:00:00Z'::timestamptz),
-('new-year-goals-you-will-keep', 'How to Set New Year Goals You''ll Actually Keep', 'Turn one vague resolution into a weekly plan that survives past January.', '🎯', '
+('new-year-goals-you-will-keep', 'How to Set New Year Goals You''ll Actually Keep', 'Turn one vague resolution into a weekly plan that survives past January.', '🎯', '<!-- void-os-cover:{"url":"/blog-art/flexible-time-blocking.webp","alt":"Editorial illustration of flexible time blocks and daily planning"} -->
+
 "Get in shape." "Save money." "Read more." These are good wishes, but they don''t tell you what to do on a Tuesday night when you''re tired.
 
 A goal you keep has three things a wish doesn''t: a clear finish line, a small next step, and a time and place to do it. Here is how to add them.
@@ -129,13 +133,16 @@ You will get sick, busy or bored. Decide now what the small version looks like. 
 
 Put that page somewhere you''ll see it every day.
 
+![VOID OS Daily Ops demonstration with today''s and upcoming personal tasks](/screens/ops.webp)
+
 ## Check in once a week
 
 Pick a day and ask three questions. Did I do the action? What got in the way? What''s the plan for this week? Five minutes is enough.
 
 If you miss a week, don''t restart in February or wait for next year. Do the small version tomorrow.
 ', ARRAY['goals','habits']::text[], 'Most New Year goals fail because they stay vague. Use this five-step method to turn one goal into a weekly plan you can keep past January.', true, '2026-12-29T13:00:00Z'::timestamptz, '2026-12-29T13:00:00Z'::timestamptz),
-('life-areas-to-track', '5 Life Areas to Track, and How to Score Them', 'A two-minute check that shows where you''re growing and what you''ve been ignoring.', '🧭', '
+('life-areas-to-track', '5 Life Areas to Track, and How to Score Them', 'A two-minute check that shows where you''re growing and what you''ve been ignoring.', '🧭', '<!-- void-os-cover:{"url":"/screens/dashboard.webp","alt":"VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks"} -->
+
 It''s easy to have a great month at work and not notice that you haven''t exercised or opened a book since the start of it. Tracking a few life areas makes that visible early, while it''s still easy to fix.
 
 You may have seen this done as a "wheel of life" with eight or ten slices. That works, but the more slices you have, the less likely you are to keep it up. Five is enough for most people.
@@ -186,7 +193,8 @@ And if you''re sick or resting, a low score is information. It isn''t a failure.
 
 VOID OS, the Life OS we''re building, is designed around these five areas, each with a level and momentum. You can start with a notebook page today.
 ', ARRAY['life balance','life os']::text[], 'Five life areas worth tracking, a two-minute way to score each one, and what to do when one is slipping. No complicated wheel needed.', true, '2026-12-31T13:00:00Z'::timestamptz, '2026-12-31T13:00:00Z'::timestamptz),
-('what-is-a-life-os', 'What Is a Life OS? A Plain-English Guide', 'What people mean by a Life OS, what goes in one, and how to tell if you need it.', '🖥️', '
+('what-is-a-life-os', 'What Is a Life OS? A Plain-English Guide', 'What people mean by a Life OS, what goes in one, and how to tell if you need it.', '🖥️', '<!-- void-os-cover:{"url":"/screens/dashboard.webp","alt":"VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks"} -->
+
 A Life OS, short for life operating system, is one place to run your life. Your tasks, goals, habits, notes and plans live together, so they can work together.
 
 The name comes from computers. An operating system sits underneath your apps and keeps them working as one. A Life OS tries to do the same for the parts of your day.
@@ -240,11 +248,14 @@ Don''t build the whole thing in a weekend. Try this for two weeks:
 
 If that helps, add one more piece. If it doesn''t, you''ve lost very little.
 
+![VOID OS demonstration of the Daily Brief with task priorities and progress](/screens/brief.webp)
+
 ## Where VOID OS fits
 
 VOID OS is the Life OS we''re building. It starts with a dashboard, a to-do list, a work board and a few life areas that grow as you use it. You install it on your own hosting and keep it, instead of renting it by the month. It isn''t finished yet, and you can follow the build here on the site.
 ', ARRAY['life os','productivity']::text[], 'A Life OS is one system for your tasks, goals, habits and notes. Learn what goes in one, the main ways to build it, and whether you need it.', true, '2027-01-05T13:00:00Z'::timestamptz, '2027-01-05T13:00:00Z'::timestamptz),
-('12-week-goal-plan', 'How to Plan a 12-Week Goal, Week by Week', 'A year is too long to feel urgent. Twelve weeks is long enough to matter and short enough to care about today.', '📅', '
+('12-week-goal-plan', 'How to Plan a 12-Week Goal, Week by Week', 'A year is too long to feel urgent. Twelve weeks is long enough to matter and short enough to care about today.', '📅', '<!-- void-os-cover:{"url":"/blog-art/flexible-time-blocking.webp","alt":"Editorial illustration of flexible time blocks and daily planning"} -->
+
 A year is a strange length for a goal. In January the deadline is too far away to feel real, and by autumn it''s often too late. Twelve weeks fixes both problems. It''s long enough to make real progress and short enough that this week counts.
 
 Here''s a simple way to plan one.
@@ -314,7 +325,8 @@ Take a week off before the next round. Look back at what worked, celebrate it, a
 
 Fill that in today, and start with this week''s first action.
 ', ARRAY['goals','planning']::text[], 'Plan a 12-week goal step by step: choose the finish line, work backward, score each week, and adjust before you fall behind.', true, '2027-01-07T13:00:00Z'::timestamptz, '2027-01-07T13:00:00Z'::timestamptz),
-('broke-your-habit-streak', 'Broke Your Habit Streak? What to Do Next', 'One missed day matters far less than what you do the day after.', '🔗', '
+('broke-your-habit-streak', 'Broke Your Habit Streak? What to Do Next', 'One missed day matters far less than what you do the day after.', '🔗', '<!-- void-os-cover:{"url":"/screens/dashboard.webp","alt":"VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks"} -->
+
 You did it for 23 days in a row. Then you had a late night, a sick kid or a long drive, and the counter went back to zero. It feels like losing everything.
 
 You didn''t. Here''s what the research says, and how to pick it back up.
@@ -358,11 +370,14 @@ If an app makes you feel worse after one hard day, it isn''t helping. Look for o
 - Lets you pause without a penalty
 - Makes a small restart easy
 
+![VOID OS demonstration Battle Board with exercise and habit squares, progress checkmarks and categories](/screens/board.webp)
+
 That''s the thinking behind how VOID OS will handle [life areas](/blog/life-areas-to-track). Your level never goes down, while momentum shows how the last two weeks have gone.
 
 For today, forget the streak. Do the two-minute version.
 ', ARRAY['habits','streaks']::text[], 'Missing one day doesn''t ruin a habit. See what the research says about missed days, and four ways to restart after breaking a streak.', true, '2027-01-12T13:00:00Z'::timestamptz, '2027-01-12T13:00:00Z'::timestamptz),
-('overwhelmed-by-your-to-do-list', 'Overwhelmed by Your To-Do List? Try This Reset', 'A 20-minute reset for when the list is so long you''ve stopped looking at it.', '🌳', '
+('overwhelmed-by-your-to-do-list', 'Overwhelmed by Your To-Do List? Try This Reset', 'A 20-minute reset for when the list is so long you''ve stopped looking at it.', '🌳', '<!-- void-os-cover:{"url":"/blog-art/work-personal.webp","alt":"Editorial illustration of organizing personal and work commitments"} -->
+
 There''s a point where a to-do list stops helping. It gets so long that opening it makes you feel worse, so you stop opening it. Then things really start slipping.
 
 You don''t need more willpower. You need a shorter list. This takes about 20 minutes.
@@ -387,6 +402,8 @@ If something has been overdue for a month and nothing bad has happened, that tel
 Go through the rest and ask, "If I had never written this down, would I miss it?" If the answer is no, delete it.
 
 Move the "someday" ideas to a separate list. They''re good ideas, but they don''t belong next to things you need to do this week.
+
+![VOID OS Daily Ops demonstration with today''s and upcoming personal tasks](/screens/ops.webp)
 
 ## Minutes 16 to 20: Pick three
 
@@ -415,7 +432,8 @@ You can do a paper version now. Draw a tree and add a leaf for every task you fi
 
 If the overwhelm goes beyond your task list and doesn''t let up, please talk to someone you trust or a health professional.
 ', ARRAY['overwhelm','to-do list']::text[], 'Too many tasks and no idea where to start? A 20-minute reset to cut your to-do list down, handle overdue items and see what''s causing it.', true, '2027-01-14T13:00:00Z'::timestamptz, '2027-01-14T13:00:00Z'::timestamptz),
-('gamified-habit-tracker', 'Do Gamified Habit Trackers Really Work?', 'XP and levels can help. They can also wear off. Here''s how to tell which you''ll get.', '🎮', '
+('gamified-habit-tracker', 'Do Gamified Habit Trackers Really Work?', 'XP and levels can help. They can also wear off. Here''s how to tell which you''ll get.', '🎮', '<!-- void-os-cover:{"url":"/screens/board.webp","alt":"VOID OS demonstration Battle Board with exercise and habit squares, progress checkmarks and categories"} -->
+
 Gamified habit trackers give you points, levels and streaks for doing things you meant to do anyway. Some people love them. Others feel silly after a week. So do they work?
 
 ## What the research says
@@ -459,11 +477,14 @@ You can test the idea before you download anything:
 
 If you look forward to adding up your points, a gamified tracker will probably suit you. If it feels like a chore, use a simple checklist and don''t feel bad about it.
 
+![VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks](/screens/dashboard.webp)
+
 ## Our approach
 
 VOID OS will use XP, but there''s no character or fantasy world. Finishing real tasks will earn XP in [five areas of your life](/blog/life-areas-to-track), so you can see where you''re growing and where you''re slipping. The game layer is there to show you the truth, and the to-do list underneath has to be good without it.
 ', ARRAY['gamification','habits']::text[], 'XP, levels and streaks can help you build habits, but not for everyone. What the research says, and how to choose a gamified habit tracker.', true, '2027-01-19T13:00:00Z'::timestamptz, '2027-01-19T13:00:00Z'::timestamptz),
-('productivity-apps-without-a-subscription', 'Productivity Apps Without a Subscription', 'Four ways to stop renting your to-do list, with the trade-offs of each.', '💳', '
+('productivity-apps-without-a-subscription', 'Productivity Apps Without a Subscription', 'Four ways to stop renting your to-do list, with the trade-offs of each.', '💳', '<!-- void-os-cover:{"url":"/blog-art/data-sovereignty.webp","alt":"Editorial illustration of protected data on a self-hosted server"} -->
+
 A few dollars a month doesn''t sound like much. Then you add up the to-do app, the habit tracker, the notes app, the budget tool and the journal. At $8 each, five apps cost $480 a year, every year.
 
 There are good alternatives. Each one has a trade-off, so here is an honest look.
@@ -527,7 +548,8 @@ Subscriptions aren''t a trick. They pay for servers, support and steady updates.
 
 VOID OS will be a one-time purchase that you install on your own hosting. You''ll still pay for the hosting, and for AI if you choose to use it. If you''re wondering what it would replace, start with [What Is a Life OS?](/blog/what-is-a-life-os)
 ', ARRAY['no subscription','productivity apps']::text[], 'Tired of monthly fees? The four kinds of productivity apps without a subscription, what each really costs, and what to check before you buy.', true, '2027-01-21T13:00:00Z'::timestamptz, '2027-01-21T13:00:00Z'::timestamptz),
-('workout-bingo-board', 'How to Make a Workout Bingo Board', 'Twenty-five small squares are easier to start than one big fitness goal.', '💪', '
+('workout-bingo-board', 'How to Make a Workout Bingo Board', 'Twenty-five small squares are easier to start than one big fitness goal.', '💪', '<!-- void-os-cover:{"url":"/screens/board.webp","alt":"VOID OS demonstration Battle Board with exercise and habit squares, progress checkmarks and categories"} -->
+
 Workout bingo is simple. You fill a grid with small fitness tasks, cross them off as you do them, and win when you complete a line. It works because each square is small, and you get to choose which one to do next.
 
 Here''s how to make a board you''ll finish.
@@ -537,6 +559,8 @@ Here''s how to make a board you''ll finish.
 Write down what''s really in the house: dumbbells, a mat, a resistance band, a bike, a set of stairs. If you have nothing, that''s fine. Your body, a wall and a chair go a long way.
 
 Only use exercises you can do with what''s on that list. A square you can''t do is a square that kills the board.
+
+![VOID OS demonstration Exercise DB with body-area, equipment and difficulty filters](/screens/exercises.webp)
 
 ## Step 2: Mix four kinds of squares
 
@@ -593,7 +617,8 @@ If you''re new to exercise, returning from an injury or managing a health condit
 
 Battle Board, planned for VOID OS, works this way. It will come with an exercise library that only suggests what you can do with the equipment you own.
 ', ARRAY['workout bingo','fitness']::text[], 'Make a workout bingo board that fits the equipment you own. Includes a ready-made 5x5 board, simple rules and ideas for prizes.', true, '2027-01-26T13:00:00Z'::timestamptz, '2027-01-26T13:00:00Z'::timestamptz),
-('how-to-memorize-scripture', 'How to Memorize Scripture: A Simple Daily Plan', 'One verse a week, five minutes a day, and a review plan so you don''t lose it.', '📖', '
+('how-to-memorize-scripture', 'How to Memorize Scripture: A Simple Daily Plan', 'One verse a week, five minutes a day, and a review plan so you don''t lose it.', '📖', '<!-- void-os-cover:{"url":"/screens/dashboard.webp","alt":"VOID OS demonstration dashboard showing a King James Version verse above the daily widgets"} -->
+
 "Thy word have I hid in mine heart, that I might not sin against thee." (Psalm 119:11, KJV)
 
 Many of us want to know more Scripture by heart, and feel we have a bad memory. Usually the problem is the method. Reading a verse over and over feels like learning, but recalling it is what makes it stick.
@@ -650,7 +675,8 @@ Keep it to one short verse, add hand motions, and make up a tune. Children often
 
 Word & Spirit, one of the first apps planned for VOID OS, is being designed for this kind of daily practice, using the King James Version. You can begin tonight with a card and a pen.
 ', ARRAY['scripture memory','faith']::text[], 'Memorize Scripture in about five minutes a day. A seven-day plan for one verse, a simple review schedule, and five short KJV verses to start.', true, '2027-01-28T13:00:00Z'::timestamptz, '2027-01-28T13:00:00Z'::timestamptz),
-('5-minute-morning-planning', 'A 5-Minute Morning Planning Routine', 'Five questions that take five minutes and stop your inbox from planning the day for you.', '☀️', '
+('5-minute-morning-planning', 'A 5-Minute Morning Planning Routine', 'Five questions that take five minutes and stop your inbox from planning the day for you.', '☀️', '<!-- void-os-cover:{"url":"/blog-art/flexible-time-blocking.webp","alt":"Editorial illustration of flexible time blocks and daily planning"} -->
+
 If you don''t plan your day, your inbox will do it for you. You don''t need a two-hour morning routine to fix that. You need five minutes and five questions, before you open your messages.
 
 ## The five questions
@@ -699,9 +725,12 @@ If mornings are chaos, plan the night before. Write tomorrow''s three tasks and 
 
 If choosing three feels impossible, the list needs a trim before the day does. Try the [20-minute to-do list reset](/blog/overwhelmed-by-your-to-do-list) first, then come back to this tomorrow.
 
+![VOID OS demonstration of the Daily Brief with task priorities and progress](/screens/brief.webp)
+
 Daily Brief, planned for VOID OS, will put this together for you from your tasks, your overdue items and the areas you''ve been neglecting. The paper version works today.
 ', ARRAY['morning routine','daily planning']::text[], 'Plan your day in five minutes with five quick questions. Includes a daily brief template you can copy and a two-minute evening version.', true, '2027-02-02T13:00:00Z'::timestamptz, '2027-02-02T13:00:00Z'::timestamptz),
-('self-hosted-productivity-apps', 'Self-Hosted Productivity Apps: A Beginner''s Guide', 'What self-hosting means, what it costs, and the part nobody mentions: backups.', '🏠', '
+('self-hosted-productivity-apps', 'Self-Hosted Productivity Apps: A Beginner''s Guide', 'What self-hosting means, what it costs, and the part nobody mentions: backups.', '🏠', '<!-- void-os-cover:{"url":"/blog-art/backup-restore.webp","alt":"Editorial illustration of storage and a verified backup and restore cycle"} -->
+
 When you use most apps, your data lives on the company''s computers. With a self-hosted app, you install the software on space you control. Your notes, tasks and journal stay in your account.
 
 It sounds technical. It can be, but it doesn''t have to be.
@@ -755,7 +784,8 @@ Don''t begin with your finances or your private journal. Try a to-do list or a r
 
 VOID OS is being designed for the first kind of self-hosting. The plan is that you upload it to basic web hosting, answer a few questions on a setup page and sign in, with no command line. You can read more about the idea in [What Is a Life OS?](/blog/what-is-a-life-os)
 ', ARRAY['self-hosted','data ownership']::text[], 'New to self-hosting? What it means, what it costs, the risks to plan for, and a checklist for choosing your first self-hosted productivity app.', true, '2027-02-04T13:00:00Z'::timestamptz, '2027-02-04T13:00:00Z'::timestamptz),
-('what-is-byok-ai', 'What Is BYOK AI? Bring Your Own Key, Explained', 'How to use AI features without paying every app a separate monthly AI fee.', '🔑', '
+('what-is-byok-ai', 'What Is BYOK AI? Bring Your Own Key, Explained', 'How to use AI features without paying every app a separate monthly AI fee.', '🔑', '<!-- void-os-cover:{"url":"/blog-art/data-sovereignty.webp","alt":"Editorial illustration of protected data on a self-hosted server"} -->
+
 BYOK stands for "bring your own key". In an app with BYOK AI, you connect your own account from an AI provider, such as OpenAI, Google or Anthropic. The app uses your account for its AI features, and the provider bills you directly.
 
 ## What''s a key?
@@ -801,9 +831,12 @@ BYOK is a good fit if you use AI a little in several apps, want to see your cost
 
 ## How we''ll use it
 
+![VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks](/screens/dashboard.webp)
+
 VOID OS will use BYOK for its AI features, such as sorting a spoken [brain dump](/blog/how-to-do-a-brain-dump) into tasks. The plan is for everything else to work without a key. If you''re also deciding where to run your apps, read the [beginner''s guide to self-hosting](/blog/self-hosted-productivity-apps).
 ', ARRAY['BYOK','AI']::text[], 'BYOK AI means you connect your own AI account to an app and pay the provider directly. How it works, what it costs and how to stay safe.', true, '2027-02-09T13:00:00Z'::timestamptz, '2027-02-09T13:00:00Z'::timestamptz),
-('voice-to-do-list', 'How to Turn Voice Notes Into a To-Do List', 'Talking is faster than typing. The trick is what happens after you stop talking.', '🎙️', '
+('voice-to-do-list', 'How to Turn Voice Notes Into a To-Do List', 'Talking is faster than typing. The trick is what happens after you stop talking.', '🎙️', '<!-- void-os-cover:{"url":"/blog-art/work-personal.webp","alt":"Editorial illustration of organizing personal and work commitments"} -->
+
 Your best reminders show up when your hands are full. You''re driving, cooking, or carrying a sleeping toddler. Talking is the quickest way to catch them.
 
 The trouble comes later. A phone full of voice notes nobody has listened to isn''t a to-do list. Here''s how to close that gap.
@@ -862,6 +895,8 @@ Capture means nothing without review. Once a day, open the list, fix the mistake
 Use hands-free only, and pull over if it needs your eyes. No task is worth it.
 
 ## What we''re building
+
+![VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks](/screens/dashboard.webp)
 
 Brain Dump is the main feature planned for VOID OS. You''ll tap the mic, say everything on your mind, and get separate tasks sorted into your personal and work lists. You check the list before anything is saved. It''s the third way above, without the copying and pasting.
 ', ARRAY['voice notes','to-do list']::text[], 'Capture tasks by voice and turn them into a clean to-do list. Three ways to do it, what to say so it works, and how to sort it all after.', true, '2027-02-11T13:00:00Z'::timestamptz, '2027-02-11T13:00:00Z'::timestamptz)

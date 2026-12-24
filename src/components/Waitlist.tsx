@@ -4,12 +4,11 @@ import React, { useEffect, useState } from "react";
 import { Rocket, CheckCircle2, Users } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 
-// Launch goal: our first cohort of monthly VOID Online members.
+// Launch goal for the free self-hosted campaign waitlist.
 const GOAL = 50;
 
-// The same list and count in both modes. Developer mode talks about the Kickstarter,
-// consumer mode about the monthly VOID Online plans.
-export const Waitlist: React.FC<{ developer?: boolean }> = ({ developer = false }) => {
+// Preserves the existing shared signup table, now displayed only for Kickstarter.
+export const Waitlist: React.FC<{ developer?: boolean }> = () => {
   const [count, setCount] = useState<number | null>(null);
   const [display, setDisplay] = useState(0);
   const [email, setEmail] = useState("");
@@ -25,12 +24,12 @@ export const Waitlist: React.FC<{ developer?: boolean }> = ({ developer = false 
         const { data, error } = await supabase.rpc("void_waitlist_count");
         if (!active) return;
         if (error) {
-          setCount(0);
+          setCount(null);
           return;
         }
         setCount(typeof data === "number" ? data : 0);
       } catch {
-        if (active) setCount(0);
+        if (active) setCount(null);
       }
     })();
     return () => {
@@ -42,6 +41,7 @@ export const Waitlist: React.FC<{ developer?: boolean }> = ({ developer = false 
   useEffect(() => {
     if (count === null) return;
     const target = count;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setDisplay(target); return; }
     const duration = 900;
     const start = performance.now();
     let raf = 0;
@@ -76,7 +76,7 @@ export const Waitlist: React.FC<{ developer?: boolean }> = ({ developer = false 
       }
       setCount((c) => (c === null ? 1 : c + 1));
       setStatus("joined");
-      setMessage("You're on the list! We'll email you the moment " + (developer ? "the Kickstarter" : "VOID Online") + " opens.");
+      setMessage("You're on the VOID OS launch list! Thank you for your support.");
     } catch {
       setStatus("error");
       setMessage("Something went wrong. Please try again in a moment.");
@@ -88,7 +88,7 @@ export const Waitlist: React.FC<{ developer?: boolean }> = ({ developer = false 
   const spotsLeft = Math.max(GOAL - (count ?? 0), 0);
 
   return (
-    <section id="waitlist" className="max-w-5xl mx-auto px-4 md:px-6 py-10">
+    <section id="waitlist" className="max-w-5xl mx-auto px-4 md:px-6 py-10 scroll-mt-32">
       <div className="relative overflow-hidden rounded-3xl border border-purple-500/40 bg-gradient-to-br from-purple-950/40 via-[#100f1a] to-black p-6 md:p-10 shadow-2xl">
         <div className="absolute -top-24 -right-24 w-72 h-72 bg-void-purple/30 rounded-full blur-[120px] pointer-events-none" />
 
@@ -96,21 +96,17 @@ export const Waitlist: React.FC<{ developer?: boolean }> = ({ developer = false 
           {/* Copy + form */}
           <div className="flex-1 w-full font-mono">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/40 bg-purple-950/30 text-[10px] text-purple-300 uppercase tracking-widest font-bold">
-              <Rocket className="w-3.5 h-3.5" aria-hidden="true" /> {developer ? "Join the VOID OS waitlist" : "Join the VOID Online waitlist"}
+              <Rocket className="w-3.5 h-3.5" aria-hidden="true" /> Join the VOID OS waitlist
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-white mt-4">
-              {developer ? "Be first in line when we launch." : "Be one of our first 50 members."}
+              Be first in line when we launch.
             </h2>
             <p className="text-zinc-400 text-xs md:text-sm mt-2 leading-relaxed">
-              {developer ? (
-                <>Leave your email and we&apos;ll tell you the moment the Kickstarter opens. Help us reach <strong className="text-white">{GOAL} people</strong> before launch.</>
-              ) : (
-                <>VOID Online opens to a founding cohort of <strong className="text-white">{GOAL} monthly members</strong>. Join the waitlist to claim your spot and get launch-day access.</>
-              )}
+              Leave your email for Kickstarter updates and help us reach <strong className="text-white">{GOAL} people</strong> before launch. Signup is free; it is not a pledge or a guaranteed reward.
             </p>
 
             {status === "joined" ? (
-              <div className="mt-6 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-emerald-300 text-sm">
+              <div role="status" className="mt-6 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-emerald-300 text-sm">
                 <CheckCircle2 className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
                 <span>{message}</span>
               </div>
@@ -142,7 +138,7 @@ export const Waitlist: React.FC<{ developer?: boolean }> = ({ developer = false 
                 >
                   {status === "loading" ? "Joining…" : "Join the Waitlist →"}
                 </button>
-                {status === "error" && <p className="text-xs text-red-400">{message}</p>}
+                {status === "error" && <p role="alert" className="text-xs text-red-400">{message}</p>}
               </form>
             )}
           </div>
@@ -151,14 +147,14 @@ export const Waitlist: React.FC<{ developer?: boolean }> = ({ developer = false 
           <div className="w-full lg:w-72 flex-shrink-0">
             <div className="rounded-2xl bg-black/50 border border-zinc-800 p-6 text-center font-mono">
               <div className="flex items-center justify-center gap-1.5 text-[10px] text-zinc-400 uppercase tracking-widest">
-                <Users className="w-3.5 h-3.5 text-void-cyan" aria-hidden="true" /> {developer ? "On the waitlist" : "Founding members"}
+                <Users className="w-3.5 h-3.5 text-void-cyan" aria-hidden="true" /> On the waitlist
               </div>
               <div className="mt-2 flex items-end justify-center gap-1.5">
-                <span className="text-5xl font-black text-white tabular-nums">{shown}</span>
+                <span className="text-5xl font-black text-white tabular-nums">{count === null ? "—" : shown}</span>
                 <span className="text-lg text-zinc-500 font-bold mb-1">/ {GOAL}</span>
               </div>
 
-              <div className="mt-4 h-3 w-full rounded-full bg-zinc-800 overflow-hidden" role="progressbar" aria-valuenow={shown} aria-valuemin={0} aria-valuemax={GOAL} aria-label="Waitlist progress">
+              <div className="mt-4 h-3 w-full rounded-full bg-zinc-800 overflow-hidden" role="progressbar" aria-valuenow={count === null ? undefined : Math.min(shown, GOAL)} aria-valuemin={0} aria-valuemax={GOAL} aria-label="Waitlist progress">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-void-purple to-void-cyan transition-[width] duration-700 ease-out"
                   style={{ width: `${pct}%` }}
@@ -166,10 +162,10 @@ export const Waitlist: React.FC<{ developer?: boolean }> = ({ developer = false 
               </div>
 
               <p className="mt-3 text-[11px] text-zinc-400">
-                {spotsLeft > 0 ? (
-                  <><strong className="text-void-cyan">{spotsLeft}</strong> {developer ? "to go to reach our goal" : "spots left"}</>
+                {count === null ? "Live count unavailable" : spotsLeft > 0 ? (
+                  <><strong className="text-void-cyan">{spotsLeft}</strong> to go to reach our goal</>
                 ) : (
-                  <span className="text-void-cyan font-bold">{developer ? "Goal reached. Thank you!" : "Goal reached — join the next cohort!"}</span>
+                  <span className="text-void-cyan font-bold">Goal reached. Thank you!</span>
                 )}
               </p>
             </div>

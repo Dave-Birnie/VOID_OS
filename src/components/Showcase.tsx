@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 // Real screens of the installed product, with a made-up person's data.
 // The numbers come from the product itself: update them when a release changes them.
@@ -7,7 +8,7 @@ const STATS = [
   ["533", "exercises, each with a how-to video"],
   ["105", "badges to earn"],
   ["5", "life areas that level up"],
-  ["$0", "a month to VOID OS"],
+  ["$0", "mandatory monthly VOID OS fee on proposed self-hosted tiers"],
 ];
 
 const PHONES = [
@@ -22,7 +23,7 @@ export const Showcase: React.FC = () => (
     <div className="text-center max-w-2xl mx-auto mb-8">
       <h2 className="text-2xl md:text-3xl font-extrabold text-white">See VOID OS</h2>
       <p className="text-zinc-400 mt-2 text-xs md:text-sm">
-        Real screens from the version backers install. It runs in your browser, on your computer and your phone.
+        Real development-build screenshots with demo data, shown on mobile. Layout and features may change before release.
       </p>
     </div>
 
@@ -35,21 +36,6 @@ export const Showcase: React.FC = () => (
       ))}
     </dl>
 
-    <figure className="rounded-2xl border border-blue-500/30 overflow-hidden bg-black shadow-2xl">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/screens/dashboard.webp"
-        width={1600}
-        height={1075}
-        loading="lazy"
-        alt="The VOID OS dashboard: five life areas with levels and XP, a Brain Dump box, today's to-dos and the Daily Brief"
-        className="w-full h-auto"
-      />
-      <figcaption className="px-5 py-4 text-xs text-zinc-400 border-t border-zinc-800">
-        <strong className="text-white">Your dashboard.</strong> Move, resize or remove any part of it. Gideon, your assistant, is always one press away.
-      </figcaption>
-    </figure>
-
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
       {PHONES.map(([file, name, about]) => (
         <figure key={file} className="rounded-2xl border border-zinc-800 overflow-hidden bg-black">
@@ -58,6 +44,7 @@ export const Showcase: React.FC = () => (
           <figcaption className="px-4 py-3 text-xs text-zinc-400 border-t border-zinc-800">
             <strong className="block text-white">{name}</strong>
             {about}
+            <Link href={"/apps/" + ({ board: "battle-board", brief: "daily-brief", ops: "daily-ops", exercises: "exercise-db" }[file] || "dashboard")} className="block mt-2 text-purple-300 hover:text-white min-h-[32px]">Explore {name} →</Link>
           </figcaption>
         </figure>
       ))}

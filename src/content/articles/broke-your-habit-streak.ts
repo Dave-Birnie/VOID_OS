@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["habits", "streaks"],
   seoDescription: "Missing one day doesn't ruin a habit. See what the research says about missed days, and four ways to restart after breaking a streak.",
   excerpt: "One missed day matters far less than what you do the day after.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/screens/dashboard.webp","alt":"VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks"} -->
+
 You did it for 23 days in a row. Then you had a late night, a sick kid or a long drive, and the counter went back to zero. It feels like losing everything.
 
 You didn't. Here's what the research says, and how to pick it back up.
@@ -51,6 +52,8 @@ If an app makes you feel worse after one hard day, it isn't helping. Look for on
 - Shows recent activity separately
 - Lets you pause without a penalty
 - Makes a small restart easy
+
+![VOID OS demonstration Battle Board with exercise and habit squares, progress checkmarks and categories](/screens/board.webp)
 
 That's the thinking behind how VOID OS will handle [life areas](/blog/life-areas-to-track). Your level never goes down, while momentum shows how the last two weeks have gone.
 

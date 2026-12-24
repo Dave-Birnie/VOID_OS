@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["gamification", "habits"],
   seoDescription: "XP, levels and streaks can help you build habits, but not for everyone. What the research says, and how to choose a gamified habit tracker.",
   excerpt: "XP and levels can help. They can also wear off. Here's how to tell which you'll get.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/screens/board.webp","alt":"VOID OS demonstration Battle Board with exercise and habit squares, progress checkmarks and categories"} -->
+
 Gamified habit trackers give you points, levels and streaks for doing things you meant to do anyway. Some people love them. Others feel silly after a week. So do they work?
 
 ## What the research says
@@ -51,6 +52,8 @@ You can test the idea before you download anything:
 4. Track it on paper for two weeks.
 
 If you look forward to adding up your points, a gamified tracker will probably suit you. If it feels like a chore, use a simple checklist and don't feel bad about it.
+
+![VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks](/screens/dashboard.webp)
 
 ## Our approach
 

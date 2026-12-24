@@ -14,7 +14,9 @@ import { BadgeList } from "@/components/BadgeList";
 import { siteConfig } from "@/lib/site";
 import { Store, Video, MessageSquare, Lock, ArrowRight, Trophy } from "lucide-react";
 
-const KICKSTARTER_URL = process.env.NEXT_PUBLIC_KICKSTARTER_URL || "#";
+import { kickstarterUrl } from "@/lib/campaign";
+
+const KICKSTARTER_URL = kickstarterUrl() || "/kickstarter";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -83,17 +85,17 @@ export default async function DashboardPage() {
         <QuickAction href="/dashboard/store" icon={<Store className="w-5 h-5" />} title="Visit Store" sub="Install apps" external={false} />
         <QuickAction
           href={hasPass ? "/dev-journey" : KICKSTARTER_URL}
-          external={!hasPass}
+          external={!hasPass && KICKSTARTER_URL.startsWith("https://")}
           icon={hasPass ? <Video className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
           title="Watch the Journey"
-          sub={hasPass ? "Devlogs & videos" : "Unlock on Kickstarter"}
+          sub={hasPass ? "Devlogs & videos" : "See proposed campaign rewards"}
         />
         <QuickAction
           href={hasPass ? "/community-chat" : KICKSTARTER_URL}
-          external={!hasPass}
+          external={!hasPass && KICKSTARTER_URL.startsWith("https://")}
           icon={hasPass ? <MessageSquare className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
           title="Chat with Dev"
-          sub={hasPass ? "Private line to Dave" : "Unlock on Kickstarter"}
+          sub={hasPass ? "Private line to Dave" : "See proposed campaign rewards"}
         />
       </section>
 

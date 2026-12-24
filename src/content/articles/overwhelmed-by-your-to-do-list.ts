@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["overwhelm", "to-do list"],
   seoDescription: "Too many tasks and no idea where to start? A 20-minute reset to cut your to-do list down, handle overdue items and see what's causing it.",
   excerpt: "A 20-minute reset for when the list is so long you've stopped looking at it.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/blog-art/work-personal.webp","alt":"Editorial illustration of organizing personal and work commitments"} -->
+
 There's a point where a to-do list stops helping. It gets so long that opening it makes you feel worse, so you stop opening it. Then things really start slipping.
 
 You don't need more willpower. You need a shorter list. This takes about 20 minutes.
@@ -33,6 +34,8 @@ If something has been overdue for a month and nothing bad has happened, that tel
 Go through the rest and ask, "If I had never written this down, would I miss it?" If the answer is no, delete it.
 
 Move the "someday" ideas to a separate list. They're good ideas, but they don't belong next to things you need to do this week.
+
+![VOID OS Daily Ops demonstration with today's and upcoming personal tasks](/screens/ops.webp)
 
 ## Minutes 16 to 20: Pick three
 

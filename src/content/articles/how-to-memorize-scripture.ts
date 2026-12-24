@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["scripture memory", "faith"],
   seoDescription: "Memorize Scripture in about five minutes a day. A seven-day plan for one verse, a simple review schedule, and five short KJV verses to start.",
   excerpt: "One verse a week, five minutes a day, and a review plan so you don't lose it.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/screens/dashboard.webp","alt":"VOID OS demonstration dashboard showing a King James Version verse above the daily widgets"} -->
+
 "Thy word have I hid in mine heart, that I might not sin against thee." (Psalm 119:11, KJV)
 
 Many of us want to know more Scripture by heart, and feel we have a bad memory. Usually the problem is the method. Reading a verse over and over feels like learning, but recalling it is what makes it stick.

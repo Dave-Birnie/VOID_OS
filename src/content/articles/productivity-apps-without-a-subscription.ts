@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["no subscription", "productivity apps"],
   seoDescription: "Tired of monthly fees? The four kinds of productivity apps without a subscription, what each really costs, and what to check before you buy.",
   excerpt: "Four ways to stop renting your to-do list, with the trade-offs of each.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/blog-art/data-sovereignty.webp","alt":"Editorial illustration of protected data on a self-hosted server"} -->
+
 A few dollars a month doesn't sound like much. Then you add up the to-do app, the habit tracker, the notes app, the budget tool and the journal. At $8 each, five apps cost $480 a year, every year.
 
 There are good alternatives. Each one has a trade-off, so here is an honest look.

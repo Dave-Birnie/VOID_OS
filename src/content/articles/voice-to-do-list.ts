@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["voice notes", "to-do list"],
   seoDescription: "Capture tasks by voice and turn them into a clean to-do list. Three ways to do it, what to say so it works, and how to sort it all after.",
   excerpt: "Talking is faster than typing. The trick is what happens after you stop talking.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/blog-art/work-personal.webp","alt":"Editorial illustration of organizing personal and work commitments"} -->
+
 Your best reminders show up when your hands are full. You're driving, cooking, or carrying a sleeping toddler. Talking is the quickest way to catch them.
 
 The trouble comes later. A phone full of voice notes nobody has listened to isn't a to-do list. Here's how to close that gap.
@@ -67,6 +68,8 @@ Capture means nothing without review. Once a day, open the list, fix the mistake
 Use hands-free only, and pull over if it needs your eyes. No task is worth it.
 
 ## What we're building
+
+![VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks](/screens/dashboard.webp)
 
 Brain Dump is the main feature planned for VOID OS. You'll tap the mic, say everything on your mind, and get separate tasks sorted into your personal and work lists. You check the list before anything is saved. It's the third way above, without the copying and pasting.
 `,
