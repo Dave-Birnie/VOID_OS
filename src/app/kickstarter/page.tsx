@@ -4,6 +4,7 @@ import { ArrowRight, Check, ChevronLeft, Database, Download, KeyRound, Rocket, S
 import { MarketingHeader } from "@/components/MarketingHeader";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { Waitlist } from "@/components/Waitlist";
+import { BetaInterestCallout } from "@/components/BetaInterestCallout";
 import { CAMPAIGN_TIERS, CAMPAIGN_FAQ, kickstarterUrl } from "@/lib/campaign";
 import { REFERRAL_TIERS } from "@/lib/referralTiers";
 export const metadata: Metadata = {
@@ -43,6 +44,7 @@ export default function KickstarterPage() {
           <p className="mt-5 text-sm text-zinc-400">The Fan tier supports the developer content, not the software. The software tiers are planned for self-hosting. <Link href="/apps" className="text-purple-300 hover:text-white font-bold">Browse every planned app and feature</Link>.</p>
         </section>
         <section className="max-w-6xl mx-auto px-4 md:px-6 py-8"><h2 className="text-2xl font-black text-white">Founding community &amp; referrals.</h2><p className="mt-3 text-sm text-zinc-400 max-w-3xl leading-relaxed">The existing free community account has a referral ladder. These are account milestones based on successful referred signups, separate from pledges or waitlist signup.</p><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">{REFERRAL_TIERS.map((tier) => <article key={tier.name} className="rounded-xl border border-zinc-800 bg-black/40 p-4"><p aria-hidden="true" className="text-2xl">{tier.emoji}</p><p className="text-void-cyan font-mono text-xs mt-2">{tier.count} successful referral{tier.count === 1 ? "" : "s"}</p><h3 className="text-base text-white font-bold mt-1">{tier.name}</h3><p className="text-xs text-zinc-400 mt-2">{tier.perk}</p></article>)}</div><Link href="/login" className="inline-flex mt-5 text-purple-300 font-bold text-sm items-center gap-2 hover:text-white">Create a free community account or sign in <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link></section>
+        <BetaInterestCallout/>
         <Waitlist developer/>
         <section className="max-w-4xl mx-auto px-4 md:px-6 py-10 pb-14"><h2 className="text-3xl font-black text-white mb-6">Straight answers.</h2><div className="space-y-3">{CAMPAIGN_FAQ.map(({ question, answer }) => <details key={question} className="rounded-xl border border-zinc-800 bg-void-card/50 p-4"><summary className="cursor-pointer text-white font-bold text-sm min-h-[32px]">{question}</summary><p className="text-sm leading-relaxed text-zinc-300 mt-2">{answer}</p></details>)}</div></section>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq).replace(/</g, "\\u003c") }}/>

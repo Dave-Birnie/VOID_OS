@@ -8,6 +8,7 @@ import { Simulator } from "@/components/Simulator";
 import { Waitlist } from "@/components/Waitlist";
 import { Showcase } from "@/components/Showcase";
 import { BrainDumpDemo } from "@/components/BrainDumpDemo";
+import { BetaInterestCallout } from "@/components/BetaInterestCallout";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { useSessionProfile } from "@/lib/useSessionProfile";
 import { PILLARS, getProductFeature } from "@/lib/marketingCatalog";
@@ -68,6 +69,7 @@ export default function HomePage() {
         </section>
         <BrainDumpDemo />
         <Waitlist developer/>
+        <BetaInterestCallout/>
         <section className="max-w-7xl mx-auto px-4 md:px-6 py-7">
           <div className="rounded-3xl border border-indigo-500/30 bg-gradient-to-br from-indigo-950/30 via-void-card/80 to-black/60 grid lg:grid-cols-2 gap-6 p-6 md:p-9">
             <div>

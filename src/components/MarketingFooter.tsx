@@ -9,6 +9,7 @@ export function MarketingFooter() {
           <Link className="hover:text-white" href="/">Overview</Link>
           <Link className="hover:text-white" href="/apps">Apps</Link>
           <Link className="hover:text-white" href="/kickstarter">Kickstarter</Link>
+          <Link className="hover:text-white" href="/beta">Beta testing</Link>
           <Link className="hover:text-white" href="/blog">Blog</Link>
         </nav>
         <span>© {new Date().getFullYear()} VOID OS · 3amCEO</span>
