@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { validateBetaInterest } from "@/lib/beta-interest";
+import { validateBetaInterest, betaOriginAllowed } from "@/lib/beta-interest";
 import { createBetaInterestClient } from "@/lib/beta-interest-server";
 
 export const runtime = "nodejs";
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   // The website itself sends a same-origin JSON request; never allow another
   // website to silently submit contact details on someone else's behalf.
-  if (origin && origin !== new URL(request.url).origin) return reply({ error: "Invalid request origin." }, 403);
+  if (!betaOriginAllowed(origin, request.url, request.headers.get("host"), process.env.NEXT_PUBLIC_SITE_URL)) return reply({ error: "Invalid request origin." }, 403);
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return reply({ error: "Invalid form." }, 415);
   const declared = Number(request.headers.get("content-length") ?? "0");
   if (!Number.isFinite(declared) || declared < 0 || declared > MAX_BODY) return reply({ error: "The form is too large." }, 413);

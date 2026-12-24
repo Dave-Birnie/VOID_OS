@@ -4,7 +4,9 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const fs = require("node:fs");
 const path = require("node:path");
-const { PGlite } = require(process.env.PGLITE_MODULE || "@electric-sql/pglite");
+let PGlite;
+try { ({ PGlite } = require(process.env.PGLITE_MODULE || "@electric-sql/pglite")); }
+catch (error) { if (process.env.PGLITE_MODULE) throw error; }
 
 const migration = fs.readFileSync(path.join("supabase", "migrations", "20261224013827_void_beta_interest.sql"), "utf8");
 const adminUid = "5f85f1dc-2ac0-44e8-9a32-e7b2d568dd07";
@@ -33,7 +35,7 @@ async function rpc(db, fields = {}) {
   return rows[0].outcome;
 }
 
-test("migration: guarded signup/dedupe, admin-only contact read, no waitlist changes, global throttle", async () => {
+test("migration: guarded signup/dedupe, admin-only contact read, no waitlist changes, global throttle", { skip: !PGlite ? "Provide PGLITE_MODULE for isolated PostgreSQL fixture" : false }, async () => {
   const db = await dbFixture();
   try {
     await claims(db,"anon");

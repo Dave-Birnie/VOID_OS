@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const ts = require("typescript");
 const { outputText } = ts.transpileModule(fs.readFileSync("src/lib/beta-interest.ts", "utf8"), { compilerOptions: { target: ts.ScriptTarget.ES2017, module: ts.ModuleKind.CommonJS } });
 const mod = { exports: {} }; new Function("module", "exports", "require", outputText)(mod,mod.exports,require);
-const { validateBetaInterest, BETA_CONTACT_CONSENT } = mod.exports;
+const { validateBetaInterest, BETA_CONTACT_CONSENT, betaOriginAllowed } = mod.exports;
 const form = { email:" TEST@example.invalid ", name:" Test ", installEnvironment:"shared-hosting", consent:true, consentVersion:BETA_CONTACT_CONSENT, website:"" };
 test("normalizes valid separate beta consent", () => assert.deepEqual(validateBetaInterest(form), { ok:true, value:{ email:"test@example.invalid", name:"Test", installEnvironment:"shared-hosting", consentVersion:BETA_CONTACT_CONSENT } }));
 test("blocks missing consent, invalid payload, excessive input and honeypot", () => {
@@ -20,3 +20,12 @@ test("optional name/environment stay empty, no waitlist writes", () => {
   assert.match(route,/reply\(\{ ok: true \}, 200\)/);
 });
 
+
+test("same-origin validation accepts actual reverse-proxy host but rejects a third-party origin", () => {
+  assert.equal(betaOriginAllowed("http://127.0.0.1:4782","http://localhost:4782/api/beta-interest","127.0.0.1:4782"),true);
+  assert.equal(betaOriginAllowed("https://www.voidos.io","http://localhost:3000/api/beta-interest","www.voidos.io","https://www.voidos.io"),true);
+  assert.equal(betaOriginAllowed("https://evil.invalid","http://localhost:3000/api/beta-interest","evil.invalid","https://www.voidos.io"),false);
+  assert.equal(betaOriginAllowed("http://www.voidos.io","http://localhost:3000/api/beta-interest","www.voidos.io"),false);
+  assert.equal(betaOriginAllowed("null","http://localhost:3000/api/beta-interest","www.voidos.io"),false);
+  assert.equal(betaOriginAllowed("https://www.voidos.io/some-path","https://www.voidos.io/api/beta-interest","www.voidos.io"),false);
+});

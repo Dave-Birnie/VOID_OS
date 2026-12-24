@@ -38,3 +38,27 @@ export function validateBetaInterest(body: unknown): Validation {
   return { ok: true, value: { email, name: name || null, installEnvironment: (environment || null) as BetaInterest["installEnvironment"], consentVersion: BETA_CONTACT_CONSENT } };
 }
 
+
+
+// Next's internal request URL may use localhost behind a reverse proxy.
+// Accept an exact request/canonical site origin or a narrowly scoped loopback
+// Host fallback for local development. Never trust forwarded origin headers.
+export function betaOriginAllowed(origin: string | null, requestUrl: string, host: string | null, canonicalSiteUrl?: string): boolean {
+  if (!origin) return true;
+  try {
+    const source = new URL(origin);
+    const target = new URL(requestUrl);
+    const localHosts = ["localhost", "127.0.0.1", "[::1]"];
+    const sourceIsLocal = localHosts.includes(source.hostname);
+    if (source.origin !== origin) return false;
+    if (source.protocol !== "https:" && !(source.protocol === "http:" && sourceIsLocal)) return false;
+    if (source.origin === target.origin) return true;
+    if (canonicalSiteUrl) {
+      try { if (source.origin === new URL(canonicalSiteUrl).origin) return true; } catch { /* invalid config cannot grant access */ }
+    }
+    const targetIsLocal = [...localHosts, "0.0.0.0"].includes(target.hostname);
+    return Boolean(sourceIsLocal && targetIsLocal && host && source.host.toLowerCase() === host.trim().toLowerCase());
+  } catch {
+    return false;
+  }
+}
