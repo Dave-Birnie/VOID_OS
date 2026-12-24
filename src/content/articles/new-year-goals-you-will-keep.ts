@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["goals", "habits"],
   seoDescription: "Most New Year goals fail because they stay vague. Use this five-step method to turn one goal into a weekly plan you can keep past January.",
   excerpt: "Turn one vague resolution into a weekly plan that survives past January.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/blog-art/flexible-time-blocking.webp","alt":"Editorial illustration of flexible time blocks and daily planning"} -->
+
 "Get in shape." "Save money." "Read more." These are good wishes, but they don't tell you what to do on a Tuesday night when you're tired.
 
 A goal you keep has three things a wish doesn't: a clear finish line, a small next step, and a time and place to do it. Here is how to add them.
@@ -56,6 +57,8 @@ You will get sick, busy or bored. Decide now what the small version looks like. 
 6. Write the small version for bad weeks.
 
 Put that page somewhere you'll see it every day.
+
+![VOID OS Daily Ops demonstration with today's and upcoming personal tasks](/screens/ops.webp)
 
 ## Check in once a week
 

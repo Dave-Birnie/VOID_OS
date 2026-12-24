@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["self-hosted", "data ownership"],
   seoDescription: "New to self-hosting? What it means, what it costs, the risks to plan for, and a checklist for choosing your first self-hosted productivity app.",
   excerpt: "What self-hosting means, what it costs, and the part nobody mentions: backups.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/blog-art/backup-restore.webp","alt":"Editorial illustration of storage and a verified backup and restore cycle"} -->
+
 When you use most apps, your data lives on the company's computers. With a self-hosted app, you install the software on space you control. Your notes, tasks and journal stay in your account.
 
 It sounds technical. It can be, but it doesn't have to be.

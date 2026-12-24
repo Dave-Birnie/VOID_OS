@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["life balance", "life os"],
   seoDescription: "Five life areas worth tracking, a two-minute way to score each one, and what to do when one is slipping. No complicated wheel needed.",
   excerpt: "A two-minute check that shows where you're growing and what you've been ignoring.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/screens/dashboard.webp","alt":"VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks"} -->
+
 It's easy to have a great month at work and not notice that you haven't exercised or opened a book since the start of it. Tracking a few life areas makes that visible early, while it's still easy to fix.
 
 You may have seen this done as a "wheel of life" with eight or ten slices. That works, but the more slices you have, the less likely you are to keep it up. Five is enough for most people.

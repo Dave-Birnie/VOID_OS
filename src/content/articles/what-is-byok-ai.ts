@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["BYOK", "AI"],
   seoDescription: "BYOK AI means you connect your own AI account to an app and pay the provider directly. How it works, what it costs and how to stay safe.",
   excerpt: "How to use AI features without paying every app a separate monthly AI fee.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/blog-art/data-sovereignty.webp","alt":"Editorial illustration of protected data on a self-hosted server"} -->
+
 BYOK stands for "bring your own key". In an app with BYOK AI, you connect your own account from an AI provider, such as OpenAI, Google or Anthropic. The app uses your account for its AI features, and the provider bills you directly.
 
 ## What's a key?
@@ -53,6 +54,8 @@ A good app tells you what it sends, and works without AI if you'd rather not use
 BYOK is a good fit if you use AI a little in several apps, want to see your costs, or like choosing your provider. Built-in AI is a better fit if you want no setup and one predictable bill.
 
 ## How we'll use it
+
+![VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks](/screens/dashboard.webp)
 
 VOID OS will use BYOK for its AI features, such as sorting a spoken [brain dump](/blog/how-to-do-a-brain-dump) into tasks. The plan is for everything else to work without a key. If you're also deciding where to run your apps, read the [beginner's guide to self-hosting](/blog/self-hosted-productivity-apps).
 `,

@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["goals", "planning"],
   seoDescription: "Plan a 12-week goal step by step: choose the finish line, work backward, score each week, and adjust before you fall behind.",
   excerpt: "A year is too long to feel urgent. Twelve weeks is long enough to matter and short enough to care about today.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/blog-art/flexible-time-blocking.webp","alt":"Editorial illustration of flexible time blocks and daily planning"} -->
+
 A year is a strange length for a goal. In January the deadline is too far away to feel real, and by autumn it's often too late. Twelve weeks fixes both problems. It's long enough to make real progress and short enough that this week counts.
 
 Here's a simple way to plan one.

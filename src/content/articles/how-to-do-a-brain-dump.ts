@@ -8,7 +8,8 @@ const article: Article = {
   tags: ["brain dump", "planning"],
   seoDescription: "A simple 10-minute brain dump method: get everything out of your head, sort it into four piles, and turn it into a list you can finish.",
   excerpt: "Get everything out of your head in ten minutes, then sort it into something you can actually finish.",
-  body: `
+  body: `<!-- void-os-cover:{"url":"/blog-art/work-personal.webp","alt":"Editorial illustration of organizing personal and work commitments"} -->
+
 A brain dump is exactly what it sounds like. You write down everything on your mind, in any order, without judging it. The point is to stop using your head as a storage unit.
 
 The dump is the easy part. Most people stop there and end up with a messy page they never look at again. The sorting is what makes it useful.
@@ -71,6 +72,8 @@ After sorting:
 - Buy: milk
 
 It is the same list, but now you can act on it.
+
+![VOID OS demonstration dashboard showing life-area progress, a Brain Dump input and daily tasks](/screens/dashboard.webp)
 
 This is also the idea behind Brain Dump in VOID OS, the Life OS we're building. You talk, it sorts your words into tasks, and you check the list before anything is saved. Until then, a pen and a timer work very well.
 `,
