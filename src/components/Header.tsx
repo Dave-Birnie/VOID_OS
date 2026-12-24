@@ -60,6 +60,7 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
           </Link>
           <Link href="/apps" className="hover:text-void-purple transition-colors">Apps</Link>
           <Link href="/kickstarter" className="hover:text-void-cyan transition-colors">Kickstarter</Link>
+          <Link href="/beta" className="hover:text-void-cyan transition-colors">Beta testing</Link>
           <Link href="/blog" className="flex items-center gap-1.5 hover:text-void-purple transition-colors">
             <FileText className="w-3.5 h-3.5 text-void-purple" aria-hidden="true" />
             Blog
