@@ -20,7 +20,7 @@ export const PILLARS = [
   { name: "Execute", subtitle: "Turn intentions into actions", description: "A personal task list and a work board, connected without being mixed together.", apps: ["daily-ops", "field-base"] },
   { name: "Grow", subtitle: "Make goals measurable", description: "See XP and progress today; connect longer-term goals as the roadmap grows.", apps: ["dashboard", "the-campaign"] },
   { name: "Faith", subtitle: "Make space for what matters", description: "Scripture memory, prayer and reflection, with tools you choose to use.", apps: ["word-and-spirit", "daily-brief", "sermon-library"] },
-  { name: "Focus", subtitle: "Clear your mental clutter", description: "Capture the thoughts competing for attention and choose what to act on next.", apps: ["brain-dump", "gideon"] },
+  { name: "Focus", subtitle: "Clear your mental clutter", description: "Capture the thoughts competing for attention and choose what to act on next.", apps: ["brain-dump", "gideon", "pomodoro-timer"] },
   { name: "Health", subtitle: "Build sustainable habits", description: "Small wins, practical movement and a weekly board designed around consistency.", apps: ["battle-board", "exercise-db"] },
 ] as const;
 
@@ -137,6 +137,24 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
     description: "A planned personal finance workspace to visualize spending and savings goals alongside the rest of your life.",
     highlights: ["Organize personal financial information.", "Keep track of savings goals.", "Use information to plan ahead, without requiring financial advice from an AI."],
     connects: ["goal-architecture", "dashboard"],
+  },
+  {
+    slug: "idea-generator", name: "Idea Generator", label: "Six ideas at a time", pillar: "Grow", status: "Roadmap preview", ai: "AI optional",
+    description: "A planned place to go when you need ideas: a small business, a video, a gift or a free weekend. Say what it is for, and get six, each with a small first step.",
+    highlights: ["Get six ideas at a time, with the effort and the cost to start.", "Save the good ones and write down your own.", "Works from a built-in list; add your own AI key for ideas made around you."],
+    connects: ["brainstorm", "goal-architecture", "pomodoro-timer"],
+  },
+  {
+    slug: "brainstorm", name: "Brainstorm", label: "From rough idea to first steps", pillar: "Focus", status: "Roadmap preview", ai: "AI optional",
+    description: "A planned thinking space where Gideon helps you talk a rough idea or a problem through, then puts it together as a short plan.",
+    highlights: ["Think out loud, by typing or with the talk button.", "Finish with a short plan you can edit, copy or download.", "Send the first steps to Daily Ops, or make the plan a goal."],
+    connects: ["idea-generator", "daily-ops", "goal-architecture"],
+  },
+  {
+    slug: "pomodoro-timer", name: "Pomodoro Timer", label: "One thing at a time", pillar: "Focus", status: "Roadmap preview", ai: "No AI required",
+    description: "A planned focus timer: pick one thing, work on it for 25 minutes, then take a break. It keeps counting when you close the page.",
+    highlights: ["Choose your own focus and break lengths.", "Pick a task from your lists and tick it off when the time is up.", "See your focus minutes for the week and earn XP for full rounds."],
+    connects: ["daily-ops", "field-base", "goal-architecture"],
   },
 ];
 
