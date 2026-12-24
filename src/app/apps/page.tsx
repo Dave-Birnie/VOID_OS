@@ -14,14 +14,14 @@ export const metadata: Metadata = {
 const intros = {
   "Core feature": "The connected dashboard and capture tools at the heart of VOID OS.",
   "First release planned": "The initial Kickstarter software bundle is planned around five apps plus the bonus exercise database. These are features from development, not a statement that a public download is available.",
-  "Roadmap preview": "These apps come out in stages, not all at once. They are planned features; timing, scope and AI requirements may change before delivery.",
+  "Expected in 2027": "These apps come out in stages through 2027, not all at once. They are planned features; timing, scope and AI requirements may change before delivery.",
 } as const;
 const grid = "grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4";
 function AppCard({ feature, level: Title = "h3" }: { feature: ProductFeature; level?: "h3" | "h4" }) {
   return (
     <article className="rounded-2xl p-4 bg-void-card/60 border border-zinc-800 flex flex-col hover:border-purple-500/40">
       <ProductScreenshot feature={feature} card/>
-      <div className="flex flex-wrap items-center gap-1.5 mt-4 text-[10px] font-mono"><span className="rounded-full border border-zinc-700 text-zinc-300 px-2 py-1">{feature.pillar}</span><span className={"rounded-full px-2 py-1 border " + (feature.ai === "No AI required" ? "text-emerald-300 border-emerald-500/30 bg-emerald-950/30" : feature.ai === "AI optional" ? "text-purple-300 border-purple-500/30 bg-purple-950/30" : "text-amber-300 border-amber-500/30 bg-amber-950/30")}>{feature.ai}</span></div>
+      <div className="flex flex-wrap items-center gap-1.5 mt-4 text-[10px] font-mono"><span className="rounded-full border border-zinc-700 text-zinc-300 px-2 py-1">{feature.pillar}</span><span className={"rounded-full px-2 py-1 border " + (feature.ai === "No AI required" ? "text-emerald-300 border-emerald-500/30 bg-emerald-950/30" : feature.ai === "AI optional" ? "text-purple-300 border-purple-500/30 bg-purple-950/30" : "text-amber-300 border-amber-500/30 bg-amber-950/30")}>{feature.ai}</span>{feature.status === "Expected in 2027" && <span className="rounded-full border border-cyan-500/30 bg-cyan-950/30 text-void-cyan px-2 py-1">{feature.status}</span>}</div>
       <Title className="text-xl font-bold text-white mt-3">{feature.name}</Title><p className="text-zinc-400 mt-2 text-sm leading-relaxed flex-1">{feature.description}</p><Link href={"/apps/" + feature.slug} className="mt-4 min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-purple-300 hover:text-white" aria-label={"Explore " + feature.name}>Explore feature <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link>
     </article>
   );
@@ -38,8 +38,8 @@ export default function AppDirectoryPage() {
         <nav aria-label="Directory sections" className="flex flex-wrap gap-2 mt-8">{PRODUCT_STATUS_ORDER.map((status, i) => <a key={status} className="rounded-xl border border-zinc-700 bg-void-card/70 text-zinc-200 px-4 py-2 min-h-[44px] flex items-center text-sm font-bold hover:border-purple-500/60" href={"#section-" + i}>{status}</a>)}</nav>
         {PRODUCT_STATUS_ORDER.map((status, i) => (
           <section id={"section-" + i} key={status} className="mt-12 scroll-mt-32">
-            <div className="max-w-3xl"><h2 className="text-2xl font-black text-white">{status === "Core feature" ? "The foundation" : status === "First release planned" ? "The first release" : "What's on the roadmap"}</h2><p className="text-sm text-zinc-400 leading-relaxed mt-2">{intros[status]}</p></div>
-            {status === "Roadmap preview" ? ROADMAP_STAGES.map((stage) => (
+            <div className="max-w-3xl"><h2 className="text-2xl font-black text-white">{status === "Core feature" ? "The foundation" : status === "First release planned" ? "The first release" : "Expected in 2027"}</h2><p className="text-sm text-zinc-400 leading-relaxed mt-2">{intros[status]}</p></div>
+            {status === "Expected in 2027" ? ROADMAP_STAGES.map((stage) => (
               <div key={stage.title} className="mt-8"><h3 className="text-xl font-bold text-white">{stage.title}</h3><p className="text-sm text-zinc-400 mt-1">{stage.note}</p>
                 <div className={grid + " mt-4"}>{stage.features.map((feature) => <AppCard key={feature.slug} feature={feature} level="h4"/>)}</div>
               </div>

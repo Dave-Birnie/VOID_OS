@@ -31,7 +31,7 @@ test("Directory has unique, internally connected feature pages", () => {
     }
   }
   assert.deepEqual(ROADMAP_STAGES.map(s => s.features.length), [7, 8]);
-  assert.equal(new Set(ROADMAP_STAGES.flatMap(s => s.features)).size, PRODUCT_FEATURES.filter(f => f.status === "Roadmap preview").length);
+  assert.equal(new Set(ROADMAP_STAGES.flatMap(s => s.features)).size, PRODUCT_FEATURES.filter(f => f.status === "Expected in 2027").length);
   for (const pillar of PILLARS) for (const slug of pillar.apps) assert.ok(getProductFeature(slug));
 });
 test("Only established proposal prices, no checkout fallback or hosted upsell", () => {

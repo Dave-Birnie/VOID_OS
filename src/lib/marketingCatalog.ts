@@ -1,7 +1,7 @@
 // Public marketing catalog: intentionally separate from member-portal placeholders.
 // Status describes the Kickstarter roadmap, not whether a package can be purchased today.
 export type Pillar = "Execute" | "Grow" | "Faith" | "Focus" | "Health";
-export type ProductStatus = "Core feature" | "First release planned" | "Roadmap preview";
+export type ProductStatus = "Core feature" | "First release planned" | "Expected in 2027";
 export interface ProductFeature {
   slug: string;
   name: string;
@@ -85,91 +85,91 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
     connects: ["daily-ops", "field-base", "word-and-spirit"], image: { src: "/screens/brief.webp", alt: "Daily Brief mobile screen with demo weather, today's overview, completed tasks and prayer and history tabs.", portrait: true, width: 640, height: 1385 },
   },
   {
-    slug: "nutrition-tracker", name: "Nutrition Tracker", label: "Make meal logging more practical", pillar: "Health", status: "Roadmap preview", ai: "AI feature planned",
+    slug: "nutrition-tracker", name: "Nutrition Tracker", label: "Make meal logging more practical", pillar: "Health", status: "Expected in 2027", ai: "AI feature planned",
     description: "A planned tool for keeping a record of meals, with optional photo-based estimates that you can review and adjust.",
     highlights: ["Record meals in a convenient workflow.", "Planned AI-assisted food photo estimates with user review.", "Keep the focus on useful meal information rather than perfection."],
     connects: ["meal-planner", "cookbook"],
   },
   {
-    slug: "workout-generator", name: "Workout Generator", label: "Plan movement that fits", pillar: "Health", status: "Roadmap preview", ai: "AI feature planned",
+    slug: "workout-generator", name: "Workout Generator", label: "Plan movement that fits", pillar: "Health", status: "Expected in 2027", ai: "AI feature planned",
     description: "A planned tool to assemble workouts around your available equipment, preferences and movement goals.",
     highlights: ["Explore workouts suited to available equipment.", "Use Exercise DB as a movement reference.", "Review any suggested workout and adapt it to your own ability."],
     connects: ["exercise-db", "battle-board"],
   },
   {
-    slug: "meal-planner", name: "Meal Planner", label: "Decide what to cook ahead of time", pillar: "Health", status: "Roadmap preview", ai: "AI feature planned",
+    slug: "meal-planner", name: "Meal Planner", label: "Decide what to cook ahead of time", pillar: "Health", status: "Expected in 2027", ai: "AI feature planned",
     description: "A planned meal-planning space for organizing the meals that work for your household and schedule.",
     highlights: ["Plan meals for the upcoming week.", "Keep meal decisions in one place.", "Pair meal planning with your own recipes."],
     connects: ["cookbook", "nutrition-tracker"],
   },
   {
-    slug: "cookbook", name: "Cookbook", label: "Keep the recipes you love", pillar: "Health", status: "Roadmap preview", ai: "AI optional",
+    slug: "cookbook", name: "Cookbook", label: "Keep the recipes you love", pillar: "Health", status: "Expected in 2027", ai: "AI optional",
     description: "A planned personal recipe library to organize favourite meals and revisit dishes worth making again.",
     highlights: ["Organize your own favourite recipes.", "Find dishes when you need a quick meal idea.", "Connect your recipe library with future meal-planning tools."],
     connects: ["meal-planner", "nutrition-tracker"],
   },
   {
-    slug: "goal-architecture", name: "Goal Architecture", label: "Give the bigger picture a shape", pillar: "Grow", status: "Roadmap preview", ai: "AI optional",
+    slug: "goal-architecture", name: "Goal Architecture", label: "Give the bigger picture a shape", pillar: "Grow", status: "Expected in 2027", ai: "AI optional",
     description: "A planned workspace for clarifying bigger goals and breaking them into the smaller steps you can act on today.",
     highlights: ["Define the larger goal and why it matters.", "Break it into milestones and actionable steps.", "Link your longer-term plans to future execution tools."],
     connects: ["the-campaign", "daily-ops", "dashboard"],
   },
   {
-    slug: "journal", name: "Journal", label: "Give your thoughts a place", pillar: "Focus", status: "Roadmap preview", ai: "AI optional",
+    slug: "journal", name: "Journal", label: "Give your thoughts a place", pillar: "Focus", status: "Expected in 2027", ai: "AI optional",
     description: "A planned space for keeping personal reflections and notes, separate from the tasks and projects you work through each day.",
     highlights: ["Write and revisit personal reflections.", "Capture ideas or notes without turning everything into a task.", "Build a small, repeatable reflection habit."],
     connects: ["brain-dump", "goal-architecture"],
   },
   {
-    slug: "sermon-library", name: "Sermon Library", label: "Remember what you heard on Sunday", pillar: "Faith", status: "Roadmap preview", ai: "AI optional",
+    slug: "sermon-library", name: "Sermon Library", label: "Remember what you heard on Sunday", pillar: "Faith", status: "Expected in 2027", ai: "AI optional",
     description: "A planned home for the sermons you hear: the main points, the Bible passages, and what you want to do about them this week.",
     highlights: ["Write your own notes, or paste them in.", "Planned AI-assisted notes from a public YouTube link, with your own Gemini key.", "Turn a message into one or two things to do this week."],
     connects: ["word-and-spirit", "daily-brief", "dashboard"],
   },
   {
-    slug: "the-campaign", name: "The Campaign", label: "A 12-week goal planner", pillar: "Grow", status: "Roadmap preview", ai: "AI optional",
+    slug: "the-campaign", name: "The Campaign", label: "A 12-week goal planner", pillar: "Grow", status: "Expected in 2027", ai: "AI optional",
     description: "A planned 12-week execution tool: break a large goal into manageable weeks, track progress and adjust your priorities as you learn.",
     highlights: ["Set one clear outcome for a 12-week period.", "Record weekly actions and checkpoints.", "Review what worked and what needs to change before the next sprint."],
     connects: ["goal-architecture", "daily-ops", "field-base"],
   },
   {
-    slug: "money-tracker", name: "Money Tracker", label: "Make money decisions visible", pillar: "Grow", status: "Roadmap preview", ai: "AI optional",
+    slug: "money-tracker", name: "Money Tracker", label: "Make money decisions visible", pillar: "Grow", status: "Expected in 2027", ai: "AI optional",
     description: "A planned personal finance workspace to visualize spending and savings goals alongside the rest of your life.",
     highlights: ["Organize personal financial information.", "Keep track of savings goals.", "Use information to plan ahead, without requiring financial advice from an AI."],
     connects: ["goal-architecture", "dashboard"],
   },
   {
-    slug: "idea-generator", name: "Idea Generator", label: "Six ideas at a time", pillar: "Grow", status: "Roadmap preview", ai: "AI optional",
+    slug: "idea-generator", name: "Idea Generator", label: "Six ideas at a time", pillar: "Grow", status: "Expected in 2027", ai: "AI optional",
     description: "A planned place to go when you need ideas: a small business, a video, a gift or a free weekend. Say what it is for, and get six, each with a small first step.",
     highlights: ["Get six ideas at a time, with the effort and the cost to start.", "Save the good ones and write down your own.", "Works from a built-in list; add your own AI key for ideas made around you."],
     connects: ["brainstorm", "goal-architecture", "pomodoro-timer"],
   },
   {
-    slug: "brainstorm", name: "Brainstorm", label: "From rough idea to first steps", pillar: "Focus", status: "Roadmap preview", ai: "AI optional",
+    slug: "brainstorm", name: "Brainstorm", label: "From rough idea to first steps", pillar: "Focus", status: "Expected in 2027", ai: "AI optional",
     description: "A planned thinking space where Gideon helps you talk a rough idea or a problem through, then puts it together as a short plan.",
     highlights: ["Think out loud, by typing or with the talk button.", "Finish with a short plan you can edit, copy or download.", "Send the first steps to Daily Ops, or make the plan a goal."],
     connects: ["idea-generator", "daily-ops", "goal-architecture"],
   },
   {
-    slug: "pomodoro-timer", name: "Pomodoro Timer", label: "One thing at a time", pillar: "Focus", status: "Roadmap preview", ai: "No AI required",
+    slug: "pomodoro-timer", name: "Pomodoro Timer", label: "One thing at a time", pillar: "Focus", status: "Expected in 2027", ai: "No AI required",
     description: "A planned focus timer: pick one thing, work on it for 25 minutes, then take a break. It keeps counting when you close the page.",
     highlights: ["Choose your own focus and break lengths.", "Pick a task from your lists and tick it off when the time is up.", "See your focus minutes for the week and earn XP for full rounds."],
     connects: ["daily-ops", "field-base", "goal-architecture"],
   },
   {
-    slug: "therapy-vault", name: "Therapy Vault", label: "A locked notebook for therapy", pillar: "Focus", status: "Roadmap preview", ai: "No AI required",
+    slug: "therapy-vault", name: "Therapy Vault", label: "A locked notebook for therapy", pillar: "Focus", status: "Expected in 2027", ai: "No AI required",
     description: "A planned private notebook for the work you do in therapy. It opens with your password, locks again by itself, and nothing you write in it goes to an AI. It is a place for your notes, not a replacement for a therapist.",
     highlights: ["Keep a list of what to bring up next time.", "Write about your sessions, or just let it out.", "Gather what helps you, and who to call, for a hard day."],
     connects: ["journal"],
   },
   {
-    slug: "habit-forge", name: "Habit Forge", label: "Small habits that get stronger", pillar: "Focus", status: "Roadmap preview", ai: "No AI required",
+    slug: "habit-forge", name: "Habit Forge", label: "Small habits that get stronger", pillar: "Focus", status: "Expected in 2027", ai: "No AI required",
     description: "A planned habit tracker that doesn't punish a missed day. Tick off a small habit and watch it grow from Spark to Forged. When life gets in the way, do the small version and it still counts.",
     highlights: ["Choose every day, certain days or a few times a week.", "Set a small version of each habit for hard days.", "Count the days since you quit something, kept on its own private page."],
     connects: ["daily-brief", "goal-architecture"],
   },
   {
-    slug: "second-brain", name: "Second Brain", label: "Write it down once, find it again", pillar: "Focus", status: "Roadmap preview", ai: "AI optional",
+    slug: "second-brain", name: "Second Brain", label: "Write it down once, find it again", pillar: "Focus", status: "Expected in 2027", ai: "AI optional",
     description: "A planned home for everything you want to remember. Write a note, find it later with one word, and link notes that belong together.",
     highlights: ["Search every note, and sort them into notebooks if you like.", "Have a note come back on a day you choose.", "Add your own AI key to ask your notes a question. Notes you mark private are never sent."],
     connects: ["brain-dump", "journal", "brainstorm"],
@@ -179,12 +179,12 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
 /** Apps come out in stages, never all at once: the first release, then the Full tier's apps, then the Premium tier's. */
 const PREMIUM_STAGE: readonly string[] = ["the-campaign", "money-tracker", "idea-generator", "brainstorm", "pomodoro-timer", "therapy-vault", "habit-forge", "second-brain"];
 export const ROADMAP_STAGES = [
-  { title: "Next, after the first release", note: "Planned for the Full and Premium rewards, a few at a time as they are finished.", features: PRODUCT_FEATURES.filter((f) => f.status === "Roadmap preview" && !PREMIUM_STAGE.includes(f.slug)) },
-  { title: "Later on", note: "Planned for the Premium reward, a few at a time once the apps above are out.", features: PRODUCT_FEATURES.filter((f) => f.status === "Roadmap preview" && PREMIUM_STAGE.includes(f.slug)) },
+  { title: "Next, after the first release", note: "Planned for the Full and Premium rewards, a few at a time as they are finished.", features: PRODUCT_FEATURES.filter((f) => f.status === "Expected in 2027" && !PREMIUM_STAGE.includes(f.slug)) },
+  { title: "Later on", note: "Planned for the Premium reward, a few at a time once the apps above are out.", features: PRODUCT_FEATURES.filter((f) => f.status === "Expected in 2027" && PREMIUM_STAGE.includes(f.slug)) },
 ] as const;
 
 export function getProductFeature(slug: string) {
   return PRODUCT_FEATURES.find((feature) => feature.slug === slug);
 }
-export const PRODUCT_STATUS_ORDER: readonly ProductStatus[] = ["Core feature", "First release planned", "Roadmap preview"];
+export const PRODUCT_STATUS_ORDER: readonly ProductStatus[] = ["Core feature", "First release planned", "Expected in 2027"];
 
