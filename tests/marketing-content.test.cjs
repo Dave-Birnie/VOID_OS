@@ -59,6 +59,8 @@ test("first-version target is conditional on funding and later staged releases d
   assert.match(NEXT_APPS, /If Kickstarter is successfully funded/);
   assert.match(NEXT_APPS, /only as they pass testing/);
   assert.match(NEXT_APPS, /not guarantees/);
+  assert.match(NEXT_APPS, /aim for one or two apps per month/);
+  assert.ok(CAMPAIGN_FAQ.some(({answer}) => /one or two apps per month/.test(answer) && /cadence is not guaranteed/.test(answer)));
   for (const name of ["Early Bird","Builder"]) assert.match(CAMPAIGN_TIERS.find(t => t.name === name).when,/if funded and tested/);
   for (const name of ["Full","Complete","Premium"]) assert.match(CAMPAIGN_TIERS.find(t => t.name === name).when,/testing/);
   for (const file of ["src/app/page.tsx","src/app/kickstarter/page.tsx","src/app/apps/page.tsx","src/app/apps/[slug]/page.tsx","src/components/home/Roadmap.tsx","src/lib/campaign.ts","src/lib/marketingCatalog.ts"]) {

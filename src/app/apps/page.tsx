@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const intros = {
   "Core feature": "The connected dashboard and capture tools at the heart of VOID OS.",
   "First release planned": "Early Bird and Builder: five apps plus the bonus exercise database, targeting the end of February 2027 if Kickstarter is successfully funded and testing passes. There is no public download yet; dates are not guaranteed.",
-  "Expected in 2027": "Later apps are planned throughout 2027, not all at once, and will be released only as they pass testing. Timing, scope and AI requirements may change before delivery; dates are not guaranteed.",
+  "Expected in 2027": "Later apps are planned throughout 2027, aiming for one or two apps per month, released only as they pass testing. The cadence is not guaranteed. Timing, scope and AI requirements may change before delivery; dates are not guaranteed.",
 } as const;
 const grid = "grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4";
 function AppCard({ feature, level: Title = "h3" }: { feature: ProductFeature; level?: "h3" | "h4" }) {
