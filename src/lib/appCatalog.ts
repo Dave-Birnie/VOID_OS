@@ -5,6 +5,17 @@
 
 export type AppStatus = "live" | "coming";
 
+// The five life areas. The App Store can show one at a time.
+export const LIFE_AREAS = [
+  { id: "mind", label: "Mind" },
+  { id: "health", label: "Health" },
+  { id: "vocation", label: "Vocation" },
+  { id: "faith", label: "Faith" },
+  { id: "discipline", label: "Discipline" },
+] as const;
+
+export type LifeArea = (typeof LIFE_AREAS)[number]["id"];
+
 export interface CatalogApp {
   id: string; // matches user_apps.app_id
   name: string; // default display name (user-renamable)
@@ -14,6 +25,7 @@ export interface CatalogApp {
   href: string | null;
   status: AppStatus;
   category: string;
+  areas: LifeArea[]; // the first is what the app is mostly about
   stat?: "spiritual" | "love" | "work" | "focus" | "mind" | "strength"; // Life Stat it feeds
 }
 
@@ -27,6 +39,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Core",
+    areas: ["discipline", "vocation"],
     stat: "work",
   },
   {
@@ -38,6 +51,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Gamification",
+    areas: ["health", "discipline"],
     stat: "strength",
   },
   {
@@ -49,6 +63,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Goals",
+    areas: ["discipline", "vocation"],
     stat: "work",
   },
   {
@@ -60,6 +75,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Goals",
+    areas: ["discipline", "mind"],
     stat: "focus",
   },
   {
@@ -71,6 +87,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Habits",
+    areas: ["discipline", "health"],
     stat: "strength",
   },
   {
@@ -82,6 +99,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Productivity",
+    areas: ["vocation", "discipline"],
     stat: "work",
   },
   {
@@ -93,6 +111,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Wellness",
+    areas: ["mind"],
     stat: "mind",
   },
   {
@@ -104,6 +123,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Life",
+    areas: ["health"],
     stat: "strength",
   },
   {
@@ -115,6 +135,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Productivity",
+    areas: ["discipline", "vocation"],
     stat: "work",
   },
   {
@@ -126,6 +147,19 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Faith",
+    areas: ["faith", "mind"],
+    stat: "spiritual",
+  },
+  {
+    id: "sermon_library",
+    name: "Sermon Library",
+    abbr: "SL",
+    tagline: "Remember what you heard.",
+    description: "Keep every sermon: the main points, the passages, and what you want to do about it this week.",
+    href: null,
+    status: "coming",
+    category: "Faith",
+    areas: ["faith", "mind"],
     stat: "spiritual",
   },
   {
@@ -137,6 +171,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Productivity",
+    areas: ["mind", "vocation"],
     stat: "focus",
   },
   {
@@ -148,6 +183,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Ideation",
+    areas: ["mind", "vocation"],
     stat: "mind",
   },
   {
@@ -159,6 +195,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Reflection",
+    areas: ["mind", "discipline"],
     stat: "mind",
   },
   {
@@ -170,6 +207,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Intel",
+    areas: ["discipline", "mind"],
     stat: "focus",
   },
   {
@@ -181,6 +219,7 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Finance",
+    areas: ["vocation", "discipline"],
     stat: "work",
   },
   {
@@ -192,12 +231,20 @@ export const APP_CATALOG: CatalogApp[] = [
     href: null,
     status: "coming",
     category: "Vision",
+    areas: ["faith", "mind"],
     stat: "spiritual",
   },
 ];
 
 export function getApp(id: string): CatalogApp | undefined {
   return APP_CATALOG.find((a) => a.id === id);
+}
+
+// Apps in one life area, the ones that are mostly about it first. No area means all of them.
+export function appsInArea(area?: LifeArea): CatalogApp[] {
+  if (!area) return APP_CATALOG;
+  const main = (a: CatalogApp) => (a.areas[0] === area ? 0 : 1);
+  return APP_CATALOG.filter((a) => a.areas.includes(area)).sort((a, b) => main(a) - main(b));
 }
 
 // Resolve an app's display name, honoring a user's custom rename.

@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getUserAndProfile } from "@/lib/auth";
 import { getActiveAppIds, getAppSettings } from "@/lib/userApps";
-import { APP_CATALOG, appName } from "@/lib/appCatalog";
+import { LIFE_AREAS, appName, appsInArea } from "@/lib/appCatalog";
 import { activateApp, deactivateApp, renameApp } from "./actions";
 
 export const metadata = { title: "App Store" };
@@ -13,13 +13,28 @@ const FILTERS = [
   { id: "installed", label: "Installed" },
 ] as const;
 
+// Keeps the other choice when one of them changes.
+function storeHref(filter: string, area?: string): string {
+  const q = new URLSearchParams();
+  if (filter !== "all") q.set("filter", filter);
+  if (area) q.set("area", area);
+  const s = q.toString();
+  return s ? `/dashboard/store?${s}` : "/dashboard/store";
+}
+
+const chip = (on: boolean) =>
+  `px-4 py-2 rounded-xl border text-xs font-mono font-bold transition-colors ${
+    on ? "themed-accent-bg border-transparent" : "themed-muted themed-border themed-hover hover:opacity-80"
+  }`;
+
 export default async function StorePage({
   searchParams,
 }: {
-  searchParams: Promise<{ filter?: string }>;
+  searchParams: Promise<{ filter?: string; area?: string }>;
 }) {
-  const { filter: raw } = await searchParams;
+  const { filter: raw, area: rawArea } = await searchParams;
   const filter = FILTERS.some((f) => f.id === raw) ? raw! : "all";
+  const area = LIFE_AREAS.find((a) => a.id === rawArea);
 
   const supabase = await createClient();
   const { user } = await getUserAndProfile();
@@ -29,7 +44,7 @@ export default async function StorePage({
   ]);
   const names = settings.app_names ?? {};
 
-  const visible = APP_CATALOG.filter((a) => (filter === "installed" ? active.has(a.id) : true));
+  const visible = appsInArea(area?.id).filter((a) => (filter === "installed" ? active.has(a.id) : true));
 
   return (
     <div>
@@ -46,26 +61,34 @@ export default async function StorePage({
       </p>
 
       {/* Filters */}
-      <div className="flex gap-2 mb-8">
+      <nav aria-label="Show" className="flex flex-wrap gap-2 mb-3">
         {FILTERS.map((f) => (
           <Link
             key={f.id}
-            href={f.id === "all" ? "/dashboard/store" : `/dashboard/store?filter=${f.id}`}
+            href={storeHref(f.id, area?.id)}
             aria-current={filter === f.id ? "true" : undefined}
-            className={`px-4 py-2 rounded-xl border text-xs font-mono font-bold transition-colors ${
-              filter === f.id
-                ? "themed-accent-bg border-transparent"
-                : "themed-muted themed-border themed-hover hover:opacity-80"
-            }`}
+            className={chip(filter === f.id)}
           >
             {f.label}
           </Link>
         ))}
-      </div>
+      </nav>
+      <nav aria-label="Life area" className="flex flex-wrap gap-2 mb-8">
+        {[{ id: undefined, label: "Every area" }, ...LIFE_AREAS].map((a) => (
+          <Link
+            key={a.label}
+            href={storeHref(filter, a.id)}
+            aria-current={area?.id === a.id ? "true" : undefined}
+            className={chip(area?.id === a.id)}
+          >
+            {a.label}
+          </Link>
+        ))}
+      </nav>
 
       {visible.length === 0 ? (
         <p className="text-sm themed-muted border border-dashed themed-border rounded-2xl p-8 text-center">
-          Nothing installed yet. <Link href="/dashboard/store" className="themed-accent hover:opacity-80">Browse all →</Link>
+          {area ? `Nothing installed for ${area.label} yet.` : "Nothing installed yet."} <Link href={storeHref("all", area?.id)} className="themed-accent hover:opacity-80">Browse all →</Link>
         </p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -90,6 +113,9 @@ export default async function StorePage({
                 <div>
                   <h3 className="themed-text font-bold">{display}</h3>
                   <p className="themed-muted text-xs mt-1 leading-relaxed">{app.description}</p>
+                  <p className="themed-muted font-mono text-[10px] mt-2">
+                    {app.areas.map((id) => LIFE_AREAS.find((a) => a.id === id)!.label).join(" · ")}
+                  </p>
                 </div>
 
                 <div className="mt-auto space-y-2">
