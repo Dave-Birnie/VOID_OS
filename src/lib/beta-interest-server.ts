@@ -6,7 +6,12 @@ import { supabaseUrl, supabaseAnonKey, isSupabaseConfigured } from "@/lib/supaba
 // Database grants, validation and rate limits enforce the separate beta boundary.
 export function createBetaInterestClient() {
   if (!isSupabaseConfigured()) return null;
-  return createClient(supabaseUrl, supabaseAnonKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+  return createClient(supabaseUrl, supabaseAnonKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    // Do not cache an availability result or an intake response. A paused or
+    // missing migration must never display a stale open state.
+    global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }) },
+  });
 }
 
 // Availability comes from an RPC created transactionally with the migration.
