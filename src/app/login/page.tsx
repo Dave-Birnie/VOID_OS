@@ -7,6 +7,7 @@ import { Mail, Lock, User, ArrowRight, ShieldCheck } from "lucide-react";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { attachReferral } from "@/app/referral-actions";
+import { pageAfterSignIn } from "@/lib/after-sign-in";
 
 // Attribute a stashed invite code once the user has a session, then clear it.
 async function claimReferral() {
@@ -25,7 +26,7 @@ type Mode = "signin" | "signup";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") ?? "/dashboard";
+  const next = pageAfterSignIn(searchParams.get("next"));
 
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
