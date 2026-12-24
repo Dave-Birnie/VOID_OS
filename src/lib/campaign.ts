@@ -5,7 +5,7 @@ export const CAMPAIGN_TIERS = [
   { name: "Early Bird", price: 149, tag: "Limited proposal", features: ["VOID OS Core: dashboard, Brain Dump, Gideon, life areas and XP", "Daily Ops, Field Base, Battle Board, Word & Spirit and Daily Brief", "Bonus exercise library and Fan access"], note: "Proposed early-backer software tier. Limited availability to be confirmed." },
   { name: "Builder", price: 199, tag: "First version", features: ["Same software bundle as Early Bird", "Bonus exercise library", "Fan access"], note: "The proposed standard software tier." },
   { name: "Full", price: 299, tag: "Expanded roadmap", features: ["Everything in Builder", "Nutrition Tracker and Workout Generator as finished", "Meal Planner, Cookbook, Goal Architecture, Journal and Sermon Library as finished"], note: "Adds seven planned apps as they are completed." },
-  { name: "Premium", price: 649, tag: "Expanded roadmap", features: ["Everything in Full", "The Campaign (12-week planner), Money Tracker, Idea Generator, Brainstorm and Pomodoro Timer as finished", "17 apps in all, plus the bonus exercise library", "New app releases for two years and setup assistance"], note: "A higher-tier proposal. Scope, delivery and availability to be confirmed." },
+  { name: "Premium", price: 649, tag: "Expanded roadmap", features: ["Everything in Full", "The Campaign (12-week planner), Money Tracker, Idea Generator, Brainstorm, Pomodoro Timer and Therapy Vault as finished", "18 apps in all, plus the bonus exercise library", "New app releases for two years and setup assistance"], note: "A higher-tier proposal. Scope, delivery and availability to be confirmed." },
 ] as const;
 
 export const CAMPAIGN_FAQ = [

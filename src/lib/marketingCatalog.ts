@@ -156,6 +156,12 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
     highlights: ["Choose your own focus and break lengths.", "Pick a task from your lists and tick it off when the time is up.", "See your focus minutes for the week and earn XP for full rounds."],
     connects: ["daily-ops", "field-base", "goal-architecture"],
   },
+  {
+    slug: "therapy-vault", name: "Therapy Vault", label: "A locked notebook for therapy", pillar: "Focus", status: "Roadmap preview", ai: "No AI required",
+    description: "A planned private notebook for the work you do in therapy. It opens with your password, locks again by itself, and nothing you write in it goes to an AI. It is a place for your notes, not a replacement for a therapist.",
+    highlights: ["Keep a list of what to bring up next time.", "Write about your sessions, or just let it out.", "Gather what helps you, and who to call, for a hard day."],
+    connects: ["journal"],
+  },
 ];
 
 export function getProductFeature(slug: string) {
