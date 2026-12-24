@@ -157,9 +157,9 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
     connects: ["daily-ops", "field-base", "goal-architecture"],
   },
   {
-    slug: "therapy-vault", name: "Therapy Vault", label: "A locked notebook for therapy", pillar: "Focus", status: "Expected in 2027", ai: "No AI required",
-    description: "A planned private notebook for the work you do in therapy. It opens with your password, locks again by itself, and nothing you write in it goes to an AI. It is a place for your notes, not a replacement for a therapist.",
-    highlights: ["Keep a list of what to bring up next time.", "Write about your sessions, or just let it out.", "Gather what helps you, and who to call, for a hard day."],
+    slug: "therapy-vault", name: "Therapy Vault", label: "Your notes, ready for your therapist", pillar: "Focus", status: "Expected in 2027", ai: "AI optional",
+    description: "A planned private notebook for the work you do in therapy. Before a session, tick the notes you want to share, and your own AI key turns them into one page for your therapist. It opens with your password and locks again by itself. It is a place for your notes, not a replacement for a therapist.",
+    highlights: ["Turn the notes you choose into a one-page summary to print or share. Nothing else in it goes to an AI.", "Keep a list of what to bring up next time, and write about your sessions.", "Gather what helps you, and who to call, for a hard day."],
     connects: ["journal"],
   },
   {
@@ -176,11 +176,11 @@ export const PRODUCT_FEATURES: readonly ProductFeature[] = [
   },
 ];
 
-/** Apps come out in stages, never all at once: the first release, then the Full tier's apps, then the Premium tier's. */
-const PREMIUM_STAGE: readonly string[] = ["the-campaign", "money-tracker", "idea-generator", "brainstorm", "pomodoro-timer", "therapy-vault", "habit-forge", "second-brain"];
+/** Apps come out in stages, never all at once: the first release, then the Full tier's apps, then the rest. */
+const LATER_STAGE: readonly string[] = ["the-campaign", "money-tracker", "idea-generator", "brainstorm", "pomodoro-timer", "therapy-vault", "habit-forge", "second-brain"];
 export const ROADMAP_STAGES = [
-  { title: "Next, after the first release", note: "Planned for the Full and Premium rewards, a few at a time as they are finished.", features: PRODUCT_FEATURES.filter((f) => f.status === "Expected in 2027" && !PREMIUM_STAGE.includes(f.slug)) },
-  { title: "Later on", note: "Planned for the Premium reward, a few at a time once the apps above are out.", features: PRODUCT_FEATURES.filter((f) => f.status === "Expected in 2027" && PREMIUM_STAGE.includes(f.slug)) },
+  { title: "Next, after the first release", note: "Planned for the Full, Complete and Premium rewards, a few at a time as they are finished.", features: PRODUCT_FEATURES.filter((f) => f.status === "Expected in 2027" && !LATER_STAGE.includes(f.slug)) },
+  { title: "Later on", note: "Planned for the Complete and Premium rewards, a few at a time once the apps above are out.", features: PRODUCT_FEATURES.filter((f) => f.status === "Expected in 2027" && LATER_STAGE.includes(f.slug)) },
 ] as const;
 
 export function getProductFeature(slug: string) {

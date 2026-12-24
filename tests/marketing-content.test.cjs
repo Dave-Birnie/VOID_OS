@@ -35,7 +35,7 @@ test("Directory has unique, internally connected feature pages", () => {
   for (const pillar of PILLARS) for (const slug of pillar.apps) assert.ok(getProductFeature(slug));
 });
 test("Only established proposal prices, no checkout fallback or hosted upsell", () => {
-  assert.deepEqual(CAMPAIGN_TIERS.map(t => t.price), [25,149,199,299,649]);
+  assert.deepEqual(CAMPAIGN_TIERS.map(t => t.price), [25,149,199,299,499,799]);
   const previous = process.env.NEXT_PUBLIC_KICKSTARTER_URL;
   try {
     for (const url of ["", "#", "http://kickstarter.com", "https://kickstarter.com.example.invalid"]) {

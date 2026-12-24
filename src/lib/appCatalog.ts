@@ -107,7 +107,7 @@ export const APP_CATALOG: CatalogApp[] = [
     name: "Therapy Vault",
     abbr: "TV",
     tagline: "A locked notebook for therapy.",
-    description: "Session notes, what to bring up next time, and what helps on a hard day. It opens with your password, and nothing in it goes to an AI.",
+    description: "Session notes, what to bring up next time, and what helps on a hard day. Your own AI can turn the notes you tick into one page for your therapist. It opens with your password.",
     href: null,
     status: "coming",
     category: "Wellness",
