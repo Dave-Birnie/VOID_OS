@@ -41,13 +41,13 @@ export function BrainDumpDemo({ detail = false }: { detail?: boolean }) {
   const title = detail ? "See the Brain Dump workflow" : "One brain dump. Two organized lists.";
 
   return (
-    <section id="brain-dump-demo" className="max-w-6xl mx-auto px-4 md:px-6 py-12">
+    <section id="brain-dump-demo" className={(detail ? "max-w-6xl px-4 md:px-6" : "max-w-[1240px] px-5") + " mx-auto py-12"}>
       <div className="grid gap-7 lg:grid-cols-[0.75fr_1.3fr] items-center">
         <div>
-          <span className="inline-flex gap-2 items-center text-xs font-mono uppercase tracking-widest font-bold text-void-cyan"><Sparkles className="w-4 h-4" aria-hidden="true"/> Animated product walkthrough</span>
+          {detail && <span className="inline-flex gap-2 items-center text-xs font-mono uppercase tracking-widest font-bold text-void-cyan"><Sparkles className="w-4 h-4" aria-hidden="true"/> Animated product walkthrough</span>}
           <h2 className="mt-4 text-3xl font-black text-white sm:text-4xl leading-tight">{title}</h2>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-300">Get your thoughts out of your head. Simple instructions can be organized into the right apps, with a review step before you save.</p>
-          <ol className="mt-6 space-y-4 text-sm text-zinc-300">
+          <p className="mt-4 text-base leading-relaxed text-zinc-300">Type or say what’s on your mind. VOID OS sorts it into the right apps, and saves nothing until you say yes.</p>
+          {detail && <ol className="mt-6 space-y-4 text-sm text-zinc-300">
             {[
               ["Capture", "Type or talk instead of opening multiple apps."],
               ["Sort", "Send a personal to-do to Daily Ops and a work task to Field Base."],
@@ -58,7 +58,7 @@ export function BrainDumpDemo({ detail = false }: { detail?: boolean }) {
                 <div><strong className="block text-white">{heading}</strong><span className="block mt-1 text-zinc-400">{body}</span></div>
               </li>
             ))}
-          </ol>
+          </ol>}
           {!detail && <Link href="/apps/brain-dump" className="mt-7 inline-flex items-center gap-2 text-purple-300 hover:text-white font-bold text-sm">Explore Brain Dump <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>}
         </div>
         <div ref={region} className="rounded-3xl border border-purple-500/35 bg-[#151020] p-4 sm:p-5 shadow-2xl shadow-purple-950/40">
@@ -119,7 +119,7 @@ export function BrainDumpDemo({ detail = false }: { detail?: boolean }) {
           </div>
         </div>
       </div>
-      <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:justify-between rounded-2xl border border-purple-500/30 bg-purple-950/25 p-4 sm:p-5"><p className="text-sm text-zinc-300"><strong className="text-white">Want to try it in your own Life OS?</strong> Get free updates on the first release and proposed Kickstarter rewards. No payment required.</p><Link href={detail ? "/kickstarter#waitlist" : "#waitlist"} className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 min-h-[44px] bg-void-purple hover:bg-purple-600 font-bold text-white text-sm">Join the waitlist <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link></div>
+      {detail && <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:justify-between rounded-2xl border border-purple-500/30 bg-purple-950/25 p-4 sm:p-5"><p className="text-sm text-zinc-300"><strong className="text-white">Want to try it in your own Life OS?</strong> Get free updates on the first release and proposed Kickstarter rewards. No payment required.</p><Link href={detail ? "/kickstarter#waitlist" : "#waitlist"} className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 min-h-[44px] bg-void-purple hover:bg-purple-600 font-bold text-white text-sm">Join the waitlist <ArrowRight className="w-4 h-4" aria-hidden="true"/></Link></div>}
     </section>
   );
 }

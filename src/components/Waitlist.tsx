@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Rocket, CheckCircle2, Users } from "lucide-react";
+import { CheckCircle2, Users } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 
 // Launch goal for the free self-hosted campaign waitlist.
@@ -94,14 +94,11 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
 
         <div className="relative flex flex-col lg:flex-row gap-8 items-center">
           {/* Copy + form */}
-          <div className="flex-1 w-full font-mono">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/40 bg-purple-950/30 text-[10px] text-purple-300 uppercase tracking-widest font-bold">
-              <Rocket className="w-3.5 h-3.5" aria-hidden="true" /> Join the VOID OS waitlist
-            </span>
-            <h2 className="text-2xl md:text-3xl font-black text-white mt-4">
+          <div className="flex-1 w-full">
+            <h2 className="text-3xl md:text-4xl font-black tracking-tight text-white">
               Be first in line when we launch.
             </h2>
-            <p className="text-zinc-400 text-xs md:text-sm mt-2 leading-relaxed">
+            <p className="text-zinc-300 text-base mt-3 leading-relaxed">
               Leave your email for Kickstarter updates and help us reach <strong className="text-white">{GOAL} people</strong> before launch. Signup is free; it is not a pledge or a guaranteed reward.
             </p>
 
@@ -119,7 +116,7 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="First name (optional)"
                     aria-label="First name"
-                    className="sm:w-2/5 px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-black/60 text-xs text-white focus:outline-none focus:border-void-purple min-h-[44px]"
+                    className="sm:w-2/5 px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-black/60 text-base text-white focus:outline-none focus:border-void-purple min-h-[44px]"
                   />
                   <input
                     type="email"
@@ -128,13 +125,13 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@email.com"
                     aria-label="Email address"
-                    className="flex-1 px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-black/60 text-xs text-white focus:outline-none focus:border-void-purple min-h-[44px]"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-black/60 text-base text-white focus:outline-none focus:border-void-purple min-h-[44px]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-void-purple to-void-blue text-white glow-purple hover:opacity-95 transition-all min-h-[44px] disabled:opacity-60"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-void-purple to-void-blue text-white glow-purple hover:opacity-95 transition-all min-h-[44px] disabled:opacity-60"
                 >
                   {status === "loading" ? "Joining…" : "Join the Waitlist →"}
                 </button>
@@ -145,8 +142,8 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
 
           {/* Ticker */}
           <div className="w-full lg:w-72 flex-shrink-0">
-            <div className="rounded-2xl bg-black/50 border border-zinc-800 p-6 text-center font-mono">
-              <div className="flex items-center justify-center gap-1.5 text-[10px] text-zinc-400 uppercase tracking-widest">
+            <div className="rounded-2xl bg-black/50 border border-zinc-800 p-6 text-center">
+              <div className="flex items-center justify-center gap-1.5 text-sm text-zinc-300">
                 <Users className="w-3.5 h-3.5 text-void-cyan" aria-hidden="true" /> On the waitlist
               </div>
               <div className="mt-2 flex items-end justify-center gap-1.5">
@@ -161,7 +158,7 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
                 />
               </div>
 
-              <p className="mt-3 text-[11px] text-zinc-400">
+              <p className="mt-3 text-sm text-zinc-400">
                 {count === null ? "Live count unavailable" : spotsLeft > 0 ? (
                   <><strong className="text-void-cyan">{spotsLeft}</strong> to go to reach our goal</>
                 ) : (
