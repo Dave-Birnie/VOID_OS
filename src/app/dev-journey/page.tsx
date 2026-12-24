@@ -8,7 +8,9 @@ import { Video, Lock, Unlock, ArrowLeft } from "lucide-react";
 
 // Where the "unlock" CTA sends members to back the campaign. Payment happens on
 // Kickstarter; an admin then grants the Dev Pass from the admin dashboard.
-const KICKSTARTER_URL = process.env.NEXT_PUBLIC_KICKSTARTER_URL || "#";
+import { kickstarterUrl } from "@/lib/campaign";
+
+const KICKSTARTER_URL = kickstarterUrl() || "/kickstarter";
 
 export default async function DevJourneyPage() {
   // Middleware guarantees a signed-in user reaches this page.
@@ -54,7 +56,7 @@ export default async function DevJourneyPage() {
                 rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-full bg-gradient-to-r from-void-purple to-void-blue text-white font-bold text-xs glow-purple hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
               >
-                <Lock className="w-4 h-4" /> Back the Builder Pass on Kickstarter
+                <Lock className="w-4 h-4" /> View campaign and proposed rewards
               </a>
             )}
           </div>
@@ -91,7 +93,7 @@ export default async function DevJourneyPage() {
                     </div>
                     <h3 className="text-lg font-bold text-white">Devlog Locked</h3>
                     <p className="text-xs text-zinc-400 max-w-md mt-1 mb-4">
-                      Back the Watch-the-Dev Builder Pass on Kickstarter to unlock every unlisted video log and engineering write-up. Access is granted to your account once your pledge is confirmed.
+                      The proposed Watch-the-Dev reward includes access to build videos and engineering write-ups. See the campaign page for final terms and availability. Current pass holders keep their account access.
                     </p>
                     <a
                       href={KICKSTARTER_URL}
@@ -99,7 +101,7 @@ export default async function DevJourneyPage() {
                       rel="noopener noreferrer"
                       className="px-6 py-3 rounded-xl bg-void-purple hover:bg-purple-600 text-white font-bold text-xs glow-purple transition-all"
                     >
-                      Back it on Kickstarter
+                      View campaign details
                     </a>
                   </div>
                 )}

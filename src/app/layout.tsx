@@ -91,58 +91,6 @@ const jsonLd = {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, Self-Hosted",
       description: siteConfig.description,
-      offers: [
-        {
-          "@type": "Offer",
-          name: "VOID Online Starter",
-          price: "10.00",
-          priceCurrency: "USD",
-          description: "VOID Online, fully hosted — any 3 modular apps, monthly.",
-        },
-        {
-          "@type": "Offer",
-          name: "VOID Online Pro",
-          price: "15.00",
-          priceCurrency: "USD",
-          description: "10 modular apps with priority cloud sync, monthly.",
-        },
-        {
-          "@type": "Offer",
-          name: "Kickstarter Builder",
-          price: "199.00",
-          priceCurrency: "USD",
-          description: "One-time pledge. VOID OS Core with Daily Ops, Field Base, Battle Board, Word & Spirit and Daily Brief, on your own hosting with BYOK AI.",
-        },
-      ],
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "What is VOID OS?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "VOID OS is a gamified Life OS and habit-tracking platform. Use VOID Online — our fully-hosted plans from $10/month — or self-host the full source code with complete data sovereignty.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can I self-host VOID OS?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. The Kickstarter software tiers, from $149, come as a ZIP you upload to your own PHP and MySQL hosting. A setup page does the rest, and there is no subscription. AI is bring-your-own-key (Claude, OpenAI, Gemini, or Grok).",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Does VOID OS include AI?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "The VOID Online AI Upgrade (+$10/month) uses server-side credits with dual credit banks. Self-hosted developer tiers are AI-integrated via bring-your-own-key — every app has AI built into its workflow and you supply your own API key.",
-          },
-        },
-      ],
     },
   ],
 };

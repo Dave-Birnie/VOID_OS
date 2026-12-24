@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { User, Code, LogIn, LogOut, Shield, MessageSquare, Video, FileText, LayoutDashboard } from "lucide-react";
+import { LogIn, LogOut, Shield, MessageSquare, Video, FileText, LayoutDashboard } from "lucide-react";
 import { UserProfile, createBrowserSupabase } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
@@ -18,7 +18,7 @@ interface HeaderProps {
   user: UserProfile | null;
 }
 
-export const Header: React.FC<HeaderProps> = ({ mode, onModeChange, onHome, user }) => {
+export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
   const router = useRouter();
 
   const handleLogout = async () => {
@@ -31,7 +31,7 @@ export const Header: React.FC<HeaderProps> = ({ mode, onModeChange, onHome, user
 
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-void-black/80 border-b border-zinc-800/80 py-3.5 px-4 md:px-6">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         {/* Brand Logo & Name */}
         <Link href="/" aria-label="VOID OS home" onClick={onHome} className="flex items-center gap-3 group">
           <div className="w-9 h-9 relative">
@@ -54,10 +54,12 @@ export const Header: React.FC<HeaderProps> = ({ mode, onModeChange, onHome, user
         </Link>
 
         {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 text-xs font-mono text-zinc-300">
+        <nav aria-label="Main navigation" className="order-last xl:order-none w-full xl:w-auto flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono text-zinc-300">
           <Link href="/" onClick={onHome} className="hover:text-void-purple transition-colors">
             Overview
           </Link>
+          <Link href="/apps" className="hover:text-void-purple transition-colors">Apps</Link>
+          <Link href="/kickstarter" className="hover:text-void-cyan transition-colors">Kickstarter</Link>
           <Link href="/blog" className="flex items-center gap-1.5 hover:text-void-purple transition-colors">
             <FileText className="w-3.5 h-3.5 text-void-purple" aria-hidden="true" />
             Blog
@@ -85,34 +87,6 @@ export const Header: React.FC<HeaderProps> = ({ mode, onModeChange, onHome, user
 
         {/* Controls & User Profile */}
         <div className="flex items-center gap-3">
-          {/* CONSUMER vs DEVELOPER Mode Toggle */}
-          <div className="bg-zinc-900/90 p-1 rounded-full border border-zinc-800 flex items-center shadow-inner">
-            <button
-              onClick={() => onModeChange?.("consumer")}
-              aria-label="Switch to Consumer mode"
-              aria-pressed={mode === "consumer"}
-              className={`px-3 py-1 md:px-3.5 md:py-1 rounded-full text-[10px] md:text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
-                mode === "consumer"
-                  ? "bg-void-purple text-white shadow-md glow-purple"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              <User className="w-3 h-3" aria-hidden="true" /> <span className="hidden sm:inline">Consumer</span>
-            </button>
-            <button
-              onClick={() => onModeChange?.("developer")}
-              aria-label="Switch to Developer mode"
-              aria-pressed={mode === "developer"}
-              className={`px-3 py-1 md:px-3.5 md:py-1 rounded-full text-[10px] md:text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
-                mode === "developer"
-                  ? "bg-void-cyan text-slate-950 shadow-md glow-cyan"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              <Code className="w-3 h-3" aria-hidden="true" /> <span className="hidden sm:inline">Developer</span>
-            </button>
-          </div>
-
           {/* User Auth state */}
           {user ? (
             <div className="flex items-center gap-2">

@@ -5,9 +5,9 @@
 export const siteConfig = {
   name: "VOID OS",
   shortName: "VOID OS",
-  tagline: "The Gamified Life OS You Deploy & Own",
+  tagline: "Level Up in Real Life",
   description:
-    "VOID OS is a gamified Life OS and habit-tracking platform with complete data sovereignty. Choose VOID Online — our fully-hosted, ready-to-use plans (from $10/mo) — or install it on your own PHP and MySQL hosting with bring-your-own-key AI.",
+    "VOID OS is a gamified Life OS for productivity, goals, faith, focus and health. Explore the self-hosted Kickstarter prelaunch, connected apps, shared XP, customizable dashboard and optional bring-your-own-key AI.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.voidos.io").replace(/\/$/, ""),
   ogImage: "/og-image.png",
   locale: "en_CA",
