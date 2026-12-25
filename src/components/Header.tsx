@@ -18,6 +18,8 @@ interface HeaderProps {
   user: UserProfile | null;
 }
 
+// Sign-in, the member pages and the admin pages are ordinary links here, not <Link>: moving to them inside the
+// page would keep the looser browser rules of the page you came from (src/lib/security-headers.js).
 export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
   const router = useRouter();
 
@@ -68,21 +70,21 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
           {/* Members-only areas — shown to signed-in accounts only */}
           {user && (
             <>
-              <Link href="/dev-journey" className="flex items-center gap-1.5 hover:text-void-cyan transition-colors">
+              <a href="/dev-journey" className="flex items-center gap-1.5 hover:text-void-cyan transition-colors">
                 <Video className="w-3.5 h-3.5 text-void-purple" />
                 Dev Journey
-              </Link>
-              <Link href="/community-chat" className="flex items-center gap-1.5 hover:text-void-pink transition-colors">
+              </a>
+              <a href="/community-chat" className="flex items-center gap-1.5 hover:text-void-pink transition-colors">
                 <MessageSquare className="w-3.5 h-3.5 text-void-pink" />
                 Community Chat
-              </Link>
+              </a>
             </>
           )}
           {user?.role === "admin" && (
-            <Link href="/admin" className="flex items-center gap-1.5 text-amber-400 font-bold hover:text-amber-300 transition-colors">
+            <a href="/admin" className="flex items-center gap-1.5 text-amber-400 font-bold hover:text-amber-300 transition-colors">
               <Shield className="w-3.5 h-3.5 text-amber-400" />
               Admin CMS
-            </Link>
+            </a>
           )}
         </nav>
 
@@ -97,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
                   {user.role === "admin" ? "⚡ Admin Account" : user.has_dev_pass ? "⭐ Dev Pass Active" : "Free User"}
                 </span>
               </div>
-              <Link
+              <a
                 href="/dashboard"
                 title="Dashboard"
                 aria-label="Dashboard"
@@ -105,9 +107,9 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
               >
                 <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
                 <span className="hidden sm:inline">Dashboard</span>
-              </Link>
+              </a>
               {user.role === "admin" && (
-                <Link
+                <a
                   href="/admin"
                   title="Admin CMS"
                   aria-label="Admin CMS"
@@ -115,7 +117,7 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
                 >
                   <Shield className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline">CMS</span>
-                </Link>
+                </a>
               )}
               <button
                 onClick={handleLogout}
@@ -127,13 +129,13 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
               </button>
             </div>
           ) : (
-            <Link
+            <a
               href="/login"
               className="px-4 py-2 rounded-full font-mono font-bold text-xs tracking-wider uppercase transition-all bg-gradient-to-r from-void-purple to-void-blue text-white glow-purple hover:scale-105 active:scale-95 flex items-center gap-1.5"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Sign In</span>
-            </Link>
+            </a>
           )}
         </div>
       </div>

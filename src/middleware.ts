@@ -5,14 +5,29 @@ import {
   supabaseAnonKey,
   isSupabaseConfigured,
 } from "@/lib/supabase/config";
+import { THEME_SCRIPT, browserRules } from "@/lib/security-headers";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
-// Gates the member area (admin backend + logged-in-only pages) and keeps the
-// auth session fresh. Admin role is checked in the /admin layout; here we only
-// enforce "signed in". Mirrors the 3amCEO backend pattern.
+// Runs before every page that is made for each visit. Sends the strict browser
+// rules with it, gates the member area (admin backend + logged-in-only pages)
+// and keeps the auth session fresh. Admin role is checked in the /admin layout;
+// here we only enforce "signed in". Mirrors the 3amCEO backend pattern.
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // The code for this visit. Next.js reads it from the rules on the request and
+  // puts it on the scripts it writes into the page; the browser reads it from the
+  // rules on the answer, and runs no other script written into the page.
+  const rules = browserRules(`'nonce-${btoa(crypto.randomUUID())}' ${THEME_SCRIPT}`);
+  const pass = () => {
+    const headers = new Headers(request.headers);
+    headers.set("Content-Security-Policy", rules);
+    const response = NextResponse.next({ request: { headers } });
+    response.headers.set("Content-Security-Policy", rules);
+    return response;
+  };
+
   // Pages that require a logged-in account (any member). Community Chat and the
   // Dev Journey portal are member-only; /admin additionally requires admin role.
   const requiresAuth =
@@ -26,10 +41,13 @@ export async function middleware(request: NextRequest) {
     if (requiresAuth) {
       return NextResponse.redirect(new URL("/login", request.url));
     }
-    return NextResponse.next();
+    return pass();
   }
 
-  let response = NextResponse.next({ request });
+  // Open to everyone: nobody's session to look up.
+  if (!requiresAuth && pathname !== "/login") return pass();
+
+  let response = pass();
 
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
@@ -40,7 +58,7 @@ export async function middleware(request: NextRequest) {
         cookiesToSet.forEach(({ name, value }) =>
           request.cookies.set(name, value)
         );
-        response = NextResponse.next({ request });
+        response = pass();
         cookiesToSet.forEach(({ name, value, options }) =>
           response.cookies.set(name, value, options)
         );
@@ -67,11 +85,16 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
+// The same pages as MADE_PER_VISIT in src/lib/security-headers.js. Next.js needs them written out here.
 export const config = {
   matcher: [
     "/admin/:path*",
+    "/beta/:path*",
     "/community-chat/:path*",
+    "/dashboard/:path*",
     "/dev-journey/:path*",
-    "/login",
+    "/leaderboard/:path*",
+    "/login/:path*",
+    "/u/:path*",
   ],
 };

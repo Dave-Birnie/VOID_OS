@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getUserAndProfile } from "@/lib/auth";
 
+// Made for each visit, so its scripts can carry the code the strict browser rules ask for (src/middleware.ts).
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Admin CMS",
   description: "VOID OS administration.",

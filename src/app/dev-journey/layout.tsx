@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 
+// Made for each visit, so its scripts can carry the code the strict browser rules ask for (src/middleware.ts).
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Dev Journey — Watch-the-Dev Portal",
   description:
