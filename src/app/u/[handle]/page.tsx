@@ -156,7 +156,7 @@ export default async function PublicProfilePage({ params }: { params: { handle: 
         </div>
 
         <p className="text-center text-[11px] themed-muted mt-6">
-          Powered by <Link href="/" className="themed-accent hover:opacity-80">VOID OS</Link> — your gamified Life OS.
+          Powered by <Link href="/" className="themed-accent hover:opacity-80">VOID OS</Link> — your gamified Life OS. <Link href="/privacy" className="themed-accent hover:opacity-80">Privacy</Link>
         </p>
       </div>
     </main>

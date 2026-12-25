@@ -238,6 +238,10 @@ export function SettingsClient({
             <Status s={aiStatus} />
           </form>
         </Section>
+
+        <p className="pb-16 md:pb-2 text-center text-xs themed-muted">
+          <Link href="/privacy" className="themed-accent underline">What we keep about you, and how to delete it</Link>
+        </p>
       </div>
     </div>
   );

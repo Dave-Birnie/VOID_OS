@@ -216,6 +216,11 @@ function LoginForm() {
               {loading ? "Working…" : mode === "signin" ? "Sign In" : "Create Account"}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
+            {mode === "signup" && (
+              <p className="text-center text-xs leading-relaxed text-zinc-400">
+                <Link href="/privacy" className="text-purple-300 underline hover:text-white">What we keep about your account</Link>
+              </p>
+            )}
           </form>
 
           <div className="mt-5 text-center">

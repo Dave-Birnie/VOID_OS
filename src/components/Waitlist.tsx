@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { CheckCircle2, Users } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 
@@ -136,6 +137,7 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
                   {status === "loading" ? "Joining…" : "Join the Waitlist →"}
                 </button>
                 {status === "error" && <p role="alert" className="text-xs text-red-400">{message}</p>}
+                <p className="text-xs leading-relaxed text-zinc-400">Only for Kickstarter updates. You can leave the list whenever you like. <Link href="/privacy" className="text-purple-300 underline hover:text-white">How we handle your details</Link></p>
               </form>
             )}
           </div>

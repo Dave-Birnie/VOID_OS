@@ -7,8 +7,9 @@ The public marketing site is now focused exclusively on the self-hosted Kickstar
 - NEXT_PUBLIC_KICKSTARTER_URL is optional; only an HTTPS Kickstarter domain is used. Missing or invalid values fall back to the marketing campaign page, never a fake pledge link.
 - The recordings are public/demos/<slug>.mp4 (H.264, 800 × 1200, no sound, 10 to 21 seconds) with a still picture in <slug>.webp. Their length and their steps (the problem, what you do, the result) are in src/lib/demos.ts. They show the real test build on a phone with a made-up person's data. When part of a recording is set up for it, such as Brain Dump's AI answer, say so in that demo's "staged" text.
 - src/components/Showcase.tsx plays them: one at a time, only while on screen, with a Pause button that holds on the whole page. People who ask for less motion or less data, or whose browser won't start a clip, get the still picture, the steps as text and a Play button.
+- /privacy says in plain words what the site keeps about people, why, and how to have it deleted. It must stay true: when the site starts keeping or sending something new, change src/app/privacy/page.tsx and its date first, then the lists in tests/privacy.test.cjs. The address people write to is privacyEmail in src/lib/site.ts.
 - Computer and phone screenshots for the home page, the articles and the dashboard are in public/screens.
 - Blog and scheduling behavior are separate; these marketing changes do not touch the CMS schema or publish articles.
 
-Verification: npm run build; npx tsc --noEmit; node --test tests/marketing-content.test.cjs tests/demos.test.cjs.
+Verification: npm run build; npx tsc --noEmit; node --test tests/marketing-content.test.cjs tests/demos.test.cjs tests/privacy.test.cjs.
 

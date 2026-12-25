@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MarketingFooter } from "@/components/MarketingFooter";
 import { readBlogMedia } from "@/lib/blog-media";
 import { getPublishedPosts, publicationDate } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
@@ -96,6 +97,7 @@ export default async function BlogIndexPage() {
           </div>
         )}
       </main>
+      <MarketingFooter />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd).replace(/</g, "\\u003c") }} />
     </div>

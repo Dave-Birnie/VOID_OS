@@ -1,0 +1,75 @@
+// Run: node --test tests/privacy.test.cjs
+// The privacy page says what the site keeps about people. These tests hold the code to it.
+// When one fails because the site keeps or sends something new: change src/app/privacy/page.tsx
+// and its date first, and only then the list here.
+const assert = require("node:assert/strict");
+const test = require("node:test");
+const { readdirSync, readFileSync } = require("node:fs");
+const { join } = require("node:path");
+
+const read = (file) => readFileSync(file, "utf8");
+const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? files(join(dir, e.name)) : /\.tsx?$/.test(e.name) ? [join(dir, e.name)] : []);
+const PAGE = join("src", "app", "privacy", "page.tsx");
+const CODE = files("src").filter((f) => f !== PAGE && !f.includes(join("content", "articles"))).map((file) => ({ file, text: read(file) }));
+const page = read(PAGE).replace(/&apos;/g, "'").replace(/\s+/g, " ");
+const found = (pattern) => [...new Set(CODE.flatMap(({ text }) => [...text.matchAll(pattern)].map((m) => m[1])))].sort();
+const says = (...parts) => { for (const part of parts) assert.ok(page.includes(part), "The page no longer says: " + part); };
+
+test("a visit saves only what the page names", () => {
+  const track = read("src/app/api/track/route.ts");
+  const saved = track.match(/from\("void_page_views"\)\.insert\(\{([\s\S]*?)\}\);/)[1];
+  assert.deepEqual([...saved.matchAll(/^\s+(\w+)[:,]/gm)].map((m) => m[1]), ["path", "referrer", "visitor_hash", "user_id", "device", "country"]);
+  assert.match(track, /update\(`\$\{ip\}\|\$\{ua\}\|\$\{day\}`\)/);
+  assert.match(track, /referrer = r\.host/);
+  assert.match(track, /update\(\{ last_active: [^,}]+\}\)/);
+  says("the page, the time, your country, whether you're on a phone or a computer, and the website you came from",
+    "we turn your IP address, your browser type and the date into a code", "the visit is also linked to your account", "when you were last active");
+});
+
+test("the two lists save only what the page names", () => {
+  const waitlist = read("src/components/Waitlist.tsx");
+  assert.match(waitlist, /\.insert\(\{ email: email\.trim\(\)\.toLowerCase\(\), name: name\.trim\(\) \|\| null \}\)/);
+  assert.equal(waitlist.match(/supabase\s*\.(from|rpc)\(/g).length, 2);
+  const beta = read("src/app/api/beta-interest/route.ts");
+  assert.deepEqual([...beta.matchAll(/^\s+(p_\w+):/gm)].map((m) => m[1]), ["p_email", "p_name", "p_install_environment", "p_consent_version", "p_consent", "p_website"]);
+  says("Your email address, and your first name if you add it.", "where you'd like to test VOID OS, and when you agreed to hear from us");
+});
+
+test("the browser remembers only what the page names", () => {
+  const named = {
+    void_os_chat_transcripts: "your chat with Gideon", void_os_splash_seen: "that you've seen the opening animation",
+    void_os_theme: "your colour theme", void_os_toasted: "which notifications you've seen", void_ref: "an invite code until you sign up",
+  };
+  assert.deepEqual(found(/(?:local|session)Storage\.\w+Item\(\s*['"]([^'"]+)['"]/g), Object.keys(named));
+  assert.equal(CODE.reduce((n, { text }) => n + (text.match(/(?:local|session)Storage\.\w+Item\(/g) ?? []).length, 0),
+    CODE.reduce((n, { text }) => n + (text.match(/(?:local|session)Storage\.\w+Item\(\s*['"]/g) ?? []).length, 0), "a name that is not written out");
+  says(...Object.values(named));
+});
+
+test("only the sign-in sets cookies, and nothing else loads from other companies", () => {
+  const cookies = CODE.filter(({ text }) => /document\.cookie|cookieStore\.set|cookies\(\)\.set|response\.cookies\.set|indexedDB/.test(text)).map(({ file }) => file.replace(/\\/g, "/")).sort();
+  assert.deepEqual(cookies, ["src/lib/supabase/server.ts", "src/middleware.ts"]);
+  const frames = CODE.filter(({ text }) => /<iframe|next\/script|<script[^>]*\ssrc=/.test(text)).map(({ file }) => file.replace(/\\/g, "/"));
+  assert.deepEqual(frames, ["src/app/dev-journey/page.tsx"]);
+  assert.deepEqual(found(/https?:\/\/([a-z0-9.-]+)/g), ["placeholder.supabase.co", "schema.org", "www.voidos.io", "www.youtube.com", "youtu.be"]);
+  says("Cookies keep you signed in.", "we set no tracking cookies", "YouTube sees your visit and may set its own cookies");
+});
+
+test("the chat guide sends nothing", () => {
+  assert.doesNotMatch(read("src/components/VisitorAiChatbot.tsx"), /fetch\(|sendBeacon|supabase\s*\.|XMLHttpRequest|WebSocket|["']use server["']/);
+  says("It isn't sent to us or to an AI.");
+});
+
+test("a public page shows only what the page names", () => {
+  const shown = [...new Set([...read("src/app/u/[handle]/page.tsx").matchAll(/\bp\.(\w+)/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(shown, ["apps_active", "avatar_url", "badges", "bio", "created_at", "full_name", "github_url", "handle", "is_admin", "is_founding_backer", "life_score", "location", "referral_count", "tagline", "website_url", "x_url", "youtube_url"]);
+  says("It shows your name, picture, bio, location and links, the month you joined, your badges and level, how many apps you use and how many people you invited.");
+});
+
+test("the page can be found: footer, site map, every form, and the pages without a footer", () => {
+  for (const file of ["src/components/MarketingFooter.tsx", "src/components/Waitlist.tsx", "src/components/BetaInterestForm.tsx", "src/app/login/page.tsx",
+    "src/app/dashboard/settings/SettingsClient.tsx", "src/app/u/[handle]/page.tsx", "src/app/leaderboard/page.tsx"])
+    assert.match(read(file), /href="\/privacy"/, file);
+  assert.match(read("src/app/sitemap.ts"), /path: "\/privacy"/);
+  for (const file of ["src/app/blog/page.tsx", "src/app/blog/[slug]/page.tsx"]) assert.match(read(file), /<MarketingFooter \/>/, file);
+});

@@ -131,7 +131,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
         )}
 
         <p className="text-center text-[11px] themed-muted mt-6">
-          Prefer to stay off the board? Toggle it off in <Link href="/dashboard/settings" className="themed-accent">Settings</Link>.
+          Prefer to stay off the board? Toggle it off in <Link href="/dashboard/settings" className="themed-accent">Settings</Link>. <Link href="/privacy" className="themed-accent">Privacy</Link>
         </p>
       </div>
     </main>

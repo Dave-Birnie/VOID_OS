@@ -80,7 +80,7 @@ export function BetaInterestForm({ open }: { open: boolean }) {
         {status === "loading" ? "Submitting…" : "Register beta interest"}<ArrowRight className="w-4 h-4" aria-hidden="true"/>
       </button>
       {status === "error" && <p role="alert" className="text-sm text-red-300">{message}</p>}
-      <p className="text-xs text-zinc-400 leading-relaxed">Interest does not guarantee selection, access or a launch date. Beta testers will be invited only after critical fixes and installation checks.</p>
+      <p className="text-xs text-zinc-400 leading-relaxed">Interest does not guarantee selection, access or a launch date. Beta testers will be invited only after critical fixes and installation checks. You can leave the list whenever you like. <Link href="/privacy" className="text-purple-300 underline hover:text-white">How we handle your details</Link></p>
     </form>
   );
 }

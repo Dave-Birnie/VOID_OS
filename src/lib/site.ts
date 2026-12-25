@@ -30,6 +30,8 @@ export const siteConfig = {
     "3amCEO",
   ],
   creator: "3amCEO",
+  // The address on the privacy page. While it is empty, the page shows a clearly marked gap.
+  privacyEmail: "" as string,
   twitter: "@3amCEO",
 } as const;
 
