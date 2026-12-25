@@ -76,7 +76,6 @@ export default function PrivacyPage() {
           <Item name="Your account">
             <p>Your name, email address and password, when you joined, when you were last active, and who invited you if you used an invite link. Your password is stored scrambled, so we can&apos;t read it.</p>
             <p>We also keep what you add or choose yourself, like your profile, your settings and the apps you pick, and the badges you earn. Dave, who runs VOID OS, can see all of this except your password.</p>
-            <p>Settings used to have a box for an AI key. Nothing on this website used it, so we took it out. If you saved one, write to us and we&apos;ll delete it.</p>
           </Item>
           <Item name="Messages to Dave">
             <p>Only you and Dave can read what you write to Dave in the chat. It&apos;s kept with your name, so Dave knows who to answer.</p>
