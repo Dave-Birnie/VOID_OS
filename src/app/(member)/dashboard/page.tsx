@@ -45,7 +45,7 @@ export default async function DashboardPage() {
   ];
 
   const boxes: BoardItem[] = [
-    { id: "numbers", name: "Your numbers", wide: true, node: <Numbers friends={friends} next={standing.next} rank={rankOf(board, me.handle)} badges={mine.length} picked={picked.size} best={packageFor(apps)} handle={!!me.handle} /> },
+    { id: "numbers", name: "Your numbers", wide: true, node: <Numbers friends={friends} next={standing.next} rank={rankOf(board, me.handle)} badges={mine.length} picked={picked.size} listed={apps.length} best={packageFor(apps)} handle={!!me.handle} /> },
     { id: "invite", name: "Invite friends", node: <Invite code={own?.referral_code ?? ""} friends={friends} next={standing.next} handle={!!me.handle} /> },
     { id: "badges", name: "Badges", node: <Badges badges={badges} count={mine.length} /> },
     { id: "apps", name: "Your apps", node: <Apps apps={apps} gone={gone} names={settings.app_names} /> },
@@ -76,12 +76,12 @@ function Box({ id, title, side, children }: { id?: string; title: string; side?:
 
 type FriendsProps = { friends: { count: number; exact: boolean }; next: ReturnType<typeof referralStanding>["next"] };
 
-function Numbers({ friends, next, handle, rank, badges, picked, best }: FriendsProps & { handle: boolean; rank: { value: string; of?: string; note: string; href?: string }; badges: number; picked: number; best: string | null }) {
+function Numbers({ friends, next, handle, rank, badges, picked, listed, best }: FriendsProps & { handle: boolean; rank: { value: string; of?: string; note: string; href?: string }; badges: number; picked: number; listed: number; best: string | null }) {
   const tiles = [
     { href: "#unlock-path", name: "Friends joined", value: friends.count + (friends.exact ? "" : "+"), note: !friends.exact ? (handle ? "At least. The exact number can't be read right now" : "Choose a @handle for the exact number") : next ? `${next.count - friends.count} more for ${next.name}` : "Every step reached" },
     { href: rank.href ?? "/leaderboard", name: "Your rank", value: rank.value, of: rank.of, note: rank.note },
     { href: "#badges", name: "Badges", value: badges, of: `of ${BADGES.length}`, note: badges === BADGES.length ? "You have them all" : `${BADGES.length - badges} left to earn` },
-    { href: "/dashboard/store", name: "Apps picked", value: picked, note: best ? `All in ${best}` : "Which ones do you want?" },
+    { href: "/dashboard/store", name: "Apps picked", value: picked, note: listed < picked ? `${listed || "None"} on the list right now` : best ? `All in ${best}` : "Which ones do you want?" },
   ];
   return (
     <div className="m-tiles">
@@ -145,7 +145,7 @@ function Apps({ apps, gone, names }: { apps: typeof APP_CATALOG; gone: { id: str
   const best = packageFor(apps);
   return (
     <Box title="Your apps" side={<Link href="/dashboard/store" className="m-link">{apps.length ? "Change" : "Pick apps"}</Link>}>
-      <p className="m-soft mb-4">{best ? <>The smallest package with everything you picked is <Link href="/kickstarter" className="m-link">{best}</Link>{apps.every((a) => a.stage === 0) && `, or ${tierPrice("Early Bird")} while there are spots`}.</> : "Pick the apps you're looking forward to, and you see here when they're planned."}</p>
+      <p className="m-soft mb-4">{best ? <>The smallest package with everything you picked{gone.length > 0 && " from the list"} is <Link href="/kickstarter" className="m-link">{best}</Link>{apps.every((a) => a.stage === 0) && `, or ${tierPrice("Early Bird")} while there are spots`}.</> : "Pick the apps you're looking forward to, and you see here when they're planned."}</p>
       <div className="m-stages">
         {STAGES.map((s, stage) => {
           const all = APP_CATALOG.filter((a) => a.stage === stage).length, yours = apps.filter((a) => a.stage === stage);

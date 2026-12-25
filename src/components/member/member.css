@@ -303,7 +303,7 @@ a.m-tile:hover { border-color: var(--mark-text); }
 @media (max-width: 430px) { .m-badges { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── Gideon: the small robot from VOID OS itself ── */
-.bot { flex: none; overflow: visible; }
+.bot { flex: none; width: 30px; height: 34px; overflow: visible; }
 .bot-shell { fill: #f6f3ff; stroke: #1d1730; stroke-width: 1.6; }
 .bot-ear, .bot-ball { fill: var(--solid); stroke: #1d1730; stroke-width: 1.6; }
 .bot-face { fill: #1a1430; }

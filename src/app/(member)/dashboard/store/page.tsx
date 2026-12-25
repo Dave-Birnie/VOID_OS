@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LayoutGrid } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getUserAndProfile } from "@/lib/auth";
 import { getActiveAppIds, getAppSettings } from "@/lib/userApps";
@@ -36,14 +37,14 @@ export default async function AppsPage({ searchParams }: { searchParams: Promise
 
       <nav aria-label="Which apps" className="m-chips mb-2">
         <Link href={address(false, area?.id)} className="m-chip" aria-current={!mine || undefined}>All apps</Link>
-        <Link href={address(true, area?.id)} className="m-chip" aria-current={mine || undefined}>My picks ({yours.length})</Link>
+        <Link href={address(true, area?.id)} className="m-chip" aria-current={mine || undefined}>My picks ({picked.size})</Link>
       </nav>
       <nav aria-label="Life area" className="m-chips">
         {[{ id: undefined, label: "Every area" }, ...LIFE_AREAS].map((a) => <Link key={a.label} href={address(mine, a.id)} className="m-chip" aria-current={area?.id === a.id || undefined}>{a.label}</Link>)}
       </nav>
-      {best && <p className="mt-4">The smallest package with everything you picked: <Link href="/kickstarter" className="m-link">{best}</Link></p>}
+      {best && <p className="mt-4">The smallest package with everything you picked{gone.length > 0 && " from the list"}: <Link href="/kickstarter" className="m-link">{best}</Link></p>}
 
-      {shown.length === 0 && <p className="m-empty mt-7">{area ? `You haven't picked an app for ${area.label} yet.` : "You haven't picked an app yet."} <Link href={address(false, area?.id)} className="m-link">See them all</Link></p>}
+      {shown.length === 0 && (area || !gone.length) && <p className="m-empty mt-7">{area ? `You haven't picked an app for ${area.label} yet.` : "You haven't picked an app yet."} <Link href={address(false, area?.id)} className="m-link">See them all</Link></p>}
       {STAGES.map((s, stage) => {
         const apps = shown.filter((a) => a.stage === stage);
         return apps.length > 0 && (
@@ -60,7 +61,7 @@ export default async function AppsPage({ searchParams }: { searchParams: Promise
           <div className="m-shelf">
             {gone.map((g) => ({ id: g.id, name: names[g.id] || g.name })).map((g) => (
               <div key={g.id} className="m-app on">
-                <span className="m-app-icon" /><h3>{g.name}</h3>
+                <span className="m-app-icon"><LayoutGrid aria-hidden="true" /></span><h3>{g.name}</h3>
                 <form action={deactivateApp}><input type="hidden" name="app_id" value={g.id} /><SendButton className="m-btn little" label={`Remove ${g.name}`}>Remove</SendButton></form>
               </div>
             ))}

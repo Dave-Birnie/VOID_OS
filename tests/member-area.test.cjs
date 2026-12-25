@@ -143,6 +143,11 @@ test("Gideon has an answer to the usual questions", () => {
   for (const q of ASKS) assert.notEqual(answer(q), LOST, q);
 });
 
+test("the drawings have a size, or they fill the page", () => {
+  const css = read(join("src", "components", "member", "member.css"));
+  for (const drawing of ["\\.bot", "\\.m-brand svg"]) assert.match(css, new RegExp(`^${drawing} \\{[^}]*\\bwidth: \\d+px; height: \\d+px;`, "m"), drawing);
+});
+
 test("every place Gideon and the badges send people to is there", () => {
   const code = files(join("src", "components")).concat(files(MEMBER)).map(read).join("\n");
   for (const href of new Set([...ANSWERS.map(([, a]) => a.href), ...BADGES.map((b) => b.href)].filter(Boolean))) {
