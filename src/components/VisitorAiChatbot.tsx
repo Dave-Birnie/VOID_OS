@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { MessageSquare, X, Send, Bot, Sparkles, HelpCircle } from "lucide-react";
-import { ChatTranscript } from "@/lib/supabase/client";
+import type { ChatTranscript } from "@/lib/supabase/client";
 import { CAMPAIGN_GOAL, CAMPAIGN_TIERS, FAN_ANSWER, NEXT_APPS, money } from "@/lib/campaign";
 
 export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {

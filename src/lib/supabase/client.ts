@@ -18,15 +18,6 @@ export function createBrowserSupabase() {
   return createBrowserClient(supabaseUrl, supabaseAnonKey);
 }
 
-// Accounts seeded as admin. The database `role` column is the source of truth;
-// this allowlist is only used to bootstrap the first admin at sign-up.
-export const ADMIN_EMAILS = ["david.cp.birnie@gmail.com"];
-
-export const isAdminEmail = (email: string | null | undefined): boolean => {
-  if (!email) return false;
-  return ADMIN_EMAILS.includes(email.trim().toLowerCase());
-};
-
 export interface UserProfile {
   id: string;
   email: string;

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Users } from "lucide-react";
-import { supabase } from "@/lib/supabase/client";
+import { askAsVisitor } from "@/lib/supabase/visitor";
 
 // Launch goal for the free self-hosted campaign waitlist.
 const GOAL = 50;
@@ -22,7 +22,7 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
     let active = true;
     (async () => {
       try {
-        const { data, error } = await supabase.rpc("void_waitlist_count");
+        const { data, error } = await askAsVisitor("rpc/void_waitlist_count", {});
         if (!active) return;
         if (error) {
           setCount(null);
@@ -62,13 +62,11 @@ export const Waitlist: React.FC<{ developer?: boolean }> = () => {
     setStatus("loading");
     setMessage("");
     try {
-      const { error } = await supabase
-        .from("void_waitlist")
-        .insert({ email: email.trim().toLowerCase(), name: name.trim() || null });
+      const { error } = await askAsVisitor("void_waitlist", { email: email.trim().toLowerCase(), name: name.trim() || null });
 
       if (error) {
         // Unique-violation => already signed up. Treat as a friendly success.
-        if ((error as { code?: string }).code === "23505") {
+        if (error.code === "23505") {
           setStatus("joined");
           setMessage("You're already on the list — see you at launch!");
           return;

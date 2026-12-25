@@ -28,8 +28,10 @@ test("a visit saves only what the page names", () => {
 
 test("the two lists save only what the page names", () => {
   const waitlist = read("src/components/Waitlist.tsx");
-  assert.match(waitlist, /\.insert\(\{ email: email\.trim\(\)\.toLowerCase\(\), name: name\.trim\(\) \|\| null \}\)/);
-  assert.equal(waitlist.match(/supabase\s*\.(from|rpc)\(/g).length, 2);
+  assert.match(waitlist, /askAsVisitor\("void_waitlist", \{ email: email\.trim\(\)\.toLowerCase\(\), name: name\.trim\(\) \|\| null \}\)/);
+  assert.match(waitlist, /askAsVisitor\("rpc\/void_waitlist_count", \{\}\)/);
+  assert.equal(waitlist.match(/askAsVisitor\(/g).length, 2);
+  assert.doesNotMatch(waitlist, /fetch\(|supabase\s*\./);
   const beta = read("src/app/api/beta-interest/route.ts");
   assert.deepEqual([...beta.matchAll(/^\s+(p_\w+):/gm)].map((m) => m[1]), ["p_email", "p_name", "p_install_environment", "p_consent_version", "p_consent", "p_website"]);
   says("Your email address, and your first name if you add it.", "where you'd like to test VOID OS, and when you agreed to hear from us");
@@ -54,7 +56,7 @@ test("the browser remembers only what the page names", () => {
 });
 
 test("only the sign-in sets cookies, and nothing else loads from other companies", () => {
-  const cookies = CODE.filter(({ text }) => /document\.cookie|cookieStore\.set|cookies\(\)\.set|response\.cookies\.set|indexedDB/.test(text)).map(({ file }) => file.replace(/\\/g, "/")).sort();
+  const cookies = CODE.filter(({ text }) => /document\.cookie\s*=|cookieStore\.set|cookies\(\)\.set|response\.cookies\.set|indexedDB/.test(text)).map(({ file }) => file.replace(/\\/g, "/")).sort();
   assert.deepEqual(cookies, ["src/lib/supabase/server.ts", "src/proxy.ts"]);
   const frames = CODE.filter(({ text }) => /<iframe|next\/script|<script[^>]*\ssrc=/.test(text)).map(({ file }) => file.replace(/\\/g, "/"));
   assert.deepEqual(frames, ["src/app/dev-journey/page.tsx"]);

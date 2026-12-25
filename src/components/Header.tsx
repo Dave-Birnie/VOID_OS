@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogIn, LogOut, Shield, MessageSquare, Video, FileText, LayoutDashboard } from "lucide-react";
-import { UserProfile, createBrowserSupabase } from "@/lib/supabase/client";
+import type { UserProfile } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 interface HeaderProps {
@@ -25,6 +25,7 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
 
   const handleLogout = async () => {
     if (isSupabaseConfigured()) {
+      const { createBrowserSupabase } = await import("@/lib/supabase/client");
       await createBrowserSupabase().auth.signOut();
     }
     router.push("/");
