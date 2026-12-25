@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { FileText, Plus, CheckCircle2, Lock, Unlock } from "lucide-react";
 import { publishDevlog } from "@/app/admin/actions";
+import { LocalTime } from "@/components/member/LocalTime";
 
 type DevlogRow = {
   id: string;
@@ -47,7 +48,7 @@ export function DevlogPublisher({ devlogs }: { devlogs: DevlogRow[] }) {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-5 gap-6" data-unsaved={title || ytUrl || content ? "" : undefined}>
       <div className="lg:col-span-3 bg-[#100f1a] border border-pink-500/30 rounded-3xl p-6 md:p-8 shadow-2xl">
         <h2 className="font-bold text-white text-xl mb-2 flex items-center gap-2">
           <FileText className="w-5 h-5 text-void-pink" /> Publish a Devlog
@@ -71,7 +72,7 @@ export function DevlogPublisher({ devlogs }: { devlogs: DevlogRow[] }) {
           </div>
           <label className="flex items-center gap-2 text-zinc-300 cursor-pointer select-none">
             <input type="checkbox" checked={locked} onChange={(e) => setLocked(e.target.checked)} className="accent-void-pink w-4 h-4" />
-            {locked ? <Lock className="w-3.5 h-3.5 text-void-pink" /> : <Unlock className="w-3.5 h-3.5 text-zinc-500" />}
+            {locked ? <Lock className="w-3.5 h-3.5 text-void-pink" /> : <Unlock className="w-3.5 h-3.5 text-zinc-400" />}
             Dev Pass holders only
           </label>
           {status && (
@@ -79,7 +80,7 @@ export function DevlogPublisher({ devlogs }: { devlogs: DevlogRow[] }) {
               <CheckCircle2 className="w-4 h-4" /> {status.msg}
             </div>
           )}
-          <button type="submit" disabled={busy} className="w-full py-3.5 rounded-xl bg-void-pink hover:bg-pink-600 text-white font-bold text-xs glow-pink flex items-center justify-center gap-2 min-h-[44px] disabled:opacity-60">
+          <button type="submit" disabled={busy} className="w-full py-3.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs glow-pink flex items-center justify-center gap-2 min-h-[44px] disabled:opacity-60">
             <Plus className="w-4 h-4" /> {busy ? "Publishing…" : "Publish Devlog Entry"}
           </button>
         </form>
@@ -87,17 +88,17 @@ export function DevlogPublisher({ devlogs }: { devlogs: DevlogRow[] }) {
 
       <div className="lg:col-span-2">
         <h3 className="font-bold text-sm text-white mb-3">Published ({devlogs.length})</h3>
-        {devlogs.length === 0 && <p className="text-xs text-zinc-500">No devlogs published yet.</p>}
+        {devlogs.length === 0 && <p className="text-xs text-zinc-400">No devlogs published yet.</p>}
         <div className="space-y-2">
           {devlogs.map((d) => (
             <div key={d.id} className="p-3 bg-black/60 border border-zinc-800 rounded-xl text-xs">
               <div className="flex items-start justify-between gap-2 mb-1">
                 <span className="font-bold text-void-pink">{d.title}</span>
-                {d.is_locked ? <Lock className="w-3 h-3 text-void-pink shrink-0 mt-0.5" /> : <Unlock className="w-3 h-3 text-zinc-500 shrink-0 mt-0.5" />}
+                {d.is_locked ? <Lock className="w-3 h-3 text-void-pink shrink-0 mt-0.5" /> : <Unlock className="w-3 h-3 text-zinc-400 shrink-0 mt-0.5" />}
               </div>
-              <div className="flex justify-between text-[10px] text-zinc-500">
+              <div className="flex justify-between text-[10px] text-zinc-400">
                 <span>/{d.slug}</span>
-                <span>{d.created_at?.slice(0, 10)}</span>
+                <span><LocalTime at={d.created_at} /></span>
               </div>
             </div>
           ))}

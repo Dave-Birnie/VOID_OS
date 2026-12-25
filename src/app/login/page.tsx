@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Mail, Lock, User, ArrowRight, ShieldCheck } from "lucide-react";
@@ -9,6 +9,7 @@ import { createBrowserSupabase } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { attachReferral } from "@/app/referral-actions";
 import { pageAfterSignIn } from "@/lib/after-sign-in";
+import { fromEmail, inPlainWords, needsConfirming, withoutEmailParts } from "@/lib/sign-in-words";
 
 // Attribute a stashed invite code once the user has a session, then clear it.
 async function claimReferral() {
@@ -23,6 +24,10 @@ async function claimReferral() {
 }
 
 type Mode = "signin" | "signup";
+/** An address that still has to be confirmed. `made`: the account was made just now. */
+interface Unconfirmed { email: string; made: boolean }
+// The link in the email comes back to this page.
+const comeBack = () => ({ emailRedirectTo: window.location.origin + "/login" });
 
 function LoginForm() {
   const router = useRouter();
@@ -36,8 +41,44 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [unconfirmed, setUnconfirmed] = useState<Unconfirmed | null>(null);
+  const [sending, setSending] = useState(false);
 
   const configured = isSupabaseConfigured();
+
+  // Somebody pressed the link in the email. It works once, and only the browser that asked for it is signed in right away.
+  useEffect(() => {
+    const said = configured ? fromEmail(window.location.href) : null;
+    if (!said) return;
+    let here = true;
+    const cleanUp = () => window.history.replaceState(null, "", withoutEmailParts(window.location.href));
+    if (said === "too late") {
+      setError("That link is too old, or it was used before. Try signing in. If your email address still needs confirming, you can get a new link then.");
+      cleanUp();
+      return;
+    }
+    setNotice("Your email address is confirmed. One moment…");
+    createBrowserSupabase().auth.getSession().then(async ({ data }) => {
+      if (!here) return;
+      cleanUp();
+      if (!data.session) return setNotice("Your email address is confirmed. Sign in to go on.");
+      await claimReferral();
+      router.push(next);
+      router.refresh();
+    });
+    return () => { here = false; };
+  }, [configured, next, router]);
+
+  async function sendAgain() {
+    if (!unconfirmed || sending) return;
+    setSending(true);
+    setError(null);
+    setNotice(null);
+    const { error } = await createBrowserSupabase().auth.resend({ type: "signup", email: unconfirmed.email, options: comeBack() });
+    if (error) setError(inPlainWords(error));
+    else setNotice("We've sent it again. Only the newest link works.");
+    setSending(false);
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -45,13 +86,15 @@ function LoginForm() {
     setLoading(true);
     setError(null);
     setNotice(null);
+    setUnconfirmed(null);
 
     const supabase = createBrowserSupabase();
 
     if (mode === "signin") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) {
-        setError(error.message);
+        if (needsConfirming(error)) setUnconfirmed({ email, made: false });
+        else setError(inPlainWords(error));
         setLoading(false);
         return;
       }
@@ -62,10 +105,10 @@ function LoginForm() {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { full_name: name || email.split("@")[0] } },
+        options: { data: { full_name: name || email.split("@")[0] }, ...comeBack() },
       });
       if (error) {
-        setError(error.message);
+        setError(inPlainWords(error));
         setLoading(false);
         return;
       }
@@ -74,7 +117,7 @@ function LoginForm() {
         router.push(next);
         router.refresh();
       } else {
-        setNotice("Check your email to confirm your account, then sign in.");
+        setUnconfirmed({ email, made: true });
         setMode("signin");
         setLoading(false);
       }
@@ -100,6 +143,7 @@ function LoginForm() {
           </span>
         </Link>
 
+        <h1 className="sr-only">{mode === "signin" ? "Sign in to VOID OS" : "Create an account"}</h1>
         <div className="bg-void-panel border border-purple-500/30 rounded-3xl p-6 md:p-8 shadow-2xl">
           {/* Mode tabs */}
           <div className="flex bg-black/50 p-1 rounded-xl border border-zinc-800 mb-6 font-mono text-xs" role="tablist" aria-label="Auth mode">
@@ -199,13 +243,21 @@ function LoginForm() {
               </div>
             </div>
 
+            {unconfirmed && mode === "signin" && (
+              <div role="status" className="rounded-xl border border-purple-500/35 bg-purple-500/10 p-4 text-sm leading-relaxed text-zinc-200">
+                <p className="font-bold text-white">{unconfirmed.made ? "One more step: confirm your email address" : "Your email address isn't confirmed yet"}</p>
+                <p className="mt-1.5">Press the link in the email we sent to <strong className="break-words text-white">{unconfirmed.email}</strong>. It can take a few minutes, and it may be in your spam folder.</p>
+                {unconfirmed.made && <p className="mt-1.5">Did you have an account already? Then no email comes. Just sign in.</p>}
+                <button type="button" onClick={sendAgain} disabled={sending} className="-mb-2 min-h-11 font-bold text-purple-300 underline underline-offset-2 hover:text-white disabled:opacity-50">{sending ? "Sending…" : "Send it again"}</button>
+              </div>
+            )}
             {error && (
-              <p className="text-red-400 text-xs" role="alert">
+              <p className="text-red-400 text-sm leading-relaxed" role="alert">
                 {error}
               </p>
             )}
             {notice && (
-              <p className="text-emerald-400 text-xs" role="status">
+              <p className="text-emerald-400 text-sm leading-relaxed" role="status">
                 {notice}
               </p>
             )}
@@ -226,7 +278,7 @@ function LoginForm() {
           </form>
 
           <div className="mt-5 text-center">
-            <span className="text-[10px] font-mono text-zinc-500 flex items-center justify-center gap-1">
+            <span className="text-[10px] font-mono text-zinc-400 flex items-center justify-center gap-1">
               <ShieldCheck className="w-3 h-3 text-emerald-400" aria-hidden="true" />
               Protected by Supabase Auth &amp; Row Level Security
             </span>

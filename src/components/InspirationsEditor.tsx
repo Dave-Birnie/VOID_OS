@@ -9,6 +9,7 @@ import { saveInspirations } from "@/app/admin/actions";
 export function InspirationsEditor({ initialBody }: { initialBody: string }) {
   const router = useRouter();
   const [body, setBody] = useState(initialBody);
+  const [saved, setSaved] = useState(initialBody);
   const [status, setStatus] = useState<{ ok: boolean; msg: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -22,12 +23,15 @@ export function InspirationsEditor({ initialBody }: { initialBody: string }) {
     const res = await saveInspirations(fd);
     setBusy(false);
     setStatus(res.ok ? { ok: true, msg: "Saved — live on dashboards now." } : { ok: false, msg: res.error ?? "Could not save." });
-    if (res.ok) router.refresh();
+    if (res.ok) {
+      setSaved(body);
+      router.refresh();
+    }
   };
 
   return (
-    <div>
-      <pre className="bg-black/50 border border-zinc-800 rounded-xl p-4 font-mono text-[11px] text-zinc-400 mb-6 overflow-x-auto">
+    <div data-unsaved={body === saved ? undefined : ""}>
+      <pre tabIndex={0} className="bg-black/50 border border-zinc-800 rounded-xl p-4 font-mono text-[11px] text-zinc-400 mb-6 overflow-x-auto">
 {`VERSE: "Commit your deeds to Yahweh, and your plans shall succeed." Proverbs 16:3 (WEB)
 
 QUOTE: "The way to get started is to quit talking and begin doing." Walt Disney`}
@@ -38,6 +42,7 @@ QUOTE: "The way to get started is to quit talking and begin doing." Walt Disney`
         onChange={(e) => setBody(e.target.value)}
         rows={20}
         spellCheck={false}
+        aria-label="Verses and quotes"
         className="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 text-white text-xs font-mono leading-relaxed focus:outline-none focus:border-void-purple"
       />
 
@@ -49,7 +54,7 @@ QUOTE: "The way to get started is to quit talking and begin doing." Walt Disney`
         >
           {busy ? "Saving…" : "Save"}
         </button>
-        <span className="font-mono text-[11px] text-zinc-500">
+        <span className="font-mono text-[11px] text-zinc-400">
           Parsed: {parsed.verses.length} verse{parsed.verses.length === 1 ? "" : "s"} · {parsed.quotes.length} quote
           {parsed.quotes.length === 1 ? "" : "s"}
         </span>

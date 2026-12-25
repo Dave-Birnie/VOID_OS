@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowLeft, Inbox } from "lucide-react";
+import { AdminPage } from "@/components/admin/Page";
+import { waiting } from "@/lib/admin-menu";
 import { createClient } from "@/lib/supabase/server";
 import { InboxManager, type Thread } from "@/components/InboxManager";
 
@@ -20,7 +20,7 @@ export default async function AdminInboxPage() {
     .from("community_messages")
     .select("id, thread_user_id, user_name, message, is_admin_reply, created_at")
     .order("created_at", { ascending: true });
-  const messages = (msgs as Msg[]) ?? [];
+  const messages = (msgs as Msg[]) ?? [], toAnswer = waiting(messages);
 
   const ids = Array.from(new Set(messages.map((m) => m.thread_user_id)));
   let profiles: { id: string; full_name: string | null; email: string | null }[] = [];
@@ -46,26 +46,16 @@ export default async function AdminInboxPage() {
           created_at,
         })),
         lastAt: tmsgs[tmsgs.length - 1]?.created_at || "",
+        waiting: toAnswer.has(id),
       };
     })
     .sort((a, b) => (a.lastAt < b.lastAt ? 1 : -1));
 
   return (
-    <div className="min-h-screen bg-void-black text-slate-100 font-mono">
-      <main className="max-w-5xl mx-auto px-4 md:px-6 py-10">
-        <div className="flex items-center justify-between mb-6">
-          <Link href="/admin" className="inline-flex items-center gap-1.5 text-xs text-void-purple hover:text-white">
-            <ArrowLeft className="w-4 h-4" /> Admin
-          </Link>
-          <h1 className="text-lg font-black text-white flex items-center gap-2">
-            <Inbox className="w-5 h-5 text-void-purple" /> Member Inbox
-          </h1>
-        </div>
-        <p className="text-xs text-zinc-400 mb-6">
-          Private 1:1 conversations from members. Reply and it lands in their chat with you.
-        </p>
+    <AdminPage title="Inbox" about="What members wrote to you. Each of them has a conversation of their own, and only sees that one.">
+      <div className="mt-6">
         <InboxManager threads={threads} />
-      </main>
-    </div>
+      </div>
+    </AdminPage>
   );
 }

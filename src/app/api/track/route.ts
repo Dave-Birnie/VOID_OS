@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { today } from "@/lib/periods";
+import { sourceWord } from "@/lib/visit-source";
 
 // First-party page-view beacon. No cookies: visitors are identified by a
 // daily-rotating hash of IP + user agent, so nothing stored is reversible to a
@@ -16,7 +18,7 @@ export async function POST(req: NextRequest) {
   const ua = req.headers.get("user-agent") ?? "";
   if (!ua || BOT_RE.test(ua)) return new NextResponse(null, { status: 204 });
 
-  let body: { path?: unknown; referrer?: unknown };
+  let body: { path?: unknown; source?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -26,19 +28,11 @@ export async function POST(req: NextRequest) {
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : "";
   if (!path.startsWith("/")) return new NextResponse(null, { status: 204 });
 
-  // External referrers only — internal navigation isn't a traffic source.
-  let referrer: string | null = null;
-  if (typeof body.referrer === "string" && body.referrer) {
-    try {
-      const r = new URL(body.referrer);
-      if (r.host !== req.nextUrl.host) referrer = r.host.slice(0, 120);
-    } catch {
-      /* ignore malformed referrers */
-    }
-  }
+  // The website that sent them, or the word in the link they used (src/lib/visit-source.ts).
+  const referrer = typeof body.source === "string" ? sourceWord(body.source) || null : null;
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const day = new Date().toISOString().slice(0, 10);
+  const day = today();
   const visitor_hash = createHash("sha256").update(`${ip}|${ua}|${day}`).digest("hex").slice(0, 32);
 
   const supabase = await createClient();

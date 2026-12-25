@@ -84,7 +84,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (pathname === "/login" && user) {
+  // Only for visits. What the sign-in page itself sends (POST), like an invite code, arrives right after somebody signed in.
+  if (pathname === "/login" && user && request.method === "GET") {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 

@@ -59,7 +59,7 @@ Legend: `[ ]` todo · `[x]` done · 🔴 blocker · 🟠 important · 🟢 polis
 
 - [x] `void_waitlist` table (public insert, no row read-back) + `void_waitlist_count()`
 - [ ] 🟠 Add basic anti-abuse (rate limit / captcha) before heavy promotion — insert is open.
-- [ ] 🟢 Admin view of waitlist signups (via a service-role edge function, like blog-admin).
+- [x] 🟢 Admin view of waitlist signups (via a service-role edge function, like blog-admin).
 - [ ] 🟢 Confirmation email on join (needs an email provider — deferred per master plan).
 
 ## Payments

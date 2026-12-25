@@ -63,11 +63,11 @@ export default function PrivacyPage() {
 
         <Part id="what" title="What we keep, and why">
           <Item name="When you visit">
-            <p>We count visits to see which pages people read. For each page you open we keep the page, the time, your country, whether you&apos;re on a phone or a computer, and the website you came from.</p>
+            <p>We count visits to see which pages people read. For each page you open we keep the page, the time, your country, whether you&apos;re on a phone or a computer, and the website or link that brought you here.</p>
             <p>To tell visitors apart, we turn your IP address, your browser type and the date into a code. We keep the code, not the IP address, and it changes every day. If you&apos;re signed in, the visit is also linked to your account.</p>
           </Item>
           <Item name="Kickstarter waitlist">
-            <p>Your email address, and your first name if you add it. We use them to send you Kickstarter updates. The site shows how many people joined, never who.</p>
+            <p>Your email address, your first name if you add it, when you joined, and the website or link that brought you here. We use your address and name to send you Kickstarter updates, and the rest to see which posts bring people to the list. The site shows how many people joined, never who.</p>
             <p>If you join from the Home page of your account, we use your account&apos;s email address, and your account remembers that you joined.</p>
           </Item>
           <Item name="Beta list (closed)">
@@ -98,12 +98,12 @@ export default function PrivacyPage() {
         <Part id="companies" title="Companies we work with">
           <ul className="space-y-4">
             <li><strong className="text-white">Vercel</strong> runs the website. Like any web host, it sees your IP address and browser type.</li>
-            <li><strong className="text-white">Supabase</strong> keeps the database, the accounts and the profile pictures, and emails you a link to confirm a new account. It also sees your IP address and browser type, and keeps them with your sign-in.</li>
+            <li><strong className="text-white">Supabase</strong> keeps the database, the accounts and the profile pictures. It also sees your IP address and browser type, and keeps them with your sign-in.</li>
+            <li><strong className="text-white">Resend</strong> sends our emails: the link to confirm a new account, and the Kickstarter updates for the waitlist. It gets your email address, your first name if you gave it, and what the email says.</li>
             <li><strong className="text-white">YouTube</strong> plays the development videos on the Dev Journey page, for members. On that page, YouTube sees your visit and may set its own cookies.</li>
             <li><strong className="text-white">Kickstarter</strong> will run the campaign and take the payments, under its own privacy policy. We won&apos;t see your card details, only what we need to deliver your reward, like your name, your pledge and your email address.</li>
           </ul>
           <p>They may keep information outside Canada, for example in the United States, where other laws apply. We don&apos;t give your information to anyone else, unless the law requires it.</p>
-          <p>We don&apos;t use a mailing service yet. When we choose one, we&apos;ll name it here before the first email goes out.</p>
         </Part>
 
         <Part id="how-long" title="How long we keep it">

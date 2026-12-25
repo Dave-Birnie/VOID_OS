@@ -1,9 +1,8 @@
-import Link from "next/link";
-import { ArrowLeft, FileText } from "lucide-react";
+import { AdminPage } from "@/components/admin/Page";
 import { createClient } from "@/lib/supabase/server";
 import { DevlogPublisher } from "@/components/DevlogPublisher";
 
-export const metadata = { title: "Devlogs" };
+export const metadata = { title: "Dev Journey" };
 export const dynamic = "force-dynamic";
 
 type DevlogRow = {
@@ -24,21 +23,10 @@ export default async function AdminDevlogsPage() {
     .limit(50);
 
   return (
-    <div className="min-h-screen bg-void-black text-slate-100 font-mono">
-      <main className="max-w-5xl mx-auto px-4 md:px-6 py-10">
-        <div className="flex items-center justify-between mb-6">
-          <Link href="/admin" className="inline-flex items-center gap-1.5 text-xs text-void-purple hover:text-white">
-            <ArrowLeft className="w-4 h-4" /> Admin
-          </Link>
-          <h1 className="text-lg font-black text-white flex items-center gap-2">
-            <FileText className="w-5 h-5 text-void-purple" /> Dev Journey
-          </h1>
-        </div>
-        <p className="text-xs text-zinc-400 mb-6">
-          Publish weekly engineering updates to the Watch-the-Dev portal. Locked entries are visible only to Dev Pass holders.
-        </p>
+    <AdminPage title="Dev Journey" about="Write what you built this week. A locked dev log only opens for people with a Dev Pass.">
+      <div className="mt-6">
         <DevlogPublisher devlogs={(data as DevlogRow[]) ?? []} />
-      </main>
-    </div>
+      </div>
+    </AdminPage>
   );
 }

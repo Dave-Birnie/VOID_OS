@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Users } from "lucide-react";
 import { kickstarterUrl } from "@/lib/campaign";
 import { askAsVisitor } from "@/lib/supabase/visitor";
+import { visitSource } from "@/lib/visit-source";
 
 // Everything that leads to the Kickstarter waitlist: the form, the block with the count, the box under the articles
 // and the button in the header.
@@ -36,7 +37,11 @@ export function WaitlistForm({ full = false }: { full?: boolean }) {
     const email = mail.current!.value, name = first.current?.value ?? "";
     if (state === "busy" || !email.trim()) return;
     setState("busy");
-    const { error } = await askAsVisitor("void_waitlist", { email: email.trim().toLowerCase(), name: name.trim() || null }).catch(() => ({ error: { code: "no answer" } }));
+    const person = { email: email.trim().toLowerCase(), name: name.trim() || null };
+    const add = (row: Record<string, unknown>) => askAsVisitor("void_waitlist", row).catch(() => ({ error: { code: "no answer" } }));
+    let { error } = await add({ ...person, source: visitSource() });
+    // Whatever went wrong, try once more without where they came from: joining matters more.
+    if (error && error.code !== "23505") ({ error } = await add(person));
     // 23505: this address is on the list already. That gets the same words, so the page never says who is on it.
     if (error && error.code !== "23505") return setState("failed");
     setState("done");

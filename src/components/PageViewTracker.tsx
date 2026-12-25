@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { visitSource } from "@/lib/visit-source";
 
 // Fires one beacon per client-side navigation. Mounted in the root layout.
 export function PageViewTracker() {
@@ -12,7 +13,7 @@ export function PageViewTracker() {
     if (!pathname || pathname === lastPath.current) return;
     lastPath.current = pathname;
 
-    const payload = JSON.stringify({ path: pathname, referrer: document.referrer });
+    const payload = JSON.stringify({ path: pathname, source: visitSource() });
     try {
       if (navigator.sendBeacon) {
         navigator.sendBeacon("/api/track", new Blob([payload], { type: "application/json" }));

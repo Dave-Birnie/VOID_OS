@@ -23,6 +23,7 @@ const MADE_PER_VISIT = [
   "admin/members",
   "admin/shoutouts",
   "admin/transcripts",
+  "admin/waitlist",
   "community-chat",
   "dashboard",
   "dashboard/settings",

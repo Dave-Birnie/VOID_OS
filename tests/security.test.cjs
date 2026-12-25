@@ -100,6 +100,28 @@ test("the member and admin pages, and everything below them, ask people to sign 
   }
 });
 
+test("somebody who is signed in skips the sign-in page, but what that page sends gets through", async () => {
+  // The invite code goes out from /login in the moment after signing in. It has to arrive, or no invite ever counts.
+  const user = { id: "00000000-0000-4000-8000-000000000001", aud: "authenticated", email: "alex@example.invalid" }, hour = Math.floor(Date.now() / 1000) + 3600;
+  const token = [{ alg: "HS256", typ: "JWT" }, { sub: user.id, exp: hour }].map((o) => Buffer.from(JSON.stringify(o)).toString("base64url")).join(".") + ".made-up";
+  const cookie = "sb-made-up-auth-token=base64-" + Buffer.from(JSON.stringify({ access_token: token, refresh_token: "made-up", token_type: "bearer", expires_in: 3600, expires_at: hour, user })).toString("base64url");
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, real = globalThis.fetch;
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "made-up-key";
+  globalThis.fetch = async (to) => (assert.equal(String(to), "https://made-up.supabase.co/auth/v1/user"), new Response(JSON.stringify(user), { headers: { "content-type": "application/json" } }));
+  try {
+    const { proxy } = load(join("src", "proxy.ts")), go = (address, method = "GET", signedIn = true) => proxy(new NextRequest("https://example.com" + address, { method, headers: signedIn ? { cookie } : {} }));
+    assert.equal((await go("/login")).headers.get("location"), "https://example.com/dashboard");
+    assert.equal((await go("/login", "POST")).headers.get("location"), null);
+    for (const method of ["GET", "POST"]) {
+      assert.equal((await go("/dashboard", method)).headers.get("location"), null, method);
+      assert.match((await go("/dashboard", method, false)).headers.get("location"), /\/login\?next=%2Fdashboard$/, method);
+    }
+  } finally {
+    globalThis.fetch = real;
+    if (key === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY; else process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = key;
+  }
+});
+
 test("pages with the strict rules are made for each visit, and the others are not", () => {
   for (const { file, strict } of pages) {
     const above = [file];

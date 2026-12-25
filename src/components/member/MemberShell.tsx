@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Bell, Globe, Home, LayoutGrid, Lock, LogOut, Menu, MessageSquare, Settings, Shield, Trophy, Video, X } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { DashboardGideon } from "@/components/DashboardGideon";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { useGoing, useSignOut } from "@/components/menu";
 import { Foot } from "./Foot";
 import { News, Toast, type NewsItem } from "./News";
 import { Bot, Logo } from "./pictures";
@@ -24,9 +23,8 @@ const PHONE = "(max-width: 767px)";
 
 /** The menu and everything around a member page. It stays in place while the pages change. */
 export function MemberShell({ person, news, children }: { person: Person; news: NewsItem[]; children: ReactNode }) {
-  const router = useRouter(), path = usePathname(), query = useSearchParams().toString();
+  const { path, here, going, pressed } = useGoing(), signOut = useSignOut();
   const [open, setOpen] = useState<"menu" | "news" | "gideon" | null>(null);
-  const [going, setGoing] = useState("");
   const opener = useRef<HTMLElement | null>(null), bar = useRef<HTMLElement>(null), body = useRef<HTMLDivElement>(null), shut = useRef<HTMLButtonElement>(null);
 
   const show = (what: "menu" | "news" | "gideon") => (e: MouseEvent<HTMLElement>) => { opener.current = e.currentTarget; setOpen(open === what ? null : what); };
@@ -34,10 +32,7 @@ export function MemberShell({ person, news, children }: { person: Person; news: 
   const close = () => { setOpen(null); if (bar.current) bar.current.inert = false; opener.current?.focus(); };
 
   // The page that was asked for is here. On a computer Gideon can stay open next to it.
-  useEffect(() => {
-    setGoing("");
-    setOpen((now) => (now === "gideon" && !matchMedia(PHONE).matches ? now : null));
-  }, [path, query]);
+  useEffect(() => setOpen((now) => (now === "gideon" && !matchMedia(PHONE).matches ? now : null)), [here]);
 
   useEffect(() => {
     const menu = open === "menu";
@@ -55,31 +50,6 @@ export function MemberShell({ person, news, children }: { person: Person; news: 
     return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", outside); phone.removeEventListener("change", turned); };
   }, [open]);
 
-  // The way back can be pressed before the page is there, and then nothing changes that would say so.
-  useEffect(() => {
-    if (!going) return;
-    const still = () => setGoing(""), late = setTimeout(still, 15_000);
-    window.addEventListener("popstate", still);
-    return () => { clearTimeout(late); window.removeEventListener("popstate", still); };
-  }, [going]);
-
-  // Pages are made for each visit, so a link can take a moment: say at once that it was pressed.
-  const pressed = (e: MouseEvent) => {
-    const a = (e.target as Element).closest("a");
-    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.origin !== location.origin) return;
-    if (a.pathname + a.search !== location.pathname + location.search) setGoing(a.pathname);
-    else if (open !== "gideon" || matchMedia(PHONE).matches) setOpen(null);
-  };
-
-  const signOut = async () => {
-    if (isSupabaseConfigured()) {
-      const { createBrowserSupabase } = await import("@/lib/supabase/client");
-      await createBrowserSupabase().auth.signOut();
-    }
-    router.push("/");
-    router.refresh();
-  };
-
   const place = (href: string, name: string, Icon: typeof Home, locked = false) => (
     <Link key={href} href={href} className="m-item" data-going={going === href ? "" : undefined} aria-current={path === href || (href !== "/dashboard" && href !== "/" && path.startsWith(href + "/")) ? "page" : undefined}>
       <Icon aria-hidden="true" />{name}{locked && <><Lock className="m-lock" aria-hidden="true" /><span className="sr-only">(opens with a Dev Pass)</span></>}
@@ -93,7 +63,7 @@ export function MemberShell({ person, news, children }: { person: Person; news: 
   );
 
   return (
-    <div className="m" data-open={open ?? undefined} data-going={going ? "" : undefined} onClickCapture={pressed}>
+    <div className="m" data-open={open ?? undefined} data-going={going ? "" : undefined} onClickCapture={(e) => { if (pressed(e) === false && (open !== "gideon" || matchMedia(PHONE).matches)) setOpen(null); }}>
       <header className="m-bar" ref={bar}>
         <button type="button" className="m-open" onClick={show("menu")} aria-expanded={open === "menu"} aria-controls="m-menu"><Menu aria-hidden="true" />Menu</button>
         <Link href="/dashboard" className="m-brand" aria-label="VOID OS, home"><Logo /><span>VOID OS</span></Link>

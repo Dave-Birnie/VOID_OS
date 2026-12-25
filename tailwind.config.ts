@@ -45,6 +45,9 @@ const config: Config = {
           blue: twin("void-blue", "#3b82f6"),
         },
       },
+      // The line at the top while the next page is made: fast at first, and it never quite gets there.
+      keyframes: { going: { from: { transform: "scaleX(0)" }, to: { transform: "scaleX(.92)" } } },
+      animation: { going: "going 5s cubic-bezier(.1, .7, .2, 1) .15s both" },
       fontFamily: {
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "liberation mono", "courier new", "monospace"],
       },

@@ -42,16 +42,16 @@ export function MembersManager({ members }: { members: UserProfile[] }) {
         </div>
       )}
 
-      {members.length === 0 && <p className="text-xs text-zinc-500">No members yet.</p>}
+      {members.length === 0 && <p className="text-xs text-zinc-400">No members yet.</p>}
 
       <div className="overflow-x-auto">
         <table className="w-full text-xs border-collapse">
           <thead>
-            <tr className="text-left text-zinc-500 border-b border-zinc-800">
+            <tr className="text-left text-zinc-400 border-b border-zinc-800">
               <th className="py-3 pr-4 font-bold">Member</th>
-              <th className="py-3 px-4 font-bold">Role</th>
-              <th className="py-3 px-4 font-bold text-center">Dev Pass</th>
-              <th className="py-3 px-4 font-bold text-center">Admin</th>
+              <th className="hidden py-3 px-4 font-bold sm:table-cell">Role</th>
+              <th className="py-3 px-2 font-bold text-center sm:px-4">Dev Pass</th>
+              <th className="py-3 px-2 font-bold text-center sm:px-4">Admin</th>
             </tr>
           </thead>
           <tbody>
@@ -61,9 +61,9 @@ export function MembersManager({ members }: { members: UserProfile[] }) {
                 <tr key={m.id} className="border-b border-zinc-900">
                   <td className="py-3 pr-4">
                     <div className="font-bold text-white">{m.full_name || "—"}</div>
-                    <div className="text-[10px] text-zinc-500">{m.email}</div>
+                    <div className="text-[10px] text-zinc-400">{m.email}</div>
                   </td>
-                  <td className="py-3 px-4">
+                  <td className="hidden py-3 px-4 sm:table-cell">
                     <span
                       className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                         m.role === "admin" ? "bg-amber-500/20 text-amber-300" : "bg-zinc-800 text-zinc-400"
@@ -72,7 +72,7 @@ export function MembersManager({ members }: { members: UserProfile[] }) {
                       {m.role}
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-center">
+                  <td className="py-3 px-2 text-center sm:px-4">
                     <button
                       onClick={() => toggleDevPass(m)}
                       disabled={busy}
@@ -85,7 +85,7 @@ export function MembersManager({ members }: { members: UserProfile[] }) {
                       <Star className="w-3 h-3" /> {m.has_dev_pass ? "Granted" : "Grant"}
                     </button>
                   </td>
-                  <td className="py-3 px-4 text-center">
+                  <td className="py-3 px-2 text-center sm:px-4">
                     <button
                       onClick={() => toggleAdmin(m)}
                       disabled={busy}

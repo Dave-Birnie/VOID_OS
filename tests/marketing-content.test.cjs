@@ -94,7 +94,7 @@ test("Every public page leads to the Kickstarter waitlist, and nothing offers a 
   for (const file of ["app/page.tsx", "app/kickstarter/page.tsx", "app/apps/page.tsx", "app/apps/[slug]/page.tsx", "app/blog/page.tsx", "app/blog/[slug]/page.tsx"]) assert.match(read(file), /<Waitlist(Form|Note) ?\/>/, file);
   assert.match(read("components/Header.tsx"), /<WaitlistButton \/>/);
   // The old address and the short one lead to the page with the form at the top.
-  const ways = await require("../next.config.js").redirects();
+  const ways = (await require("../next.config.js").redirects()).filter((w) => w.source !== "/");
   assert.deepEqual(ways.map((w) => w.source), ["/waitlist", "/beta"]);
   for (const { destination } of ways) assert.equal(destination, "/kickstarter");
   assert.match(read("app/kickstarter/page.tsx"), /<Waitlist ?\/>/);

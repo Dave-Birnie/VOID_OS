@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { AdminShell } from "@/components/admin/Shell";
+import { menuNumbers } from "@/lib/admin-menu";
 import { getUserAndProfile } from "@/lib/auth";
 
 // Made for each visit, so its scripts can carry the code the strict browser rules ask for (src/proxy.ts).
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Admin CMS",
+  title: { default: "Admin | VOID OS", template: "%s | VOID OS" },
   description: "VOID OS administration.",
   robots: { index: false, follow: false },
 };
@@ -22,5 +24,5 @@ export default async function AdminLayout({
   if (!user) redirect("/login?next=/admin");
   if (profile?.role !== "admin") redirect("/");
 
-  return <>{children}</>;
+  return <AdminShell name={profile.full_name || profile.email || ""} numbers={await menuNumbers()}>{children}</AdminShell>;
 }

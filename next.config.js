@@ -11,6 +11,8 @@ const nextConfig = {
     return [
       { source: "/waitlist", destination: "/kickstarter", permanent: false }, // Short enough to say in a video.
       { source: "/beta", destination: "/kickstarter", permanent: true }, // There are no beta testers.
+      // The link that confirms an email address ends on the home page when Supabase doesn't know a better one.
+      ...["code", "error_code"].map((key) => ({ source: "/", has: [{ type: "query", key }], destination: "/login", permanent: false })),
     ];
   },
   async headers() {

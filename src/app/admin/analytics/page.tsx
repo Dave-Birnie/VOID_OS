@@ -1,141 +1,144 @@
-import Link from "next/link";
-import { ArrowLeft, BarChart3 } from "lucide-react";
+import type { Metadata } from "next";
+import { X } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { ViewsChart, type DailyPoint } from "@/components/ViewsChart";
+import { Frame } from "@/components/admin/Frame";
+import { Hours } from "@/components/admin/Hours";
+import { LinkMaker } from "@/components/admin/LinkMaker";
+import { Numbers, type Count, type Slot } from "@/components/admin/Numbers";
+import { AdminPage } from "@/components/admin/Page";
+import { BUTTON, CARD, NotHere, Pick } from "@/components/admin/parts";
+import { Ranks, type List } from "@/components/admin/Ranks";
+import { getApp } from "@/lib/appCatalog";
+import { UNKNOWN, byChannel, channelPattern } from "@/lib/channels";
+import { getProductFeature } from "@/lib/marketingCatalog";
+import { PERIODS, TIME_ZONE, addDays, addMonths, clock, dayText, periodFor, rangeText, today, type PeriodId } from "@/lib/periods";
 
-export const metadata = { title: "Analytics" };
+export const metadata: Metadata = { title: "Analytics" };
 export const dynamic = "force-dynamic";
 
-type Summary = {
-  views_today: number; views_7d: number; views_30d: number; views_total: number;
-  uniques_today: number; uniques_7d: number; uniques_30d: number;
-  signups_total: number; signups_7d: number; active_7d: number;
-  apps_active: number; messages_total: number; messages_7d: number;
-  posts_published: number; devlogs_total: number; shoutouts_total: number; transcripts_total: number;
-};
-type PathRow = { path: string; views: number; uniques: number };
-type RefRow = { referrer: string; views: number };
-
-function Tile({ label, value, sub }: { label: string; value: string; sub?: string }) {
-  return (
-    <div className="themed-card border themed-border rounded-2xl p-4">
-      <p className="font-mono themed-muted text-[10px] font-bold tracking-[0.15em] uppercase mb-2">{label}</p>
-      <p className="font-mono text-3xl font-black themed-text leading-none">{value}</p>
-      {sub && <p className="font-mono text-[12px] themed-accent mt-2">{sub}</p>}
-    </div>
-  );
+type Named = { name: string; visitors: number };
+/** The answer of analytics_report (supabase/migrations/20261225210000_admin_waitlist_and_numbers.sql). */
+interface Report {
+  from: string; to: string; until: string; before_from: string | null; before_until: string | null; totals: Count; before: Count | null; one_page: number; series: Slot[];
+  pages: (Named & { views: number })[]; arrived: Named[]; sources: Named[]; joined_from: { name: string; joined: number }[]; countries: Named[]; devices: Named[];
+  hours: { day: number; part: number; visitors: number }[]; here_now: number;
+  members: { all: number; day: number; week: number; month: number; invited: number; messages: number; apps: { name: string; members: number }[] };
 }
 
-function RankTable({ title, rows, empty }: { title: string; rows: { label: string; value: number; href?: string }[]; empty: string }) {
-  const max = Math.max(1, ...rows.map((r) => r.value));
-  return (
-    <div className="themed-card border themed-border rounded-2xl p-4">
-      <h2 className="font-mono themed-accent text-[11px] font-bold tracking-[0.2em] uppercase mb-3">
-        <span className="themed-accent-2">//</span> {title}
-      </h2>
-      {rows.length === 0 ? (
-        <p className="themed-muted text-sm">{empty}</p>
-      ) : (
-        <ul className="flex flex-col">
-          {rows.map((r) => (
-            <li key={r.label} className="relative flex items-center justify-between gap-3 py-2 border-b themed-border last:border-0">
-              <span aria-hidden="true" className="absolute left-0 bottom-0 h-0.5" style={{ width: `${(r.value / max) * 100}%`, background: "var(--accent)" }} />
-              {r.href ? (
-                <Link href={r.href} className="text-xs themed-text hover:themed-accent truncate">{r.label}</Link>
-              ) : (
-                <span className="text-xs themed-text truncate">{r.label}</span>
-              )}
-              <span className="font-mono text-[12px] themed-accent shrink-0">{r.value.toLocaleString()}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
+const CHOICES = ["source", "country", "device", "page"] as const;
+const DEVICES: Record<string, string> = { mobile: "Phone or tablet", desktop: "Computer" };
+const PAGES: Record<string, string> = { "/": "Home page", "/kickstarter": "Kickstarter page", "/apps": "All apps", "/blog": "All articles", "/privacy": "Privacy", "/login": "Sign in", "/dashboard": "Members: Home", "/dashboard/store": "Members: Apps", "/dashboard/settings": "Members: Settings", "/dev-journey": "Members: Dev Journey", "/community-chat": "Members: Chat", "/leaderboard": "Leaderboard" };
+const NONE = "unknown"; // In the address of the page, for a country or device that isn't known.
+const regions = new Intl.DisplayNames(["en"], { type: "region" });
+const country = (code: string) => { try { return code && code !== NONE ? regions.of(code) ?? code : "Not known"; } catch { return code; } };
+const device = (kind: string) => DEVICES[kind] ?? "Not known";
+const words = (id: string) => id.charAt(0).toUpperCase() + id.slice(1).replace(/[_-]+/g, " ");
+const share = (part: number, whole: number) => { if (!whole) return "–"; const p = (part / whole) * 100; return `${p > 0 && p < 10 ? p.toFixed(1) : Math.round(p)}%`; };
 
-export default async function AnalyticsPage() {
+export default async function AnalyticsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const query = await searchParams, one = (key: string) => { const v = query[key]; return typeof v === "string" && v.length <= 200 ? v : undefined; };
+  const period = periodFor({ period: one("period"), from: one("from"), to: one("to") }), mine = one("mine") === "1";
+  const chosen = Object.fromEntries(CHOICES.flatMap((c) => (one(c) ? [[c, one(c)!]] : []))) as Partial<Record<(typeof CHOICES)[number], string>>;
+
+  // The address for another choice: what is chosen now, with the changes. null takes something away.
+  const now: Record<string, string | null | undefined> = { ...(period.id === "dates" ? { from: period.from, to: period.to } : { period: period.id === "30d" ? null : period.id }), mine: mine ? "1" : null, ...chosen };
+  const to = (change: Record<string, string | null>) => {
+    const next = new URLSearchParams(Object.entries({ ...now, ...change }).filter((e): e is [string, string] => !!e[1])).toString();
+    return "/admin/analytics" + (next && "?" + next);
+  };
+
   const supabase = await createClient();
-  const [summaryRes, dailyRes, pathsRes, postsRes, refsRes] = await Promise.all([
-    supabase.rpc("analytics_summary"),
-    supabase.rpc("analytics_daily", { days: 30 }),
-    supabase.rpc("analytics_top_paths", { days: 30, lim: 8 }),
-    supabase.rpc("analytics_top_paths", { days: 30, lim: 6, prefix: "/blog/" }),
-    supabase.rpc("analytics_top_referrers", { days: 30, lim: 6 }),
-  ]);
+  const known = (value?: string) => value === undefined ? null : value === NONE ? "" : value;
+  const { data, error } = await supabase.rpc("analytics_report", {
+    p_from: period.from, p_to: period.to, p_step: period.step, p_before: period.before, p_tz: TIME_ZONE, p_mine: mine,
+    p_source: chosen.source ? channelPattern(chosen.source) : null, p_country: known(chosen.country), p_device: known(chosen.device), p_page: chosen.page ?? null,
+  });
+  if (error || !data) return <AdminPage title="Analytics"><NotHere script={error?.code === "PGRST202"} /></AdminPage>;
 
-  if (summaryRes.error) {
-    return (
-      <div className="min-h-screen bg-void-black text-slate-100 font-mono max-w-2xl mx-auto px-4 py-10">
-        <Link href="/admin" className="text-xs text-void-purple">&larr; Admin</Link>
-        <h1 className="text-2xl font-black text-white mt-4 mb-3">Analytics</h1>
-        <div className="border border-red-500/40 rounded-xl p-6 text-sm text-zinc-300">
-          Couldn&apos;t load analytics ({summaryRes.error.message}). Make sure the analytics migration ran.
-        </div>
-      </div>
-    );
-  }
+  const r = data as Report, slug = (path: string) => path.match(/^\/blog\/([^/]+)$/)?.[1];
+  const slugs = r.pages.map((p) => slug(p.name)).filter((s) => s !== undefined);
+  const { data: posts } = slugs.length ? await supabase.from("blog_posts").select("slug,title").in("slug", slugs) : { data: [] };
+  const titles = new Map((posts ?? []).map((p) => [p.slug as string, p.title as string]));
+  const pageName = (path: string) => PAGES[path] ?? titles.get(slug(path) ?? "") ?? getProductFeature(path.match(/^\/apps\/([^/]+)$/)?.[1] ?? "")?.name ?? path;
 
-  const s = summaryRes.data as Summary;
-  const daily = (dailyRes.data ?? []) as DailyPoint[];
-  const paths = (pathsRes.data ?? []) as PathRow[];
-  const posts = (postsRes.data ?? []) as PathRow[];
-  const refs = (refsRes.data ?? []) as RefRow[];
+  const row = (key: (typeof CHOICES)[number], value: string, name: string, values: number[], title?: string) => ({ name, title, values, on: chosen[key] === value, to: to({ [key]: chosen[key] === value ? null : value }) });
+  const pages = (all: Named[]) => all.map((p) => row("page", p.name, pageName(p.name), [p.visitors], p.name));
+  const lists = (tab: string, first: string, rows: List["rows"], empty = "Nothing in this period.", columns = ["Visitors"]): List => ({ tab, first, columns, rows, empty });
+  const sources = byChannel(r.sources, r.joined_from), names: Record<string, string> = { source: chosen.source ?? "", country: country(chosen.country ?? ""), device: device(chosen.device ?? ""), page: pageName(chosen.page ?? "") };
+
+  // Accounts have no source, and nobody's country or device is kept with a sign-up: those numbers only show where they are right.
+  const shown = [...(["visitors", "views"] as const), ...(chosen.country || chosen.device || chosen.page ? [] : ["joined" as const]), ...(Object.keys(chosen).length ? [] : ["accounts" as const])];
+  const clockNow = clock(new Date(r.until)), slots = r.series.filter((s) => s.at <= clockNow);
+  const n = r.totals, days = period.from ? Math.round((Date.parse(period.to) - Date.parse(period.from)) / 86_400_000) + 1 : 0;
+  const beforeName = period.id === "today" ? "Yesterday" : period.id === "12m" ? "The 12 months before" : days === 1 ? "The day before" : `The ${days} days before`;
+  // A week or a month at either end can be there in part only.
+  const open = r.to >= today(), first = slots[0]?.at.slice(0, 10) ?? r.from, last = slots.at(-1)?.at.slice(0, 10) ?? r.to;
+  const full = period.step === "week" ? addDays(last, 6) : period.step === "month" ? addDays(addMonths(last, 1), -1) : last;
+  const starts = first < r.from ? `, from ${dayText(r.from)}` : "", ends = open ? " so far" : full > r.to ? `, until ${dayText(r.to)}` : "";
+  const facts = [
+    !chosen.page && [n.visitors ? (n.views / n.visitors).toFixed(1) : "–", "pages per visitor"], [share(r.one_page, n.visitors), "looked at one page only"],
+    shown.includes("joined") && [share(n.joined, n.visitors), "joined the waitlist"], open && !Object.keys(chosen).length && [String(r.here_now), "here in the last 30 minutes"],
+  ].filter((f): f is [string, string] => !!f);
 
   return (
-    <div className="min-h-screen bg-void-black text-slate-100 font-mono">
-      <main className="max-w-5xl mx-auto px-4 md:px-6 py-10">
-        <div className="flex items-center justify-between mb-6">
-          <Link href="/admin" className="inline-flex items-center gap-1.5 text-xs text-void-purple hover:text-white">
-            <ArrowLeft className="w-4 h-4" /> Admin
-          </Link>
-          <h1 className="text-lg font-black text-white flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-void-purple" /> Site Analytics
-          </h1>
-        </div>
-        <p className="text-xs text-zinc-400 mb-8">First-party, cookie-free tracking across the whole site. Bots filtered; visitors counted by a daily rotating hash.</p>
+    <AdminPage title="Analytics">
+      <Frame>
+        <nav aria-label="Period" className="mt-5 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
+          {(Object.keys(PERIODS) as PeriodId[]).map((id) => <Pick key={id} on={id === period.id} to={to({ period: id === "30d" ? null : id, from: null, to: null })} className={"flex min-h-11 items-center justify-center rounded-xl border px-4 text-sm font-bold transition-colors " + (id === period.id ? "border-void-purple bg-violet-700 text-white" : "border-zinc-700 text-zinc-200 hover:border-zinc-500")}>{PERIODS[id]}</Pick>)}
+        </nav>
+        <details className="mt-1" open={period.id === "dates"}>
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm text-purple-300 hover:text-white">Other dates</summary>
+          <form action="/admin/analytics" className="flex flex-wrap items-end gap-3 pb-2">
+            {(["from", "to"] as const).map((key) => <label key={key} className="flex-1 text-xs capitalize text-zinc-400 sm:flex-none">{key}<input type="date" name={key} required max={today()} defaultValue={(key === "from" ? r.from : r.to)} className="mt-1 block min-h-11 w-full rounded-xl border border-zinc-600 bg-black/60 px-3 text-sm text-white [color-scheme:dark]" /></label>)}
+            {Object.entries({ ...chosen, mine: mine ? "1" : "" }).map(([key, value]) => value && <input key={key} type="hidden" name={key} value={value} />)}
+            <button type="submit" className={BUTTON}>Show</button>
+          </form>
+        </details>
 
-        {/* Traffic */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
-          <Tile label="Views · 30d" value={Number(s.views_30d).toLocaleString()} sub={`+${Number(s.views_today).toLocaleString()} today`} />
-          <Tile label="Visitors · 30d" value={Number(s.uniques_30d).toLocaleString()} sub={`${Number(s.uniques_today).toLocaleString()} today`} />
-          <Tile label="Signups" value={Number(s.signups_total).toLocaleString()} sub={`+${Number(s.signups_7d).toLocaleString()} this week`} />
-          <Tile label="Active · 7d" value={Number(s.active_7d).toLocaleString()} sub={`of ${Number(s.signups_total).toLocaleString()} users`} />
-        </div>
+        <p role="status" className="mt-1 text-sm leading-relaxed text-zinc-300">
+          {rangeText(r.from, r.to)}{r.before_from && r.before_until && <span className="text-zinc-400">, compared with {rangeText(r.before_from, clock(new Date(Date.parse(r.before_until) - 1000)).slice(0, 10))}</span>}
+        </p>
+        <p className="text-sm leading-relaxed text-zinc-400">{mine ? "Your own visits are counted too." : "Visits you make while signed in are left out."} <Pick to={to({ mine: mine ? null : "1" })} className="inline-block py-1.5 text-purple-300 underline underline-offset-4 hover:text-white">{mine ? "Leave them out" : "Count them too"}</Pick></p>
+        {Object.keys(chosen).length > 0 && (
+          <ul aria-label="Only these visitors" className="mt-3 flex flex-wrap gap-2">
+            {CHOICES.filter((c) => chosen[c]).map((c) => <li key={c} className="max-w-full"><Pick to={to({ [c]: null })} className="flex min-h-11 items-center gap-2 rounded-xl border border-void-purple bg-purple-500/15 px-3 text-sm text-white hover:bg-purple-500/25"><span className="truncate"><span className="capitalize text-zinc-300">{c}: </span>{names[c]}</span><X className="h-4 w-4 shrink-0" aria-label="Take this choice back" /></Pick></li>)}
+          </ul>
+        )}
 
-        {/* Chart */}
-        <div className="themed-card border themed-border rounded-2xl p-4 mb-3">
-          <div className="flex items-baseline justify-between gap-4 flex-wrap mb-4">
-            <h2 className="font-mono themed-accent text-[11px] font-bold tracking-[0.2em] uppercase">
-              <span className="themed-accent-2">//</span> Views — last 30 days
-            </h2>
-            <span className="font-mono text-[12px] themed-muted">
-              {Number(s.views_7d).toLocaleString()} this week · {Number(s.views_total).toLocaleString()} all-time
-            </span>
-          </div>
-          <ViewsChart data={daily} />
-        </div>
+        <Numbers totals={n} before={r.before} slots={slots} step={period.step} shown={shown} open={open} starts={starts} ends={ends} beforeName={beforeName} file={`voidos-numbers-${r.from}-to-${r.to}.csv`} />
+        <dl className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {facts.map(([figure, what]) => <div key={what} className="flex flex-col-reverse justify-end rounded-2xl border border-zinc-800 px-4 py-3"><dt className="text-xs leading-relaxed text-zinc-400">{what}</dt><dd className="text-lg font-bold text-white">{figure}</dd></div>)}
+        </dl>
 
-        {/* Rankings */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-8">
-          <RankTable title="Top pages · 30d" rows={paths.map((p) => ({ label: p.path, value: Number(p.views) }))} empty="No traffic yet." />
-          <RankTable title="Top posts · 30d" rows={posts.map((p) => ({ label: p.path.replace(/^\/blog\//, ""), value: Number(p.views), href: p.path }))} empty="No post views yet." />
-          <RankTable title="Traffic sources · 30d" rows={refs.map((r) => ({ label: r.referrer, value: Number(r.views) }))} empty="No referrers yet." />
+        <div className="mt-3 grid items-start gap-3 md:grid-cols-2">
+          <Ranks title="Where people come from" about="Press a row to see only those visitors." lists={[lists("Sources", "Source", sources.map((s) => row("source", s.name, s.name, shown.includes("joined") ? [s.visitors, s.joined] : [s.visitors])), "Nobody in this period.", shown.includes("joined") ? ["Visitors", "Joined"] : ["Visitors"])]}>
+            <LinkMaker />
+          </Ranks>
+          <Ranks title="What they open" lists={[
+            lists("Pages", "Page", pages(r.pages.filter((p) => !slug(p.name)))),
+            lists("Articles", "Article", pages(r.pages.filter((p) => slug(p.name))), "No article was opened in this period."),
+            lists("First page", "The page they came in on", pages(r.arrived)),
+          ]} />
+          <Ranks title="Who they are" lists={[
+            lists("Country", "Country", r.countries.map((c) => row("country", c.name || NONE, country(c.name), [c.visitors]))),
+            lists("Device", "Device", r.devices.map((d) => row("device", d.name || NONE, device(d.name), [d.visitors]))),
+          ]} />
+          <Hours cells={r.hours} />
         </div>
+      </Frame>
 
-        {/* Platform pulse */}
-        <h2 className="font-mono themed-accent text-[11px] font-bold tracking-[0.2em] uppercase mb-3">
-          <span className="themed-accent-2">//</span> Platform pulse
-        </h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Tile label="Apps installed" value={Number(s.apps_active).toLocaleString()} />
-          <Tile label="Community msgs" value={Number(s.messages_total).toLocaleString()} sub={`+${Number(s.messages_7d).toLocaleString()} this week`} />
-          <Tile label="Posts published" value={Number(s.posts_published).toLocaleString()} />
-          <Tile label="Devlogs" value={Number(s.devlogs_total).toLocaleString()} />
-          <Tile label="Shoutouts sent" value={Number(s.shoutouts_total).toLocaleString()} />
-          <Tile label="Gideon transcripts" value={Number(s.transcripts_total).toLocaleString()} />
-        </div>
-      </main>
-    </div>
+      <h2 className="mt-10 text-lg font-black text-white">Members</h2>
+      <div className="mt-3 grid items-start gap-3 md:grid-cols-2">
+        <section className={CARD}>
+          <h3 className="text-base font-bold text-white">{r.members.all.toLocaleString("en-US")} {r.members.all === 1 ? "member" : "members"}</h3>
+          <dl className="mt-2 text-sm">
+            {([["Active in the last 24 hours", r.members.day], ["Active in the last 7 days", r.members.week], ["Active in the last 30 days", r.members.month], [`New with an invite link, since ${dayText(r.from)}`, r.members.invited], [`Messages in the chat, since ${dayText(r.from)}`, r.members.messages]] as const)
+              .map(([what, many]) => <div key={what} className="flex items-baseline justify-between gap-4 border-t border-zinc-800/70 py-2.5"><dt className="text-zinc-300">{what}</dt><dd className="tabular-nums text-white">{many.toLocaleString("en-US")}</dd></div>)}
+          </dl>
+        </section>
+        <Ranks title="Apps they picked" about="What members added to their own list of apps." lists={[lists("Apps", "App", r.members.apps.map((a) => ({ name: getApp(a.name)?.name ?? words(a.name), values: [a.members] })), "Nobody has picked an app yet.", ["Members"])]} />
+      </div>
+      <p className="mt-8 text-xs leading-relaxed text-zinc-400">A visitor is one person on one day: someone who comes back tomorrow counts again. Search engines and other robots are left out. {UNKNOWN} means that the browser didn&apos;t say, for example after typing the address or from some apps.</p>
+    </AdminPage>
   );
 }

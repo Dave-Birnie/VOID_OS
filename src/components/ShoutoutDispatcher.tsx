@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Megaphone, CheckCircle2 } from "lucide-react";
 import type { Shoutout } from "@/lib/supabase/client";
 import { sendShoutout } from "@/app/admin/actions";
+import { LocalTime } from "@/components/member/LocalTime";
 
 export function ShoutoutDispatcher({ shoutouts }: { shoutouts: Shoutout[] }) {
   const router = useRouter();
@@ -34,7 +35,7 @@ export function ShoutoutDispatcher({ shoutouts }: { shoutouts: Shoutout[] }) {
   };
 
   return (
-    <div className="bg-[#100f1a] border border-amber-500/30 rounded-3xl p-6 md:p-8 shadow-2xl">
+    <div className="bg-[#100f1a] border border-amber-500/30 rounded-3xl p-6 md:p-8 shadow-2xl" data-unsaved={title || message ? "" : undefined}>
       <h2 className="font-bold text-white text-xl mb-2 flex items-center gap-2">
         <Megaphone className="w-5 h-5 text-amber-400" /> Shoutouts Dispatcher
       </h2>
@@ -60,13 +61,13 @@ export function ShoutoutDispatcher({ shoutouts }: { shoutouts: Shoutout[] }) {
       </form>
 
       <h3 className="font-bold text-sm text-white mb-3">History</h3>
-      {shoutouts.length === 0 && <p className="text-xs text-zinc-500">No broadcasts sent yet.</p>}
+      {shoutouts.length === 0 && <p className="text-xs text-zinc-400">No broadcasts sent yet.</p>}
       <div className="space-y-2">
         {shoutouts.map((s) => (
           <div key={s.id} className="p-3 bg-black/60 border border-zinc-800 rounded-xl text-xs">
             <div className="flex justify-between font-bold text-amber-400 mb-1">
               <span>{s.title}</span>
-              <span className="text-[9px] text-zinc-500">{s.created_at?.slice(0, 10)}</span>
+              <span className="text-[9px] text-zinc-400"><LocalTime at={s.created_at} /></span>
             </div>
             <p className="text-zinc-300 text-[11px]">{s.message}</p>
           </div>

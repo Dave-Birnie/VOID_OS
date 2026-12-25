@@ -1,8 +1,9 @@
+import { AdminPage } from "@/components/admin/Page";
 import { createClient } from "@/lib/supabase/server";
 import { BlogAdmin } from "@/components/BlogAdmin";
 import type { BlogPost } from "@/lib/blog";
 
-export const metadata = { title: "Blog CMS" };
+export const metadata = { title: "Blog" };
 
 // Access is gated to admins by the /admin layout. Admin RLS returns drafts too,
 // so the CMS can list and edit unpublished posts.
@@ -16,5 +17,9 @@ export default async function AdminBlogPage() {
   const schedule = await supabase.from("blog_posts").select("publish_at", { head: true }).limit(1);
   const scheduleAvailable = !schedule.error;
 
-  return <BlogAdmin posts={posts} scheduleAvailable={scheduleAvailable} loadError={error?.message} />;
+  return (
+    <AdminPage title="Blog">
+      <BlogAdmin posts={posts} scheduleAvailable={scheduleAvailable} loadError={error?.message} />
+    </AdminPage>
+  );
 }

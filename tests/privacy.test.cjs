@@ -20,15 +20,22 @@ test("a visit saves only what the page names", () => {
   const saved = track.match(/from\("void_page_views"\)\.insert\(\{([\s\S]*?)\}\);/)[1];
   assert.deepEqual([...saved.matchAll(/^\s+(\w+)[:,]/gm)].map((m) => m[1]), ["path", "referrer", "visitor_hash", "user_id", "device", "country"]);
   assert.match(track, /update\(`\$\{ip\}\|\$\{ua\}\|\$\{day\}`\)/);
-  assert.match(track, /referrer = r\.host/);
+  // Where they came from is a word from the link, or the name of the website. Never the whole address.
+  assert.match(track, /referrer = typeof body\.source === "string" \? sourceWord\(body\.source\) \|\| null : null;/);
+  const source = read("src/lib/visit-source.ts");
+  assert.deepEqual([...source.matchAll(/link\.(?:get|has)\("(\w+)"\)/g)].map((m) => m[1]), ["from", "utm_source", "ref"]);
+  assert.match(source, /new URL\(document\.referrer\)\.hostname/);
+  assert.equal(source.match(/document\.referrer/g).length, 2);
   assert.match(track, /update\(\{ last_active: [^,}]+\}\)/);
-  says("the page, the time, your country, whether you're on a phone or a computer, and the website you came from",
+  says("the page, the time, your country, whether you're on a phone or a computer, and the website or link that brought you here",
     "we turn your IP address, your browser type and the date into a code", "the visit is also linked to your account", "when you were last active");
 });
 
 test("the waitlist saves only what the page names, and nothing adds to the closed beta list", () => {
   const waitlist = read("src/components/Waitlist.tsx");
-  assert.match(waitlist, /askAsVisitor\("void_waitlist", \{ email: email\.trim\(\)\.toLowerCase\(\), name: name\.trim\(\) \|\| null \}\)/);
+  assert.match(waitlist, /const person = \{ email: email\.trim\(\)\.toLowerCase\(\), name: name\.trim\(\) \|\| null \};/);
+  assert.match(waitlist, /askAsVisitor\("void_waitlist", row\)/);
+  assert.deepEqual([...waitlist.matchAll(/await add\(([^;]*?)\)+;/g)].map((m) => m[1]), ["{ ...person, source: visitSource() }", "person"]);
   assert.match(waitlist, /askAsVisitor\("rpc\/void_waitlist_count", \{\}\)/);
   assert.equal(waitlist.match(/askAsVisitor\(/g).length, 2);
   assert.doesNotMatch(waitlist, /fetch\(|supabase\s*\./);
@@ -36,9 +43,9 @@ test("the waitlist saves only what the page names, and nothing adds to the close
   assert.match(member, /askAsVisitor\("void_waitlist", \{ email: user\.email\.toLowerCase\(\), name: null \}\)/);
   assert.match(member, /app_settings: \{ \.\.\.\(data\.app_settings as object \| null\), waitlist: true \}/);
   assert.deepEqual(CODE.filter(({ text }) => /askAsVisitor\("void_waitlist"/.test(text)).length, 2);
-  says("Your email address, and your first name if you add it.", "we use your account's email address, and your account remembers that you joined");
+  says("Your email address, your first name if you add it, when you joined, and the website or link that brought you here.", "which posts bring people to the list", "we use your account's email address, and your account remembers that you joined");
   const beta = CODE.filter(({ text }) => /void_beta/.test(text));
-  assert.deepEqual(beta.map(({ file }) => file.replace(/\\/g, "/")).sort(), ["src/app/admin/beta/page.tsx", "src/app/admin/page.tsx"]);
+  assert.deepEqual(beta.map(({ file }) => file.replace(/\\/g, "/")).sort(), ["src/app/admin/beta/page.tsx", "src/lib/admin-menu.ts"]);
   for (const { file, text } of beta) assert.doesNotMatch(text, /register_void_beta|\.(insert|update|upsert)\(/, file);
   says("nobody can sign up for this list any more", "where you wanted to test VOID OS, and when you agreed to hear from us", "and then we delete the list");
 });

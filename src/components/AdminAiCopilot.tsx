@@ -63,9 +63,9 @@ export const AdminAiCopilot: React.FC = () => {
             <Bot className="w-5 h-5 text-void-cyan" />
           </div>
           <div>
-            <h3 className="font-bold text-sm text-white flex items-center gap-1.5">
+            <h2 className="font-bold text-sm text-white flex items-center gap-1.5">
               Gideon Executive Co-Pilot <Sparkles className="w-3.5 h-3.5 text-void-purple" />
-            </h3>
+            </h2>
             <span className="text-[9px] text-zinc-400">Admin Intelligence & Content Generator</span>
           </div>
         </div>
@@ -117,7 +117,7 @@ export const AdminAiCopilot: React.FC = () => {
             >
               {m.text}
             </div>
-            <span className="text-[8px] text-zinc-500 mt-1 px-1">{m.time}</span>
+            <span className="text-[8px] text-zinc-400 mt-1 px-1">{m.time}</span>
           </div>
         ))}
         {isProcessing && (
@@ -145,6 +145,7 @@ export const AdminAiCopilot: React.FC = () => {
         />
         <button
           type="submit"
+          aria-label="Send"
           className="px-4 py-2.5 rounded-xl bg-void-cyan hover:bg-cyan-500 text-slate-950 font-bold transition-all min-h-[44px]"
         >
           <Send className="w-4 h-4" />

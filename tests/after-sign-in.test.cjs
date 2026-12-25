@@ -27,5 +27,6 @@ test("the sign-in page uses it, and nothing else reads the link", () => {
   const page = readFileSync("src/app/login/page.tsx", "utf8");
   assert.match(page, /const next = pageAfterSignIn\(searchParams\.get\("next"\)\);/);
   assert.equal(page.match(/searchParams\.get/g).length, 1);
+  assert.equal(page.match(/window\.location\.(?!origin)/g).length, 2); // Read once for the email's link, and cleaned up after it.
   assert.deepEqual([...new Set(page.match(/router\.push\([^)]*\)/g))], ["router.push(next)"]);
 });
