@@ -31,6 +31,30 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping]);
 
+  // On a phone the round button would lie on the waitlist form, so it steps aside while the form is under it.
+  // It starts out of the way: without scripts it couldn't do anything.
+  const [aside, setAside] = useState(true);
+  useEffect(() => {
+    let watch: IntersectionObserver | undefined;
+    const start = () => {
+      watch?.disconnect();
+      const under = new Set<Element>();
+      watch = new IntersectionObserver((seen) => {
+        seen.forEach((s) => (s.isIntersecting ? under.add(s.target) : under.delete(s.target)));
+        setAside(under.size > 0);
+      }, { rootMargin: `${112 - window.innerHeight}px 0px 0px ${96 - window.innerWidth}px` }); // Only the corner with the button.
+      const fields = document.querySelectorAll("form[data-waitlist] input, form[data-waitlist] button");
+      fields.forEach((field) => watch!.observe(field));
+      if (!fields.length) setAside(false);
+    };
+    start();
+    window.addEventListener("resize", start);
+    return () => {
+      watch?.disconnect();
+      window.removeEventListener("resize", start);
+    };
+  }, []);
+
   // Log full conversation transcript for Admin Pinch-Point Analysis
   const logTranscript = (updatedMessages: typeof messages) => {
     if (typeof window === "undefined") return;
@@ -103,7 +127,7 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans">
+    <div className={`fixed bottom-6 right-6 z-50 font-sans transition-[opacity,visibility] duration-200 ${aside && !isOpen ? "invisible opacity-0" : ""}`}>
       {/* Floating Toggle Button */}
       {!isOpen && (
         <button

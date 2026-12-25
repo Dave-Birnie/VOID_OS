@@ -104,6 +104,9 @@ test("Every public page leads to the Kickstarter waitlist, and nothing offers a 
   for (const { destination } of ways) assert.equal(destination, "/kickstarter");
   assert.match(read("app/kickstarter/page.tsx"), /<Waitlist ?\/>/);
   assert.match(read("components/Waitlist.tsx"), /id="waitlist"/);
+  // Gideon's round button floats over the page, so it has to make way for the form.
+  assert.match(read("components/Waitlist.tsx"), /<form[^>]* data-waitlist/);
+  assert.match(read("components/VisitorAiChatbot.tsx"), /form\[data-waitlist\] button/);
   for (const file of SITE.filter((f) => !/(admin|privacy)/.test(f))) assert.doesNotMatch(fs.readFileSync(file, "utf8"), /\bbeta\b/i, file);
   // Joining is free and promises nothing but an email.
   const said = CAMPAIGN_FAQ.find((f) => /waitlist do/.test(f.question)).answer;
