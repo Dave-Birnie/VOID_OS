@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MarketingHeader } from "@/components/MarketingHeader";
 import { MarketingFooter } from "@/components/MarketingFooter";
+import { WaitlistNote } from "@/components/Waitlist";
 import { notFound } from "next/navigation";
 import { getPostBySlug, getPublishedPosts, publicationDate } from "@/lib/blog";
 import { readBlogMedia } from "@/lib/blog-media";
@@ -67,6 +69,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="min-h-screen flex flex-col font-sans">
+      <MarketingHeader />
       <main id="main-content" className="flex-1 max-w-3xl mx-auto px-4 md:px-6 py-12 w-full">
         <Link href="/blog" className="text-xs font-mono text-void-purple hover:text-white">← All posts</Link>
 
@@ -94,14 +97,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           />
         </article>
 
-        <div className="mt-12 pt-8 border-t border-zinc-800 text-center">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-mono font-bold text-xs bg-gradient-to-r from-void-purple to-void-blue text-white glow-purple"
-          >
-            Explore VOID OS →
-          </Link>
-        </div>
+        <WaitlistNote />
       </main>
       <MarketingFooter />
 

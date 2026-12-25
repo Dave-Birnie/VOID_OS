@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { SplashScreen } from "@/components/SplashScreen";
 import { VisitorAiChatbot } from "@/components/VisitorAiChatbot";
-import { Waitlist } from "@/components/Waitlist";
+import { Waitlist, WaitlistForm } from "@/components/Waitlist";
 import { Showcase } from "@/components/Showcase";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { useSessionProfile } from "@/lib/useSessionProfile";
@@ -21,9 +21,11 @@ const BRAIN_DUMP = [{ slug: "brain-dump", name: "Brain Dump", label: "Get it out
 
 export default function HomePage() {
   const [showSplash, setShowSplash] = useState(false);
+  const [invited, setInvited] = useState(false);
   const { profile: user } = useSessionProfile();
   useEffect(() => {
     try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !localStorage.getItem("void_os_splash_seen")) setShowSplash(true); } catch {}
+    try { setInvited(/[?&]ref=\w/.test(location.search) || !!localStorage.getItem("void_ref")); } catch {}
   }, []);
   const dismissSplash = () => {
     try { localStorage.setItem("void_os_splash_seen", "1"); } catch {}
@@ -40,8 +42,8 @@ export default function HomePage() {
             <p className="slogan">Upgrade your life. Remove the <em>void</em>.</p>
             <h1>Level up <span>in real life.</span></h1>
             <p className="hero-lead">VOID OS puts your to-dos, workouts, prayers and goals on one dashboard, and turns doing them into a game. It runs on your own hosting, with no monthly fee. AI is optional.</p>
-            <div className="hero-go"><a href="#waitlist" className="go">Get launch updates <ArrowRight aria-hidden="true" /></a><Link href="/kickstarter#reward-tiers" className="go-2">See the tiers</Link></div>
-            <p className="hero-when"><b>If the Kickstarter is funded, version one is planned for the {FIRST_LAUNCH}.</b> New apps follow every few weeks. The goal is all 20 by the {ALL_APPS}.</p>
+            <div className="hero-join"><p><b>Coming to Kickstarter.</b> We&apos;ll email you when it opens.</p><WaitlistForm />{invited && !user && <p className="hero-invited">A friend invited you. <a href="/login">Create a free account</a> and you both get a badge.</p>}</div>
+            <p className="hero-when"><b>If the Kickstarter is funded, version one is planned for the {FIRST_LAUNCH}.</b> New apps follow every few weeks. The goal is all 20 by the {ALL_APPS}. <Link href="/kickstarter#reward-tiers">See the tiers</Link></p>
           </div>
           <LifeRing />
         </section>
@@ -52,7 +54,7 @@ export default function HomePage() {
           <p className="show-lead">Type or say what&apos;s on your mind. VOID OS sorts it into the right apps, and saves nothing until you say yes.</p>
         </Showcase>
         <Roadmap />
-        <Waitlist developer />
+        <Waitlist />
         <p className="text-center text-sm text-zinc-400 px-4 pt-2 pb-14">Already following the build? <a href={user ? "/dev-journey" : "/login"} className="text-purple-300 font-bold hover:text-white">{user ? "Open Dev Journey" : "Sign in or create a free account"}</a></p>
       </main>
       <VisitorAiChatbot developer />

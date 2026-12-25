@@ -1,7 +1,10 @@
 # Marketing site features
 
-The public marketing site is now focused exclusively on the self-hosted Kickstarter launch. The community sign-in, existing account and database functions remain unchanged.
+The public marketing site is now focused exclusively on the self-hosted Kickstarter launch. There are no beta testers: the site leads people to the Kickstarter waitlist. The community sign-in, existing account and database functions remain unchanged.
 
+- The waitlist is in src/components/Waitlist.tsx: the form, the block with the count (id="waitlist"), the box under the articles and the button in the header. The form is at the top of the home page and /kickstarter, and on /apps, every app page and the blog. The pages only add to the void_waitlist table and never read it; void_waitlist_count() gives the number. The form says the same for a new address and a known one, so it never shows who is on the list. Members join with one press from a box on Home (joinWaitlist in src/app/(member)/dashboard/widget-actions.ts). /waitlist is a short address to say in a video: it opens /kickstarter, and so does the old /beta.
+- When the campaign opens, the words have to change everywhere: "Join the waitlist" and "we'll email you when it opens" become the way to the campaign on Kickstarter. Look for "waitlist" in src, and in Gideon's answers on the public and the member pages.
+- /admin/beta shows who had signed up to test before that was dropped. The admin start page only links it while somebody is on the list.
 - /apps shows a short recording of every app, grouped by Kickstarter package (Builder, Full, Complete); /apps/[slug] is generated from src/lib/marketingCatalog.ts. Every app is labelled "In testing", with its AI needs and when it is planned.
 - /kickstarter is the prelaunch explanation, referral milestones and reward preview. Every price (in Canadian dollars), the campaign goal, the Fan benefits and the dates live in src/lib/campaign.ts, and pages must take them from there; the final price, delivery, launch date and scope belong to Kickstarter. The Watch-the-Dev Portal is not a reward in any tier. No checkout occurs here.
 - NEXT_PUBLIC_KICKSTARTER_URL is optional; only an HTTPS Kickstarter domain is used. Missing or invalid values fall back to the marketing campaign page, never a fake pledge link.

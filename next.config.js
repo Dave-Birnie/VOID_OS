@@ -7,6 +7,12 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      { source: "/waitlist", destination: "/kickstarter", permanent: false }, // Short enough to say in a video.
+      { source: "/beta", destination: "/kickstarter", permanent: true }, // There are no beta testers.
+    ];
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: EVERYWHERE },

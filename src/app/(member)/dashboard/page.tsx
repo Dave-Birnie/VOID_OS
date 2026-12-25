@@ -14,6 +14,7 @@ import { PRODUCT_NUMBERS } from "@/lib/numbers";
 import { siteConfig } from "@/lib/site";
 import { AppIcon } from "@/components/AppIcon";
 import { Board, type BoardItem } from "@/components/member/Board";
+import { JoinWaitlist } from "@/components/member/JoinWaitlist";
 import { Greeting, LocalTime } from "@/components/member/LocalTime";
 import { ShareLink } from "@/components/member/ShareLink";
 
@@ -52,6 +53,7 @@ export default async function DashboardPage() {
     { id: "progress", name: "VOID OS so far", node: <Progress day={day} log={logs?.[0]} posts={posts} /> },
   ];
   if (steps.some((s) => !s.done)) boxes.unshift({ id: "start", name: "Getting started", wide: true, node: <Start steps={steps} /> });
+  if (!settings.waitlist && user!.email) boxes.unshift({ id: "waitlist", name: "Kickstarter waitlist", wide: true, node: <Box title="Be first in line for the Kickstarter"><JoinWaitlist email={user!.email} /></Box> });
 
   return (
     <Board saved={settings.board} items={boxes}
@@ -106,7 +108,7 @@ function Start({ steps }: { steps: { done: boolean; name: string; why: string; h
 function Invite({ code, friends, next, handle }: FriendsProps & { code: string; handle: boolean }) {
   return (
     <Box id="unlock-path" title="Invite friends" side={<>{friendsText(friends)} joined</>}>
-      <p className="m-soft mb-3">Send your link to someone who would like VOID OS. When they join, you both get a badge.</p>
+      <p className="m-soft mb-3">Send your link to someone who would like VOID OS. When they create an account, you both get a badge.</p>
       {code && <ShareLink link={`${siteConfig.url}/?ref=${code}`} />}
       {!friends.exact && !handle && <p className="m-soft m-small mt-3"><Link href="/dashboard/settings#profile" className="m-link">Choose a @handle</Link> to see the exact number.</p>}
       <ol className="m-ladder mt-5">

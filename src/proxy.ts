@@ -95,7 +95,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/admin/:path*",
-    "/beta",
     "/community-chat/:path*",
     "/dashboard/:path*",
     "/dev-journey/:path*",

@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogIn, LogOut, Shield, MessageSquare, Video, FileText, LayoutDashboard } from "lucide-react";
+import { LogOut, Shield, MessageSquare, Video, FileText, LayoutDashboard } from "lucide-react";
+import { WaitlistButton } from "@/components/Waitlist";
 import type { UserProfile } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
@@ -57,17 +58,17 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
         </Link>
 
         {/* Navigation Links */}
-        <nav aria-label="Main navigation" className="order-last xl:order-none w-full xl:w-auto flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono text-zinc-300">
+        <nav aria-label="Main navigation" className="order-last xl:order-none w-full xl:w-auto flex flex-wrap items-center gap-x-3.5 sm:gap-x-5 text-xs font-mono text-zinc-300 [&>a]:py-1.5">
           <Link href="/" onClick={onHome} className="hover:text-void-purple transition-colors">
             Overview
           </Link>
           <Link href="/apps" className="hover:text-void-purple transition-colors">Apps</Link>
           <Link href="/kickstarter" className="hover:text-void-cyan transition-colors">Kickstarter</Link>
-          <Link href="/beta" className="hover:text-void-cyan transition-colors">Beta testing</Link>
           <Link href="/blog" className="flex items-center gap-1.5 hover:text-void-purple transition-colors">
             <FileText className="w-3.5 h-3.5 text-void-purple" aria-hidden="true" />
             Blog
           </Link>
+          {!user && <a href="/login" className="sm:hidden hover:text-void-purple transition-colors">Sign in</a>}
           {/* Members-only areas — shown to signed-in accounts only */}
           {user && (
             <>
@@ -130,13 +131,10 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
               </button>
             </div>
           ) : (
-            <a
-              href="/login"
-              className="px-4 py-2 rounded-full font-mono font-bold text-xs tracking-wider uppercase transition-all bg-gradient-to-r from-void-purple to-void-blue text-white glow-purple hover:scale-105 active:scale-95 flex items-center gap-1.5"
-            >
-              <LogIn className="w-3.5 h-3.5" />
-              <span>Sign In</span>
-            </a>
+            <>
+              <a href="/login" className="hidden sm:block px-2 py-2.5 text-sm font-semibold text-zinc-300 hover:text-white transition-colors">Sign in</a>
+              <WaitlistButton />
+            </>
           )}
         </div>
       </div>

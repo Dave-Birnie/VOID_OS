@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MarketingHeader } from "@/components/MarketingHeader";
 import { MarketingFooter } from "@/components/MarketingFooter";
+import { WaitlistNote } from "@/components/Waitlist";
 import { readBlogMedia } from "@/lib/blog-media";
 import { getPublishedPosts, publicationDate } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
@@ -50,10 +52,10 @@ export default async function BlogIndexPage() {
 
   return (
     <div className="min-h-screen flex flex-col font-sans">
+      <MarketingHeader />
       <main id="main-content" className="flex-1 max-w-5xl mx-auto px-4 md:px-6 py-12 w-full">
         <div className="text-center mb-10 font-mono">
-          <Link href="/" className="text-xs text-void-purple hover:text-white">← Back to VOID OS</Link>
-          <h1 className="text-3xl md:text-5xl font-black text-white mt-4">The VOID OS Blog</h1>
+          <h1 className="text-3xl md:text-5xl font-black text-white">The VOID OS Blog</h1>
           <p className="text-zinc-400 text-sm mt-3 max-w-2xl mx-auto">
             Engineering deep dives, data-sovereignty essays, and how to build a gamified, ADHD-friendly Life OS you actually own.
           </p>
@@ -96,6 +98,7 @@ export default async function BlogIndexPage() {
             })}
           </div>
         )}
+        <WaitlistNote />
       </main>
       <MarketingFooter />
 

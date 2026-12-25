@@ -231,6 +231,11 @@ function LoginForm() {
           </div>
         </div>
 
+        <p className="mt-6 text-center text-sm leading-relaxed text-zinc-300">
+          Just want to know when the Kickstarter opens?{" "}
+          <Link href="/kickstarter#waitlist" className="whitespace-nowrap font-bold text-purple-300 underline underline-offset-2 hover:text-white">Join the waitlist</Link>. You don&apos;t need an account for it.
+        </p>
+
         <p className="text-center mt-6">
           <Link href="/" className="font-mono text-zinc-500 text-xs hover:text-void-purple transition-colors">
             &larr; Back to voidos.io

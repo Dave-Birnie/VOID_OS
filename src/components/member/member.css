@@ -172,6 +172,11 @@ a.m-tile:hover { border-color: var(--mark-text); }
 .m-tile span { display: block; color: var(--text-muted); font-size: .86rem; }
 .m-tile strong { display: block; margin: 3px 0 2px; font-size: 1.75rem; line-height: 1.15; }
 .m-tile strong small { font-size: .95rem; font-weight: 500; color: var(--text-muted); }
+.m-join { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.m-join > p:not([role]) { flex: 1 1 320px; overflow-wrap: anywhere; }
+.m-join > .m-bad { flex-basis: 100%; }
+.m-join > svg { width: 22px; height: 22px; flex: none; margin-right: -12px; }
+.m-join > span { flex: 1; }
 .m-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 6px 12px; }
 .m-steps a, .m-steps div { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 7px 10px; border-radius: 10px; }
 .m-steps a { background: var(--sunk); font-weight: 600; }

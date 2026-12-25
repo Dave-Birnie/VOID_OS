@@ -26,15 +26,21 @@ test("a visit saves only what the page names", () => {
     "we turn your IP address, your browser type and the date into a code", "the visit is also linked to your account", "when you were last active");
 });
 
-test("the two lists save only what the page names", () => {
+test("the waitlist saves only what the page names, and nothing adds to the closed beta list", () => {
   const waitlist = read("src/components/Waitlist.tsx");
   assert.match(waitlist, /askAsVisitor\("void_waitlist", \{ email: email\.trim\(\)\.toLowerCase\(\), name: name\.trim\(\) \|\| null \}\)/);
   assert.match(waitlist, /askAsVisitor\("rpc\/void_waitlist_count", \{\}\)/);
   assert.equal(waitlist.match(/askAsVisitor\(/g).length, 2);
   assert.doesNotMatch(waitlist, /fetch\(|supabase\s*\./);
-  const beta = read("src/app/api/beta-interest/route.ts");
-  assert.deepEqual([...beta.matchAll(/^\s+(p_\w+):/gm)].map((m) => m[1]), ["p_email", "p_name", "p_install_environment", "p_consent_version", "p_consent", "p_website"]);
-  says("Your email address, and your first name if you add it.", "where you'd like to test VOID OS, and when you agreed to hear from us");
+  const member = read("src/app/(member)/dashboard/widget-actions.ts");
+  assert.match(member, /askAsVisitor\("void_waitlist", \{ email: user\.email\.toLowerCase\(\), name: null \}\)/);
+  assert.match(member, /app_settings: \{ \.\.\.\(data\.app_settings as object \| null\), waitlist: true \}/);
+  assert.deepEqual(CODE.filter(({ text }) => /askAsVisitor\("void_waitlist"/.test(text)).length, 2);
+  says("Your email address, and your first name if you add it.", "we use your account's email address, and your account remembers that you joined");
+  const beta = CODE.filter(({ text }) => /void_beta/.test(text));
+  assert.deepEqual(beta.map(({ file }) => file.replace(/\\/g, "/")).sort(), ["src/app/admin/beta/page.tsx", "src/app/admin/page.tsx"]);
+  for (const { file, text } of beta) assert.doesNotMatch(text, /register_void_beta|\.(insert|update|upsert)\(/, file);
+  says("nobody can sign up for this list any more", "where you wanted to test VOID OS, and when you agreed to hear from us", "and then we delete the list");
 });
 
 test("Settings saves only your profile and your settings, never an AI key", () => {
@@ -88,7 +94,7 @@ test("only you and Dave can read the chat", () => {
 });
 
 test("the page can be found: footer, site map, every form, and the member pages", () => {
-  for (const file of ["src/components/MarketingFooter.tsx", "src/components/Waitlist.tsx", "src/components/BetaInterestForm.tsx", "src/app/login/page.tsx",
+  for (const file of ["src/components/MarketingFooter.tsx", "src/components/Waitlist.tsx", "src/app/login/page.tsx",
     "src/app/(member)/dashboard/settings/SettingsClient.tsx", "src/components/member/Foot.tsx"])
     assert.match(read(file), /href="\/privacy"/, file);
   for (const file of ["src/app/(member)/layout.tsx", "src/components/member/MemberShell.tsx"]) assert.match(read(file), /<Foot \/>/, file);

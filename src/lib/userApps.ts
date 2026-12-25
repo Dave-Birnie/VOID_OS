@@ -10,6 +10,8 @@ export type AppSettings = {
   app_names?: Record<string, string>;
   board?: { order: string[]; hidden: string[] };
   today?: { verses?: boolean; quotes?: boolean };
+  /** They joined the Kickstarter waitlist from Home. */
+  waitlist?: boolean;
   [key: string]: unknown;
 };
 

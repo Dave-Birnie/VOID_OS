@@ -5,6 +5,7 @@ import { MarketingHeader } from "@/components/MarketingHeader";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { AppIcon } from "@/components/AppIcon";
 import { Showcase, type ShownApp } from "@/components/Showcase";
+import { WaitlistForm } from "@/components/Waitlist";
 import { FIRST_LAUNCH, tierPrice } from "@/lib/campaign";
 import { DEMOS } from "@/lib/demos";
 import { PACKAGES, ROADMAP_STAGES } from "@/lib/marketingCatalog";
@@ -48,9 +49,10 @@ export default function AppDirectoryPage() {
           );
         })}
         <section className="max-w-[1240px] mx-auto px-5 pb-16"><div className="rounded-3xl border border-purple-500/30 bg-purple-950/20 p-7 sm:p-10">
-          <h2>Pick what fits you.</h2>
-          <p className="mt-4 text-zinc-300 max-w-2xl leading-relaxed">You buy it once, install it on your own hosting and get two years of updates. Dates are goals, not promises.</p>
-          <div className="hero-go"><Link href="/kickstarter#reward-tiers" className="go">Compare the tiers <ArrowRight aria-hidden="true" /></Link><Link href="/kickstarter#waitlist" className="go-2">Get launch updates</Link></div>
+          <h2>Want these apps? <span>Join the waitlist.</span></h2>
+          <p className="mt-4 mb-6 text-zinc-300 max-w-2xl leading-relaxed">VOID OS is coming to Kickstarter, and we&apos;ll email you when it opens. You buy it once, install it on your own hosting and get two years of updates. Dates are goals, not promises.</p>
+          <div className="max-w-xl"><WaitlistForm /></div>
+          <Link href="/kickstarter#reward-tiers" className="mt-3 inline-flex min-h-[44px] items-center gap-2 font-bold text-purple-300 hover:text-white">Compare the tiers <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div></section>
       </main>
       <MarketingFooter />

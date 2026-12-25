@@ -122,6 +122,7 @@ test("Gideon has an answer to the usual questions", () => {
     "/dashboard#unlock-path": ["How do I get a Dev Pass?", "why is the chat locked", "How do I invite friends?", "where is my link?", "What do I get for referring someone?"],
     "/dashboard/store": ["When do the apps come out?", "how do i remove an app?", "Can I rename an app?", "I already picked my apps", "Is it ready yet?", "What apps are there?"],
     "/apps": ["How do I install it?", "how do i open an app", "Where are my apps?"],
+    "/kickstarter#waitlist": ["How do I join the waitlist?", "Am I on the wait list?", "When does the Kickstarter open?", "has the campaign started"],
     "/kickstarter": ["What does it cost?", "how much do I pay", "Which package is best?", "How do I back this?"],
     "/leaderboard": ["What's my rank?", "Hide me from the leaderboard"],
     "/dashboard#badges": ["How do I earn badges?"],

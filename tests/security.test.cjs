@@ -79,12 +79,12 @@ test("every page gets one set of rules: strict when it is made for each visit, o
   }
   assert.deepEqual(MADE_PER_VISIT.filter((name) => !pages.some((page) => page.name === name)), [], "there is no such page");
   // "Page not found" is built in advance, so it gets the plain rules wherever it shows up.
-  for (const address of ["/nope", "/login/nope", "/loginn", "/u", "/u/alex/nope", "/beta/nope", "/admin/nope", "/dashboard/settings/nope"]) assert.ok(pathToRegexp(plain.source).test(address), address);
+  for (const address of ["/nope", "/login/nope", "/loginn", "/u", "/u/alex/nope", "/beta", "/admin/nope", "/dashboard/settings/nope"]) assert.ok(pathToRegexp(plain.source).test(address), address);
 });
 
 test("src/proxy.ts sends the same new code to Next.js and to the browser, on every visit", async () => {
   const codes = new Set();
-  for (const address of ["/login", "/login", "/beta", "/leaderboard", "/u/alex"]) {
+  for (const address of ["/login", "/login", "/leaderboard", "/u/alex", "/u/ruth"]) {
     const answer = await visit(address), rules = answer.headers.get("content-security-policy");
     assert.equal(answer.headers.get("x-middleware-request-content-security-policy"), rules, address);
     codes.add(rules.match(/^default-src 'self'; script-src 'self' 'nonce-([\w+/=]{24,})' 'sha256-/)[1]);

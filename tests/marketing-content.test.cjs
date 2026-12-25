@@ -94,3 +94,18 @@ test("Dates are goals, start with the funding, and nothing is called finished", 
   const known = /(end of February|end of July|March to May|June and July|[Ee]xpected in) 2027/g;
   for (const file of SITE) assert.doesNotMatch(fs.readFileSync(file, "utf8").replace(known, ""), /\b2027\b(?!-)/, file);
 });
+test("Every public page leads to the Kickstarter waitlist, and nothing offers a beta", async () => {
+  const read = (...file) => fs.readFileSync(path.join("src", ...file), "utf8");
+  for (const file of ["app/page.tsx", "app/kickstarter/page.tsx", "app/apps/page.tsx", "app/apps/[slug]/page.tsx", "app/blog/page.tsx", "app/blog/[slug]/page.tsx"]) assert.match(read(file), /<Waitlist(Form|Note) ?\/>/, file);
+  assert.match(read("components/Header.tsx"), /<WaitlistButton \/>/);
+  // The old address and the short one lead to the page with the form at the top.
+  const ways = await require("../next.config.js").redirects();
+  assert.deepEqual(ways.map((w) => w.source), ["/waitlist", "/beta"]);
+  for (const { destination } of ways) assert.equal(destination, "/kickstarter");
+  assert.match(read("app/kickstarter/page.tsx"), /<Waitlist ?\/>/);
+  assert.match(read("components/Waitlist.tsx"), /id="waitlist"/);
+  for (const file of SITE.filter((f) => !/(admin|privacy)/.test(f))) assert.doesNotMatch(fs.readFileSync(file, "utf8"), /\bbeta\b/i, file);
+  // Joining is free and promises nothing but an email.
+  const said = CAMPAIGN_FAQ.find((f) => /waitlist do/.test(f.question)).answer;
+  for (const part of [/an email when the Kickstarter opens/, /It's free/, /isn't a pledge/, /doesn't hold a spot, a reward or a discount/]) assert.match(said, part);
+});

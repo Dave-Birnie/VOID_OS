@@ -21,8 +21,8 @@
 @keyframes void-out{from{color:#fff;-webkit-text-stroke-color:transparent}45%{color:#a78bfa;text-shadow:0 0 22px #8b5cf6}to{color:transparent;text-shadow:none}}
 .hero h1 span{display:block;padding-bottom:.08em}
 .hero-lead{margin-top:20px;font-size:clamp(1.08rem,1.8vw,1.3rem);line-height:1.55;color:#d4d4d8;max-width:32em}
-.hero-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-when{margin-top:22px;color:#a1a1aa;font-size:.97rem;line-height:1.55;max-width:34em}.hero-when b{color:#67e8f9;font-weight:650}
+.hero-join{margin-top:26px;max-width:34em}.hero-join>p{margin-bottom:12px;color:#d4d4d8;font-size:1.05rem;line-height:1.5}.hero-join>p b{color:#fff}.hero-join>.hero-invited{margin:14px 0 0}.hero-invited a{color:#c4b5fd;font-weight:650;text-decoration:underline;text-underline-offset:3px}.hero-invited a:hover{color:#fff}
+.hero-when{margin-top:22px;color:#a1a1aa;font-size:.97rem;line-height:1.55;max-width:34em}.hero-when b{color:#67e8f9;font-weight:650}.hero-when a{color:#c4b5fd;font-weight:650;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.hero-when a:hover{color:#fff}
 .hero-text>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}.hero-text>:nth-child(2){animation-delay:.1s}.hero-text>:nth-child(3){animation-delay:.2s}.hero-text>:nth-child(4){animation-delay:.3s}.hero-text>:nth-child(5){animation-delay:.4s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 
@@ -61,7 +61,7 @@
 /* Numbers */
 .stats{max-width:1240px;margin:auto;padding:22px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;border-block:1px solid #24212e}
 .stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.stats dd{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}.stats dt{color:#a1a1aa;font-size:.95rem}.stats div:last-child{grid-column:1/-1}
-@media(max-width:480px){.hero-go a{padding-inline:14px;white-space:nowrap}.hero-go{gap:9px}.life-tasks button{padding:7px 12px 7px 9px;gap:8px}.life-tasks b{font-size:.9rem}}
+@media(max-width:480px){.life-tasks button{padding:7px 12px 7px 9px;gap:8px}.life-tasks b{font-size:.9rem}}
 @media(min-width:768px){.stats{grid-template-columns:repeat(5,auto);justify-content:space-between}.stats div:last-child{grid-column:auto}}
 
 /* A day */

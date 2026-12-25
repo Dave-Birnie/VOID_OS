@@ -70,7 +70,9 @@ export default async function AdminHome() {
   const { profile } = await getUserAndProfile();
   const supabase = await createClient();
 
-  const [users, posts, devlogs, shoutouts, transcripts, messages] = await Promise.all([
+  const [{ data: waiting }, beta, users, posts, devlogs, shoutouts, transcripts, messages] = await Promise.all([
+    supabase.rpc("void_waitlist_count"),
+    countOf(supabase, "void_beta_interest"),
     countOf(supabase, "profiles"),
     countOf(supabase, "blog_posts"),
     countOf(supabase, "devlogs"),
@@ -80,16 +82,17 @@ export default async function AdminHome() {
   ]);
 
   const sections: Section[] = [
+    { href: "/kickstarter#waitlist", title: "Kickstarter waitlist", desc: "Names and addresses: in Supabase, Table Editor, void_waitlist", icon: Rocket, count: waiting, countLabel: "joined" },
     { href: "/admin/analytics", title: "Analytics", desc: "Site-wide traffic & platform pulse", icon: BarChart3 },
     { href: "/admin/blog", title: "Blog CMS", desc: "Write & publish public posts", icon: FileText, count: posts, countLabel: "posts" },
     { href: "/admin/devlogs", title: "Dev Journey", desc: "Watch-the-Dev devlog entries", icon: Rocket, count: devlogs, countLabel: "devlogs" },
-    { href: "/admin/beta", title: "Beta interest", desc: "Review separate beta-contact opt-ins", icon: Users },
     { href: "/admin/members", title: "Members", desc: "Grant Dev Pass & roles", icon: Users, count: users, countLabel: "users" },
     { href: "/admin/inbox", title: "Inbox", desc: "Reply to member DMs", icon: Inbox, count: messages, countLabel: "messages" },
     { href: "/admin/shoutouts", title: "Shoutouts", desc: "Broadcast to every user", icon: Megaphone, count: shoutouts, countLabel: "sent" },
     { href: "/admin/inspirations", title: "Inspirations", desc: "Daily verses & quotes", icon: Sparkles },
     { href: "/admin/transcripts", title: "Transcripts", desc: "Gideon sales-chat friction", icon: Bot, count: transcripts, countLabel: "sessions" },
     { href: "/admin/copilot", title: "Gideon Co-Pilot", desc: "Executive AI assistant", icon: Bot },
+    ...(beta ? [{ href: "/admin/beta", title: "Beta list (closed)", desc: "People to tell that there is no beta", icon: Users, count: beta, countLabel: "to tell" }] : []),
   ];
 
   return (

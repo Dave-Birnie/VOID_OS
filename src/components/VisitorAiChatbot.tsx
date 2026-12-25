@@ -12,7 +12,7 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
   >([
     {
       sender: "gideon",
-      text: "Hi! I’m the VOID OS product guide. Ask about the self-hosted Kickstarter, Brain Dump, optional AI, or the proposed backer rewards.",
+      text: "Hi! I’m Gideon, the VOID OS guide. Ask me how to join the Kickstarter waitlist, or about the rewards, Brain Dump and optional AI.",
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     },
   ]);
@@ -73,18 +73,22 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
       let gideonReply = "";
       const lower = userText.toLowerCase();
 
-      if (/\bfans?\b|watch.the.dev|portal|journey|dev pass|walkthrough/.test(lower)) {
+      if (/wait ?list|\bnotif|\bemail me\b|\b(join|sign.?up)\b(?!.*(account|portal|journey))/.test(lower)) {
+        gideonReply = "Type your email address in the form at the top of this page and press Join the waitlist. We'll email you when the Kickstarter opens. It's free, and it isn't a pledge.";
+      } else if (/(kickstarter|campaign).*\b(open|start|launch|live|begin)|\b(open|start|launch|live|begin).*(kickstarter|campaign)/.test(lower)) {
+        gideonReply = "The Kickstarter isn't open yet, and there's no date for it yet. Join the waitlist at the top of this page, and we'll email you when it opens.";
+      } else if (/\bfans?\b|watch.the.dev|portal|journey|dev pass|walkthrough/.test(lower)) {
         gideonReply = FAN_ANSWER + " Every higher tier gets the Fan benefits too.";
       } else if (/price|pricing|tier|cost|pledge|reward|campaign/.test(lower)) {
-        gideonReply = "The proposed Kickstarter rewards, in Canadian dollars, are " + CAMPAIGN_TIERS.map((tier) => tier.name + " " + money(tier.price)).join(", ") + ". The campaign goal is " + money(CAMPAIGN_GOAL) + ". These are planning figures, not final prices or a checkout. See /kickstarter for the details and join the free launch waitlist.";
+        gideonReply = "The proposed Kickstarter rewards, in Canadian dollars, are " + CAMPAIGN_TIERS.map((tier) => tier.name + " " + money(tier.price)).join(", ") + ". The campaign goal is " + money(CAMPAIGN_GOAL) + ". These are planning figures, not final prices or a checkout. The Kickstarter page has the details. Join the free waitlist to hear when it opens.";
       } else if (lower.includes("brain dump") || lower.includes("braindump")) {
         gideonReply = "Brain Dump accepts several thoughts or clear instructions in one place. For example, enter one personal task for Daily Ops and one work task for Field Base. Select Sort it out, review the suggested actions, then decide whether to save. See the animated example on the home page.";
       } else if (/\bai\b|token|byok|gideon|key/.test(lower)) {
         gideonReply = "Basic workflows do not need an AI key. Gideon has built-in help and supported commands; optional richer features can use your own supported AI-provider key. Any provider charges are separate.";
       } else if (/update|own|self.host|install|hosting|hosted|month|subscription/.test(lower)) {
         gideonReply = "The planned self-hosted software reward is a one-time purchase. Install on compatible PHP 8.1+ and MySQL hosting. There are no monthly or hosted plans. Keep the delivered version, with two years of updates proposed; optional paid upgrades may follow. Your own hosting and any optional AI-provider charges are separate.";
-      } else if (/register|account|free|waitlist/.test(lower)) {
-        gideonReply = "The free launch waitlist is on the home and Kickstarter pages. It is not a purchase or pledge. You can also create a free community account or sign in.";
+      } else if (/register|account|free|sign.?in|log.?in/.test(lower)) {
+        gideonReply = "The waitlist and an account here are free. VOID OS itself is planned as a one-time purchase on Kickstarter. For an account, press Sign in at the top: it has Dev Journey, badges and your own invite link, and it's separate from the waitlist.";
       } else if (/\bwhen\b|\bdates?\b|finished|\bready\b|roadmap|launch|release/.test(lower)) {
         gideonReply = NEXT_APPS;
       } else {
@@ -173,6 +177,12 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
 
           {/* Prompt Suggestion Chips */}
           <div className="px-4 py-2 bg-black/40 border-t border-zinc-800/60 flex items-center gap-1.5 overflow-x-auto text-[10px] font-mono text-purple-300">
+            <button
+              onClick={() => setInput("How do I join the waitlist?")}
+              className="px-2.5 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 hover:bg-emerald-500/20 whitespace-nowrap"
+            >
+              Join the waitlist?
+            </button>
             <button
               onClick={() => setInput("What are the pricing tiers?")}
               className="px-2.5 py-1 rounded-full border border-purple-500/20 bg-purple-500/10 hover:bg-purple-500/20 whitespace-nowrap"

@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, ChevronLeft } from "lucide-react";
 import { MarketingHeader } from "@/components/MarketingHeader";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { Showcase } from "@/components/Showcase";
+import { WaitlistForm } from "@/components/Waitlist";
 import { FIRST_LAUNCH } from "@/lib/campaign";
 import { DEMOS, RECORDED } from "@/lib/demos";
 import { PACKAGES, PRODUCT_FEATURES, getProductFeature, type ProductFeature } from "@/lib/marketingCatalog";
@@ -46,7 +47,7 @@ export default async function AppDetailPage({ params }: Props) {
       <div className="home-sky" aria-hidden="true"><i /><i /></div>
       <MarketingHeader />
       <main id="main-content" className="flex-1 w-full">
-        <Showcase apps={[{ slug: feature.slug, name: feature.name, label: feature.label, ai: feature.ai, demo }]} after={<Link href="/kickstarter#waitlist" className="go">Get launch updates <ArrowRight aria-hidden="true" /></Link>}>
+        <Showcase apps={[{ slug: feature.slug, name: feature.name, label: feature.label, ai: feature.ai, demo }]} after={<div className="w-full max-w-xl"><p className="mb-3 text-zinc-300"><b className="text-white">VOID OS is coming to Kickstarter.</b> We&apos;ll email you when it opens.</p><WaitlistForm /></div>}>
           <Link href="/apps" className="inline-flex min-h-[44px] gap-1 items-center text-purple-300 hover:text-white text-sm"><ChevronLeft className="w-4 h-4" aria-hidden="true" />All apps</Link>
           <p className="show-tags mt-2"><span className="test">In testing</span><span>{feature.ai}</span><span>{place(feature)}</span></p>
           <h1 className="mt-4 text-4xl sm:text-6xl font-black text-white tracking-tight leading-[1.05]">{feature.name}</h1>

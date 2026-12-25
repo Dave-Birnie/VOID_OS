@@ -66,11 +66,12 @@ export default function PrivacyPage() {
             <p>We count visits to see which pages people read. For each page you open we keep the page, the time, your country, whether you&apos;re on a phone or a computer, and the website you came from.</p>
             <p>To tell visitors apart, we turn your IP address, your browser type and the date into a code. We keep the code, not the IP address, and it changes every day. If you&apos;re signed in, the visit is also linked to your account.</p>
           </Item>
-          <Item name="Kickstarter waiting list">
+          <Item name="Kickstarter waitlist">
             <p>Your email address, and your first name if you add it. We use them to send you Kickstarter updates. The site shows how many people joined, never who.</p>
+            <p>If you join from the Home page of your account, we use your account&apos;s email address, and your account remembers that you joined.</p>
           </Item>
-          <Item name="Beta testing list">
-            <p>Your email address, your first name if you add it, where you&apos;d like to test VOID OS, and when you agreed to hear from us. We use them only to choose and contact testers.</p>
+          <Item name="Beta list (closed)">
+            <p>There are no beta testers, so nobody can sign up for this list any more. If you did, we still have your email address, your first name if you added it, where you wanted to test VOID OS, and when you agreed to hear from us. We only use them to tell you that there&apos;s no beta, and then we delete the list.</p>
           </Item>
           <Item name="Your account">
             <p>Your name, email address and password, when you joined, when you were last active, and who invited you if you used an invite link. Your password is stored scrambled, so we can&apos;t read it.</p>
@@ -108,7 +109,7 @@ export default function PrivacyPage() {
 
         <Part id="how-long" title="How long we keep it">
           <ul className="space-y-3">
-            <li><strong className="text-white">The waiting list and the beta list:</strong> until you ask us to take you off, or until we no longer need the list.</li>
+            <li><strong className="text-white">The waitlist and the closed beta list:</strong> until you ask us to take you off, or until we no longer need the list.</li>
             <li><strong className="text-white">Your account and messages:</strong> until you ask us to delete your account.</li>
             <li><strong className="text-white">Visits:</strong> there&apos;s no end date yet. If your account is deleted, its visits stay in the count but no longer point to you.</li>
           </ul>
