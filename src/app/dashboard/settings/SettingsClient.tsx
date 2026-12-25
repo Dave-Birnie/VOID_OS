@@ -3,10 +3,10 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Check, Palette, User, Cpu, Sparkles, IdCard } from "lucide-react";
+import { ArrowLeft, Check, Palette, User, Sparkles, IdCard } from "lucide-react";
 import { THEMES, applyTheme, type ThemeId } from "@/lib/theme";
 import { ProfileEditor, type ProfileInitial } from "@/components/ProfileEditor";
-import { saveAppearance, saveAccount, saveAiProvider, saveTodayPrefs } from "./actions";
+import { saveAppearance, saveAccount, saveTodayPrefs } from "./actions";
 
 export interface SettingsInitial {
   full_name: string;
@@ -16,9 +16,6 @@ export interface SettingsInitial {
   font_size: "s" | "m" | "l";
   show_verses: boolean;
   show_quotes: boolean;
-  ai_provider: string;
-  ai_model: string;
-  ai_has_key: boolean;
 }
 
 const FONT_SIZES = [
@@ -26,13 +23,6 @@ const FONT_SIZES = [
   { id: "m", label: "M" },
   { id: "l", label: "L" },
 ] as const;
-
-const PROVIDERS = [
-  { id: "openai", label: "OpenAI" },
-  { id: "gemini", label: "Gemini" },
-  { id: "anthropic", label: "Anthropic" },
-  { id: "openrouter", label: "OpenRouter" },
-];
 
 function Section({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
@@ -71,7 +61,6 @@ export function SettingsClient({
   const [apStatus, setApStatus] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const [acStatus, setAcStatus] = useState<{ ok: boolean; msg: string } | null>(null);
-  const [aiStatus, setAiStatus] = useState<{ ok: boolean; msg: string } | null>(null);
   const [tvStatus, setTvStatus] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const pickTheme = (id: ThemeId) => {
@@ -93,13 +82,6 @@ export function SettingsClient({
     e.preventDefault();
     const res = await saveAccount(new FormData(e.target as HTMLFormElement));
     setAcStatus(res.ok ? { ok: true, msg: "Account saved." } : { ok: false, msg: res.error ?? "Failed." });
-    router.refresh();
-  };
-
-  const submitAi = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = await saveAiProvider(new FormData(e.target as HTMLFormElement));
-    setAiStatus(res.ok ? { ok: true, msg: "AI provider saved." } : { ok: false, msg: res.error ?? "Failed." });
     router.refresh();
   };
 
@@ -207,35 +189,6 @@ export function SettingsClient({
             </div>
             <button type="submit" className="px-5 py-2.5 rounded-xl themed-accent-bg font-bold text-xs">Save account</button>
             <Status s={acStatus} />
-          </form>
-        </Section>
-
-        {/* AI Provider (BYOK) */}
-        <Section icon={<Cpu className="w-5 h-5" />} title="AI Provider (BYOK)">
-          <p className="text-xs themed-muted mb-4">
-            Bring your own key. Your key is stored on your profile and used to power AI features. Leave the key blank to keep your current one.
-          </p>
-          <form onSubmit={submitAi} className="space-y-3">
-            <div>
-              <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">Provider</label>
-              <select name="provider" defaultValue={initial.ai_provider} className={inputCls}>
-                {PROVIDERS.map((p) => (
-                  <option key={p.id} value={p.id}>{p.label}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">Model</label>
-              <input name="model" defaultValue={initial.ai_model} placeholder="e.g. gpt-4o-mini, gemini-1.5-flash" className={inputCls} />
-            </div>
-            <div>
-              <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">
-                API key {initial.ai_has_key && <span className="text-emerald-400 normal-case">· saved</span>}
-              </label>
-              <input name="api_key" type="password" placeholder={initial.ai_has_key ? "•••••••• (leave blank to keep)" : "Paste your API key"} className={inputCls} />
-            </div>
-            <button type="submit" className="px-5 py-2.5 rounded-xl themed-accent-bg font-bold text-xs">Save AI settings</button>
-            <Status s={aiStatus} />
           </form>
         </Section>
 

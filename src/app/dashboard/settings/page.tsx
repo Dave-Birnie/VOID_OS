@@ -19,7 +19,6 @@ export default async function SettingsPage() {
 
   const p = (data ?? {}) as Record<string, unknown>;
   const appSettings = (p.app_settings as Record<string, unknown>) ?? {};
-  const ai = (appSettings.ai as Record<string, unknown>) ?? {};
   const todayPref = (appSettings.today as { verses?: boolean; quotes?: boolean }) ?? {};
 
   const initial: SettingsInitial = {
@@ -30,9 +29,6 @@ export default async function SettingsPage() {
     font_size: (["s", "m", "l"].includes(p.font_size as string) ? p.font_size : "m") as "s" | "m" | "l",
     show_verses: todayPref.verses !== false,
     show_quotes: todayPref.quotes !== false,
-    ai_provider: (ai.provider as string) ?? "openai",
-    ai_model: (ai.model as string) ?? "",
-    ai_has_key: !!ai.key,
   };
 
   const profile: ProfileInitial = {

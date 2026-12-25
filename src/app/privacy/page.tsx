@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site";
  * What the site keeps about people, in plain words. It has to stay true to the code:
  * tests/privacy.test.cjs fails when the site starts keeping or sending something new.
  */
-const UPDATED = "December 25, 2026";
+const UPDATED = "December 24, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -45,7 +45,6 @@ function Item({ name, children }: { name: string; children: ReactNode }) {
 }
 
 export default function PrivacyPage() {
-  const email = siteConfig.privacyEmail;
   return (
     <div className="min-h-screen flex flex-col">
       <MarketingHeader/>
@@ -76,7 +75,7 @@ export default function PrivacyPage() {
           <Item name="Your account">
             <p>Your name, email address and password, when you joined, when you were last active, and who invited you if you used an invite link. Your password is stored scrambled, so we can&apos;t read it.</p>
             <p>We also keep what you add or choose yourself, like your profile, your settings and the apps you switch on, and the badges you earn. Dave, who runs VOID OS, can see all of this except your password.</p>
-            <p>Settings has a box for an AI key. Nothing on this website uses it, so there&apos;s no need to fill it in. If you saved one, write to us and we&apos;ll delete it.</p>
+            <p>Settings used to have a box for an AI key. Nothing on this website used it, so we took it out. If you saved one, write to us and we&apos;ll delete it.</p>
           </Item>
           <Item name="Messages to Dave">
             <p>Only you and Dave can read what you write in Community Chat. It&apos;s kept with your name, so Dave knows who to answer.</p>
@@ -119,9 +118,7 @@ export default function PrivacyPage() {
           <p>You can change your profile and settings yourself. For anything else, write to us: to see what we have about you, correct it, leave a list or delete your account. It&apos;s free, and we&apos;ll answer within 30 days. Please write from the email address you gave us, so we know it&apos;s you.</p>
           <div className="rounded-2xl border border-purple-500/35 bg-void-card/70 p-5">
             <p>In charge of your information: <strong className="text-white">Dave, founder of VOID OS</strong></p>
-            <p className="mt-2">Email: {email
-              ? <a href={"mailto:" + email} className="font-bold text-purple-300 underline hover:text-white break-words">{email}</a>
-              : <span className="inline-block rounded-lg border border-dashed border-amber-400/70 bg-amber-400/10 px-2.5 py-1 font-bold text-amber-200">address goes here before this page goes live</span>}</p>
+            <p className="mt-2">Email: <a href={"mailto:" + siteConfig.privacyEmail} className="font-bold text-purple-300 underline hover:text-white break-words">{siteConfig.privacyEmail}</a></p>
           </div>
           <p>Not happy with our answer? You can complain to the <a href="https://www.priv.gc.ca/en/" className="text-purple-300 underline hover:text-white">Office of the Privacy Commissioner of Canada</a>.</p>
         </Part>

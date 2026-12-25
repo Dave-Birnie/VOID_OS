@@ -35,6 +35,13 @@ test("the two lists save only what the page names", () => {
   says("Your email address, and your first name if you add it.", "where you'd like to test VOID OS, and when you agreed to hear from us");
 });
 
+test("Settings saves only your profile and your settings, never an AI key", () => {
+  const actions = read("src/app/dashboard/settings/actions.ts");
+  assert.deepEqual([...actions.matchAll(/^export async function (\w+)/gm)].map((m) => m[1]).sort(), ["saveAccount", "saveAppearance", "saveAvatar", "saveProfile", "saveTodayPrefs"]);
+  for (const { file, text } of CODE) assert.doesNotMatch(text, /api_key|\bai\.key\b|saveAiProvider/, file);
+  says("what you add or choose yourself, like your profile, your settings and the apps you switch on");
+});
+
 test("the browser remembers only what the page names", () => {
   const named = {
     void_os_chat_transcripts: "your chat with Gideon", void_os_splash_seen: "that you've seen the opening animation",
@@ -55,8 +62,9 @@ test("only the sign-in sets cookies, and nothing else loads from other companies
   says("Cookies keep you signed in.", "we set no tracking cookies", "YouTube sees your visit and may set its own cookies");
 });
 
-test("the chat guide sends nothing", () => {
-  assert.doesNotMatch(read("src/components/VisitorAiChatbot.tsx"), /fetch\(|sendBeacon|supabase\s*\.|XMLHttpRequest|WebSocket|["']use server["']/);
+test("the chat guide sends nothing, for visitors and for members", () => {
+  for (const file of ["src/components/VisitorAiChatbot.tsx", "src/components/DashboardGideon.tsx"])
+    assert.doesNotMatch(read(file), /fetch\(|sendBeacon|supabase\s*\.|XMLHttpRequest|WebSocket|["']use server["']/, file);
   says("It isn't sent to us or to an AI.");
 });
 
@@ -64,6 +72,11 @@ test("a public page shows only what the page names", () => {
   const shown = [...new Set([...read("src/app/u/[handle]/page.tsx").matchAll(/\bp\.(\w+)/g)].map((m) => m[1]))].sort();
   assert.deepEqual(shown, ["apps_active", "avatar_url", "badges", "bio", "created_at", "full_name", "github_url", "handle", "is_admin", "is_founding_backer", "life_score", "location", "referral_count", "tagline", "website_url", "x_url", "youtube_url"]);
   says("It shows your name, picture, bio, location and links, the month you joined, your badges and level, how many apps you use and how many people you invited.");
+});
+
+test("the page gives an address to write to", () => {
+  assert.match(read("src/lib/site.ts"), /privacyEmail: "[^"@\s]+@[^"@\s]+\.[^"@\s.]+"/);
+  says('href={"mailto:" + siteConfig.privacyEmail}');
 });
 
 test("the page can be found: footer, site map, every form, and the pages without a footer", () => {

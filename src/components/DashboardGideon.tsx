@@ -5,8 +5,8 @@ import { Bot, Send, X, Sparkles } from "lucide-react";
 
 type Msg = { sender: "gideon" | "user"; text: string };
 
-// Gideon — the in-dashboard assistant. Scripted responses for now; wired to
-// real BYOK AI (shared callAI adapter) in a later phase.
+// Gideon — the in-dashboard assistant. His answers are written in advance and nothing is sent
+// anywhere. The Gideon that can use an AI is the one in the VOID OS people install.
 function gideonReply(input: string): string {
   const q = input.toLowerCase();
   if (/store|install|app/.test(q))

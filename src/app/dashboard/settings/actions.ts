@@ -126,27 +126,3 @@ export async function saveAvatar(url: string): Promise<SettingsResult> {
   revalidatePath("/dashboard");
   return { ok: true };
 }
-
-// Save the user's BYOK AI provider settings. The key is left unchanged if the
-// field is blank, so it isn't wiped when only the provider/model changes.
-// (TODO: encrypt the key at rest — see Master Plan; MVP stores it in app_settings.)
-export async function saveAiProvider(formData: FormData): Promise<SettingsResult> {
-  const { user } = await getUserAndProfile();
-  if (!user) return { ok: false, error: "Not signed in." };
-
-  const provider = ((formData.get("provider") as string) ?? "").trim();
-  const model = ((formData.get("model") as string) ?? "").trim().slice(0, 60);
-  const key = ((formData.get("api_key") as string) ?? "").trim();
-
-  const supabase = await createClient();
-  const { data } = await supabase.from("profiles").select("app_settings").eq("id", user.id).single();
-  const settings = (data?.app_settings as Record<string, unknown>) ?? {};
-  const ai = { ...((settings.ai as Record<string, unknown>) ?? {}) };
-  if (["openai", "gemini", "anthropic", "openrouter"].includes(provider)) ai.provider = provider;
-  ai.model = model;
-  if (key) ai.key = key;
-
-  const { error } = await supabase.from("profiles").update({ app_settings: { ...settings, ai } }).eq("id", user.id);
-  if (error) return { ok: false, error: error.message };
-  return { ok: true };
-}
