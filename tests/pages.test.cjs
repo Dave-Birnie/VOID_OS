@@ -35,7 +35,7 @@ test("a page that anyone can open doesn't make a browser load the Supabase packa
     }
   };
   const strict = new RegExp(`^(?:${MADE_PER_VISIT.join("|")})$`);
-  const open = files.filter((f) => /page\.tsx$/.test(f)).filter((f) => !strict.test(dirname(f).replace(/\\/g, "/").replace(/\[[^\]]+\]/g, "x")));
+  const open = files.filter((f) => /page\.tsx$/.test(f)).filter((f) => !strict.test(dirname(f).replace(/\\/g, "/").replace(/\([^)]+\)\/?/g, "").replace(/\[[^\]]+\]/g, "x")));
   assert.ok(open.includes("page.tsx") && open.length >= 7, open.join(", "));
   for (const file of [...open, "layout.tsx"]) follow(join(app, file), false, [], new Set());
   assert.deepEqual(found, []);

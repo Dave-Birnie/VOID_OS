@@ -1,38 +1,24 @@
-// Achievement badges. IDs here must match the ones awarded by the
-// evaluate_badges() SQL function. Ordered roughly by how they're earned.
-
-export type BadgeTier = "bronze" | "silver" | "gold" | "special";
+// The badges a member can earn. The ids and the numbers are the ones in evaluate_badges() in the database, which is
+// what gives a badge: tests/member-area.test.cjs compares the two.
 
 export interface BadgeDef {
   id: string;
   name: string;
-  description: string;
   emoji: string;
-  tier: BadgeTier;
+  done: string; // for someone who has it
+  todo: string; // how to get it
+  href?: string; // where to do that
 }
 
 export const BADGES: BadgeDef[] = [
-  { id: "early_adopter", name: "Early Adopter", description: "One of the first 100 to join VOID OS.", emoji: "🌱", tier: "gold" },
-  { id: "founding_backer", name: "Founding Backer", description: "Backed VOID OS on Kickstarter.", emoji: "👑", tier: "special" },
-  { id: "claimed_handle", name: "Identity", description: "Claimed your @handle.", emoji: "🪪", tier: "bronze" },
-  { id: "profile_complete", name: "All Set Up", description: "Added a picture, handle, and bio.", emoji: "✨", tier: "silver" },
-  { id: "first_app", name: "First Install", description: "Installed your first app.", emoji: "📦", tier: "bronze" },
-  { id: "app_collector", name: "Collector", description: "Installed 5 or more apps.", emoji: "🗃️", tier: "silver" },
-  { id: "welcomed", name: "Welcomed", description: "Joined through a friend's invite.", emoji: "🤝", tier: "bronze" },
-  { id: "recruiter", name: "Recruiter", description: "Referred your first member.", emoji: "📣", tier: "silver" },
-  { id: "ambassador", name: "Ambassador", description: "Referred 5 or more members.", emoji: "🌟", tier: "gold" },
-  { id: "legend", name: "Legend", description: "Referred 10 or more members.", emoji: "🏆", tier: "special" },
+  { id: "claimed_handle", name: "Identity", emoji: "🪪", done: "Chose a @handle.", todo: "Choose a @handle.", href: "/dashboard/settings" },
+  { id: "profile_complete", name: "All Set Up", emoji: "✨", done: "Added a picture, a handle and a bio.", todo: "Add a picture, a handle and a bio.", href: "/dashboard/settings" },
+  { id: "first_app", name: "First Pick", emoji: "📦", done: "Picked a first app.", todo: "Pick an app.", href: "/dashboard/store" },
+  { id: "app_collector", name: "Collector", emoji: "🗃️", done: "Picked 5 apps or more.", todo: "Pick 5 apps.", href: "/dashboard/store" },
+  { id: "recruiter", name: "Recruiter", emoji: "📣", done: "Brought in 1 friend.", todo: "Bring in 1 friend.", href: "/dashboard#unlock-path" },
+  { id: "ambassador", name: "Ambassador", emoji: "🌟", done: "Brought in 3 friends.", todo: "Bring in 3 friends.", href: "/dashboard#unlock-path" },
+  { id: "founding_backer", name: "Founding Backer", emoji: "👑", done: "Brought in 5 friends, or backed VOID OS.", todo: "Bring in 5 friends, or back VOID OS on Kickstarter.", href: "/dashboard#unlock-path" },
+  { id: "legend", name: "Legend", emoji: "🏆", done: "Brought in 10 friends.", todo: "Bring in 10 friends.", href: "/dashboard#unlock-path" },
+  { id: "early_adopter", name: "Early Adopter", emoji: "🌱", done: "One of the first 100 to join.", todo: "For the first 100 people who joined." },
+  { id: "welcomed", name: "Welcomed", emoji: "🤝", done: "Joined through a friend's invite.", todo: "For people who joined through a friend's invite." },
 ];
-
-export const BADGE_MAP: Record<string, BadgeDef> = Object.fromEntries(BADGES.map((b) => [b.id, b]));
-
-export function getBadge(id: string): BadgeDef | undefined {
-  return BADGE_MAP[id];
-}
-
-export const TIER_RING: Record<BadgeTier, string> = {
-  bronze: "border-amber-700/50",
-  silver: "border-zinc-400/40",
-  gold: "border-amber-400/50",
-  special: "border-fuchsia-500/50",
-};

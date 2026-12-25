@@ -1,98 +1,41 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { Bot, Send, X, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { Send, X } from "lucide-react";
+import { Bot } from "@/components/member/pictures";
+import { ASKS, answer, type Answer } from "@/lib/memberGideon";
 
-type Msg = { sender: "gideon" | "user"; text: string };
+type Message = Answer & { mine?: boolean };
 
-// Gideon — the in-dashboard assistant. His answers are written in advance and nothing is sent
-// anywhere. The Gideon that can use an AI is the one in the VOID OS people install.
-function gideonReply(input: string): string {
-  const q = input.toLowerCase();
-  if (/store|install|app/.test(q))
-    return "Head to the App Store from the dashboard or your quick actions — install any app and it lands on your board. You can rename apps there too.";
-  if (/layout|widget|move|rearrange|edit/.test(q))
-    return "Tap the Edit Layout button (bottom-right). While it's on, drag the grip or use ↑/↓ to reorder widgets, and Hide/Show to toggle them. Tap Done to save.";
-  if (/life stat|stat|level/.test(q))
-    return "Life Stats track six areas — Spiritual, Love, Work, Focus, Mind, Strength. They level up as you use the apps that feed each one.";
-  if (/journey|devlog|video|watch/.test(q))
-    return "Watch the Journey holds the devlogs and videos. It opens with a Dev Pass, which you earn when ten friends join with your link.";
-  if (/chat|dev|dave/.test(q))
-    return "Chat with Dev is your private line to the founder — it opens with a Dev Pass, which you earn when ten friends join with your link.";
-  if (/hi|hello|hey|sup/.test(q))
-    return "Hey — I'm Gideon, your VOID OS assistant. Ask me about your apps, the store, Life Stats, or rearranging your dashboard.";
-  return "I'm still learning — full AI (bring-your-own-key) is coming soon. For now I can point you around the dashboard: apps, the store, Life Stats, and the Edit Layout tools.";
-}
-
-export function DashboardGideon() {
-  const [open, setOpen] = useState(false);
+/** Gideon on the member pages: a small panel to ask things in. What people type stays in their browser. */
+export function DashboardGideon({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<Msg[]>([
-    { sender: "gideon", text: "I'm Gideon, your VOID OS assistant. What can I help you run today?" },
-  ]);
-  const feedRef = useRef<HTMLDivElement>(null);
+  const [talk, setTalk] = useState<Message[]>([{ text: "Hi, I'm Gideon. I know my way around these pages. Ask me something, or press a question." }]);
+  const feed = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), title = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => {
-    feedRef.current?.scrollTo({ top: feedRef.current.scrollHeight });
-  }, [messages, open]);
+  // On a phone the keyboard would cover half of it, so that waits until someone wants to type.
+  useEffect(() => { if (open) (matchMedia("(pointer: coarse)").matches ? title : field).current?.focus(); }, [open]);
+  useEffect(() => { feed.current?.scrollTo({ top: feed.current.scrollHeight }); }, [talk, open]);
 
-  const send = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = input.trim();
-    if (!text) return;
-    setMessages((m) => [...m, { sender: "user", text }, { sender: "gideon", text: gideonReply(text) }]);
-    setInput("");
-  };
+  const ask = (question: string) => { if (question) setTalk((t) => [...t, { text: question, mine: true }, answer(question)]); };
+  const send = (e: FormEvent) => { e.preventDefault(); ask(input.trim()); setInput(""); };
 
   return (
-    <>
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-label="Open Gideon assistant"
-        className="fixed left-4 bottom-4 z-50 w-11 h-11 rounded-full themed-accent-bg shadow-2xl flex items-center justify-center hover:-translate-y-0.5 transition-transform"
-      >
-        {open ? <X className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
-      </button>
-
-      {open && (
-        <div className="fixed left-4 bottom-[4.5rem] z-50 w-[calc(100%-2rem)] max-w-sm themed-card border themed-border rounded-3xl shadow-2xl flex flex-col h-[420px]">
-          <div className="flex items-center gap-2 px-4 py-3 border-b themed-border">
-            <div className="p-1.5 rounded-lg themed-accent" style={{ background: "color-mix(in srgb, var(--accent) 18%, transparent)" }}>
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="text-sm font-bold themed-text">Gideon</div>
-              <div className="text-[10px] themed-muted font-mono">VOID OS Assistant</div>
-            </div>
-          </div>
-
-          <div ref={feedRef} className="flex-1 overflow-y-auto p-3 space-y-3">
-            {messages.map((m, i) => (
-              <div key={i} className={`flex ${m.sender === "user" ? "justify-end" : "justify-start"}`}>
-                <div
-                  className={`max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${
-                    m.sender === "user" ? "themed-accent-bg" : "themed-surface border themed-border themed-text"
-                  }`}
-                >
-                  {m.text}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <form onSubmit={send} className="p-3 border-t themed-border flex items-center gap-2">
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask Gideon..."
-              className="flex-1 px-3 py-2.5 rounded-xl border themed-border themed-surface text-xs themed-text focus:outline-none min-h-[40px]"
-            />
-            <button type="submit" className="px-3.5 py-2.5 rounded-xl themed-accent-bg text-xs font-bold flex items-center gap-1 min-h-[40px]">
-              <Send className="w-4 h-4" />
-            </button>
-          </form>
-        </div>
-      )}
-    </>
+    <section className="m-panel gideon" role="dialog" aria-label="Gideon" hidden={!open}>
+      <div className="m-panelhead">
+        <Bot />
+        <h2 ref={title} tabIndex={-1}>Gideon</h2>
+        <button type="button" className="m-tool" onClick={onClose} aria-label="Close Gideon"><X aria-hidden="true" /></button>
+      </div>
+      <div ref={feed} className="m-talk" aria-live="polite">
+        {talk.map((m, i) => <div key={i} className={m.mine ? "m-says mine" : "m-says"}>{m.text}{m.href && <><br /><Link href={m.href} className="m-link">{m.go}</Link></>}</div>)}
+        <div className="m-asks">{ASKS.filter((q) => !talk.some((m) => m.mine && m.text === q)).map((q) => <button key={q} type="button" className="m-chip" onClick={() => ask(q)}>{q}</button>)}</div>
+      </div>
+      <form onSubmit={send} className="m-write">
+        <input ref={field} className="m-input" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask Gideon" aria-label="Your question for Gideon" autoComplete="off" />
+        <button type="submit" className="m-btn main" aria-label="Send"><Send aria-hidden="true" /></button>
+      </form>
+    </section>
   );
 }

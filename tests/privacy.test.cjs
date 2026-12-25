@@ -38,10 +38,10 @@ test("the two lists save only what the page names", () => {
 });
 
 test("Settings saves only your profile and your settings, never an AI key", () => {
-  const actions = read("src/app/dashboard/settings/actions.ts");
+  const actions = read("src/app/(member)/dashboard/settings/actions.ts");
   assert.deepEqual([...actions.matchAll(/^export async function (\w+)/gm)].map((m) => m[1]).sort(), ["saveAccount", "saveAppearance", "saveAvatar", "saveProfile", "saveTodayPrefs"]);
   for (const { file, text } of CODE) assert.doesNotMatch(text, /api_key|\bai\.key\b|saveAiProvider/, file);
-  says("what you add or choose yourself, like your profile, your settings and the apps you switch on");
+  says("what you add or choose yourself, like your profile, your settings and the apps you pick");
 });
 
 test("the browser remembers only what the page names", () => {
@@ -59,21 +59,21 @@ test("only the sign-in sets cookies, and nothing else loads from other companies
   const cookies = CODE.filter(({ text }) => /document\.cookie\s*=|cookieStore\.set|cookies\(\)\.set|response\.cookies\.set|indexedDB/.test(text)).map(({ file }) => file.replace(/\\/g, "/")).sort();
   assert.deepEqual(cookies, ["src/lib/supabase/server.ts", "src/proxy.ts"]);
   const frames = CODE.filter(({ text }) => /<iframe|next\/script|<script[^>]*\ssrc=/.test(text)).map(({ file }) => file.replace(/\\/g, "/"));
-  assert.deepEqual(frames, ["src/app/dev-journey/page.tsx"]);
+  assert.deepEqual(frames, ["src/app/(member)/dev-journey/page.tsx"]);
   assert.deepEqual(found(/https?:\/\/([a-z0-9.-]+)/g), ["placeholder.supabase.co", "schema.org", "www.voidos.io", "www.youtube.com", "youtu.be"]);
   says("Cookies keep you signed in.", "we set no tracking cookies", "YouTube sees your visit and may set its own cookies");
 });
 
 test("the chat guide sends nothing, for visitors and for members", () => {
-  for (const file of ["src/components/VisitorAiChatbot.tsx", "src/components/DashboardGideon.tsx"])
+  for (const file of ["src/components/VisitorAiChatbot.tsx", "src/components/DashboardGideon.tsx", "src/lib/memberGideon.ts"])
     assert.doesNotMatch(read(file), /fetch\(|sendBeacon|supabase\s*\.|XMLHttpRequest|WebSocket|["']use server["']/, file);
   says("It isn't sent to us or to an AI.");
 });
 
 test("a public page shows only what the page names", () => {
-  const shown = [...new Set([...read("src/app/u/[handle]/page.tsx").matchAll(/\bp\.(\w+)/g)].map((m) => m[1]))].sort();
-  assert.deepEqual(shown, ["apps_active", "avatar_url", "badges", "bio", "created_at", "full_name", "github_url", "handle", "is_admin", "is_founding_backer", "life_score", "location", "referral_count", "tagline", "website_url", "x_url", "youtube_url"]);
-  says("It shows your name, picture, bio, location and links, the month you joined, your badges and level, how many apps you use and how many people you invited.");
+  const shown = [...new Set([...read("src/app/(member)/u/[handle]/page.tsx").matchAll(/\bp\.(\w+)/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(shown, ["apps_active", "avatar_url", "badges", "bio", "created_at", "full_name", "github_url", "handle", "is_admin", "is_founding_backer", "location", "referral_count", "tagline", "website_url", "x_url", "youtube_url"]);
+  says("It shows your name, picture, bio, location and links, the month you joined, your badges, how many apps you picked and how many people you invited.");
 });
 
 test("the page gives an address to write to", () => {
@@ -81,10 +81,17 @@ test("the page gives an address to write to", () => {
   says('href={"mailto:" + siteConfig.privacyEmail}');
 });
 
-test("the page can be found: footer, site map, every form, and the pages without a footer", () => {
+test("only you and Dave can read the chat", () => {
+  const chat = read("src/app/(member)/community-chat/page.tsx");
+  assert.match(chat, /from\("community_messages"\)\.select\([^)]*\)\.eq\("thread_user_id", user!?\.id\)/);
+  says("Only you and Dave can read what you write to Dave in the chat.");
+});
+
+test("the page can be found: footer, site map, every form, and the member pages", () => {
   for (const file of ["src/components/MarketingFooter.tsx", "src/components/Waitlist.tsx", "src/components/BetaInterestForm.tsx", "src/app/login/page.tsx",
-    "src/app/dashboard/settings/SettingsClient.tsx", "src/app/u/[handle]/page.tsx", "src/app/leaderboard/page.tsx"])
+    "src/app/(member)/dashboard/settings/SettingsClient.tsx", "src/components/member/Foot.tsx"])
     assert.match(read(file), /href="\/privacy"/, file);
+  for (const file of ["src/app/(member)/layout.tsx", "src/components/member/MemberShell.tsx"]) assert.match(read(file), /<Foot \/>/, file);
   assert.match(read("src/app/sitemap.ts"), /path: "\/privacy"/);
   for (const file of ["src/app/blog/page.tsx", "src/app/blog/[slug]/page.tsx"]) assert.match(read(file), /<MarketingFooter \/>/, file);
 });

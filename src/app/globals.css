@@ -8,7 +8,9 @@
 
 /* ── Theme tokens ─────────────────────────────────────────────────
    Themes are selected via <html data-theme="...">. `dark` is the default
-   brand look; `void` is black / dark-gray / silver with gold accents. */
+   brand look; `void` is black / dark-gray / silver with gold accents. The
+   other two only count around the member pages (.m): the public and admin
+   pages are made for dark, and a light background would hide their text. */
 :root,
 :root[data-theme="dark"] {
   --bg: #08070d;
@@ -22,7 +24,8 @@
   --accent-contrast: #ffffff;
 }
 
-:root[data-theme="light"] {
+:root[data-theme="light"]:has(.m) {
+  color-scheme: light;
   --bg: #f6f7fb;
   --surface: #ffffff;
   --card: #ffffff;
@@ -34,7 +37,7 @@
   --accent-contrast: #ffffff;
 }
 
-:root[data-theme="void"] {
+:root[data-theme="void"]:has(.m) {
   --bg: #050507;
   --surface: #0c0c10;
   --card: #131318;

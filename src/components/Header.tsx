@@ -77,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
               </a>
               <a href="/community-chat" className="flex items-center gap-1.5 hover:text-void-pink transition-colors">
                 <MessageSquare className="w-3.5 h-3.5 text-void-pink" />
-                Community Chat
+                Chat with Dave
               </a>
             </>
           )}

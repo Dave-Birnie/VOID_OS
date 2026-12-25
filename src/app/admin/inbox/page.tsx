@@ -62,7 +62,7 @@ export default async function AdminInboxPage() {
           </h1>
         </div>
         <p className="text-xs text-zinc-400 mb-6">
-          Private 1:1 conversations from members. Reply and it lands in their Community Chat.
+          Private 1:1 conversations from members. Reply and it lands in their chat with you.
         </p>
         <InboxManager threads={threads} />
       </main>

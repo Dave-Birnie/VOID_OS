@@ -1,169 +1,94 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { startTransition, useActionState, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
-import { Camera, ExternalLink, Loader2, BadgeCheck } from "lucide-react";
+import { ImageUp } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
+import { smallPicture } from "@/lib/small-picture";
 import { createBrowserSupabase } from "@/lib/supabase/client";
-import { saveProfile, saveAvatar } from "@/app/dashboard/settings/actions";
+import { saveAvatar, saveProfile, type SettingsResult } from "@/app/(member)/dashboard/settings/actions";
 
 export interface ProfileInitial {
-  avatar_url: string | null;
-  full_name: string;
-  handle: string;
-  tagline: string;
-  bio: string;
-  location: string;
-  website_url: string;
-  x_url: string;
-  github_url: string;
-  youtube_url: string;
-  is_founding_backer: boolean;
-  show_on_leaderboard: boolean;
+  avatar_url: string | null; full_name: string; handle: string; tagline: string; bio: string; location: string;
+  website_url: string; x_url: string; github_url: string; youtube_url: string; show_on_leaderboard: boolean;
 }
 
-const inputCls =
-  "w-full px-3 py-2.5 rounded-xl border themed-border bg-[var(--surface)] themed-text text-xs focus:outline-none focus:border-[color:var(--accent)] min-h-[44px]";
+const PICTURES = "void-avatars";
+const LINKS = [
+  { name: "website_url", label: "Website", example: "yoursite.com" }, { name: "x_url", label: "X", example: "x.com/you" },
+  { name: "github_url", label: "GitHub", example: "github.com/you" }, { name: "youtube_url", label: "YouTube", example: "youtube.com/@you" },
+] as const;
+
+/** Sends the new picture and takes the one before it away. */
+async function changePicture(file: File, userId: string, before: string | null): Promise<string> {
+  const picture = await smallPicture(file).catch(() => { throw new Error("That picture can't be opened here. Try a JPG or a PNG."); });
+  const store = createBrowserSupabase().storage.from(PICTURES), path = `${userId}/avatar-${Date.now()}.jpg`;
+  const { error } = await store.upload(path, picture, { cacheControl: "3600", contentType: "image/jpeg" });
+  if (error) throw new Error("The picture didn't arrive. Try again in a moment.");
+  const address = store.getPublicUrl(path).data.publicUrl, saved = await saveAvatar(address);
+  if (!saved.ok) throw new Error(saved.error);
+  const old = before?.split(`/${PICTURES}/`)[1]?.split("?")[0];
+  if (old?.startsWith(`${userId}/`)) await store.remove([decodeURIComponent(old)]).catch(() => {});
+  return address;
+}
 
 export function ProfileEditor({ initial, userId }: { initial: ProfileInitial; userId: string }) {
-  const router = useRouter();
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [avatar, setAvatar] = useState<string | null>(initial.avatar_url);
+  const [saved, save, saving] = useActionState(saveProfile, null);
   const [handle, setHandle] = useState(initial.handle);
-  const [uploading, setUploading] = useState(false);
-  const [status, setStatus] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [picture, setPicture] = useState(initial.avatar_url);
+  const [sending, setSending] = useState(false);
+  const [said, setSaid] = useState<SettingsResult | null>(null);
+  const file = useRef<HTMLInputElement>(null);
 
-  const onPick = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setStatus({ ok: false, msg: "Please choose an image file." });
-      return;
-    }
-    if (file.size > 4 * 1024 * 1024) {
-      setStatus({ ok: false, msg: "Image must be under 4 MB." });
-      return;
-    }
-    setUploading(true);
-    setStatus(null);
+  const pick = async (e: ChangeEvent<HTMLInputElement>) => {
+    const chosen = e.target.files?.[0];
+    e.target.value = ""; // So the same one can be picked again after a failure.
+    if (!chosen) return;
+    setSending(true); setSaid(null);
     try {
-      const supabase = createBrowserSupabase();
-      const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const path = `${userId}/avatar-${Date.now()}.${ext}`;
-      const { error: upErr } = await supabase.storage
-        .from("void-avatars")
-        .upload(path, file, { upsert: true, cacheControl: "3600", contentType: file.type });
-      if (upErr) throw upErr;
-      const publicUrl = supabase.storage.from("void-avatars").getPublicUrl(path).data.publicUrl;
-      const res = await saveAvatar(publicUrl);
-      if (!res.ok) throw new Error(res.error ?? "Could not save avatar.");
-      setAvatar(publicUrl);
-      setStatus({ ok: true, msg: "Profile picture updated." });
-      router.refresh();
-    } catch (err) {
-      setStatus({ ok: false, msg: err instanceof Error ? err.message : "Upload failed." });
-    } finally {
-      setUploading(false);
-      if (fileRef.current) fileRef.current.value = "";
+      setPicture(await changePicture(chosen, userId, picture));
+      setSaid({ ok: true });
+    } catch (problem) {
+      setSaid({ ok: false, error: problem instanceof Error ? problem.message : "The picture didn't arrive." });
     }
+    setSending(false);
   };
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = await saveProfile(new FormData(e.target as HTMLFormElement));
-    setStatus(res.ok ? { ok: true, msg: "Profile saved." } : { ok: false, msg: res.error ?? "Failed." });
-    if (res.ok) router.refresh();
-  };
+  // Without this, React empties the fields after every try, and a handle that is taken would cost them all they wrote.
+  const submit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const form = new FormData(e.currentTarget); startTransition(() => save(form)); };
 
   return (
-    <div>
-      {/* Avatar + identity */}
-      <div className="flex items-center gap-4 mb-6">
-        <div className="relative">
-          <Avatar name={initial.full_name} src={avatar} handle={handle} size={72} />
-          <button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            disabled={uploading}
-            className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full themed-accent-bg flex items-center justify-center border-2 border-[var(--bg)] disabled:opacity-60"
-            aria-label="Change profile picture"
-          >
-            {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Camera className="w-3.5 h-3.5" />}
-          </button>
-          <input ref={fileRef} type="file" accept="image/*" onChange={onPick} className="hidden" />
-        </div>
+    <>
+      <div className="m-row mb-5">
+        <Avatar name={initial.full_name} src={picture} handle={initial.handle} size={76} className="shrink-0" />
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 font-bold themed-text truncate">
-            {initial.full_name || "Your name"}
-            {initial.is_founding_backer && <BadgeCheck className="w-4 h-4 text-amber-400 shrink-0" />}
-          </div>
-          {initial.is_founding_backer && (
-            <span className="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
-              Founding Backer
-            </span>
-          )}
-          {handle && (
-            <Link href={`/u/${handle}`} className="flex items-center gap-1 text-[11px] themed-accent mt-1 hover:opacity-80">
-              voidos.io/u/{handle} <ExternalLink className="w-3 h-3" />
-            </Link>
-          )}
+          <input ref={file} type="file" accept="image/*" onChange={pick} hidden aria-label="A new profile picture" />
+          <button type="button" className="m-btn" onClick={() => file.current?.click()} disabled={sending}><ImageUp aria-hidden="true" />{sending ? "Sending…" : picture ? "Change picture" : "Add a picture"}</button>
+          <p className="m-small mt-1" aria-live="polite">{said && <span className={said.ok ? "m-good" : "m-bad"}>{said.ok ? "Profile picture updated." : said.error}</span>}</p>
         </div>
       </div>
 
-      <form onSubmit={submit} className="space-y-3">
-        <div>
-          <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">Handle</label>
-          <div className="flex items-center gap-1.5">
-            <span className="themed-muted text-xs">@</span>
-            <input
-              name="handle"
-              defaultValue={initial.handle}
-              onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
-              value={handle}
-              placeholder="yourname"
-              className={inputCls}
-            />
-          </div>
-          <p className="text-[10px] themed-muted mt-1">3–20 chars · lowercase letters, numbers, underscores. Your public page lives at /u/handle.</p>
+      <form action={save} onSubmit={submit} className="m-form">
+        <div className="m-two">
+          <label className="m-field"><span>Name</span><input name="full_name" defaultValue={initial.full_name} maxLength={80} autoComplete="name" className="m-input" /></label>
+          <label className="m-field">
+            <span>@handle</span>
+            <input name="handle" value={handle} onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} maxLength={20} placeholder="yourname" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" className="m-input" />
+            <small>3 to 20 letters, numbers or _. With a handle, everyone can see this profile. Leave it empty to keep it to yourself.</small>
+          </label>
         </div>
-        <div>
-          <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">Tagline</label>
-          <input name="tagline" defaultValue={initial.tagline} placeholder="Building in public · Founder" className={inputCls} />
+        {initial.handle && <p className="m-small">Your public page: <Link href={`/u/${initial.handle}`} className="m-link">voidos.io/u/{initial.handle}</Link></p>}
+        <label className="m-field"><span>One line about you</span><input name="tagline" defaultValue={initial.tagline} maxLength={80} placeholder="Runner, reader, building my own Life OS" className="m-input" /></label>
+        <label className="m-field"><span>Bio</span><textarea name="bio" defaultValue={initial.bio} rows={3} maxLength={400} placeholder="Who you are and what you're working on." className="m-input" /></label>
+        <div className="m-two">
+          <label className="m-field"><span>City and country</span><input name="location" defaultValue={initial.location} maxLength={60} placeholder="Toronto, Canada" className="m-input" /></label>
+          {LINKS.map((l) => <label key={l.name} className="m-field"><span>{l.label}</span><input name={l.name} defaultValue={initial[l.name]} maxLength={200} inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder={l.example} className="m-input" /></label>)}
         </div>
-        <div>
-          <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">Bio</label>
-          <textarea name="bio" defaultValue={initial.bio} rows={3} placeholder="A sentence or two about you and what you're working toward." className={inputCls.replace("min-h-[44px]", "")} />
+        <label className="m-check"><input type="checkbox" name="show_on_leaderboard" defaultChecked={initial.show_on_leaderboard} /><span>Show me on the leaderboard</span></label>
+        <div className="m-row">
+          <button type="submit" className="m-btn main" disabled={saving}>{saving ? "Saving…" : "Save profile"}</button>
+          <p aria-live="polite">{saved && !saving && <span className={saved.ok ? "m-good" : "m-bad"}>{saved.ok ? "Profile saved." : saved.error}</span>}</p>
         </div>
-        <div>
-          <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">Location</label>
-          <input name="location" defaultValue={initial.location} placeholder="Toronto, Canada" className={inputCls} />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">Website</label>
-            <input name="website_url" defaultValue={initial.website_url} placeholder="yoursite.com" className={inputCls} />
-          </div>
-          <div>
-            <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">X / Twitter</label>
-            <input name="x_url" defaultValue={initial.x_url} placeholder="x.com/you" className={inputCls} />
-          </div>
-          <div>
-            <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">GitHub</label>
-            <input name="github_url" defaultValue={initial.github_url} placeholder="github.com/you" className={inputCls} />
-          </div>
-          <div>
-            <label className="text-[11px] font-mono uppercase tracking-wide themed-muted">YouTube</label>
-            <input name="youtube_url" defaultValue={initial.youtube_url} placeholder="youtube.com/@you" className={inputCls} />
-          </div>
-        </div>
-        <label className="flex items-center gap-2.5 text-sm themed-text pt-1 cursor-pointer select-none">
-          <input type="checkbox" name="show_on_leaderboard" defaultChecked={initial.show_on_leaderboard} className="w-4 h-4 rounded accent-[var(--accent)]" />
-          Show me on the public <span className="font-bold">leaderboard</span>
-        </label>
-        <button type="submit" className="px-5 py-2.5 rounded-xl themed-accent-bg font-bold text-xs">Save profile</button>
-        {status && <p className={`text-xs mt-3 ${status.ok ? "text-emerald-400" : "text-red-400"}`}>{status.msg}</p>}
       </form>
-    </div>
+    </>
   );
 }

@@ -53,7 +53,7 @@ export default function HomePage() {
         </Showcase>
         <Roadmap />
         <Waitlist developer />
-        <p className="text-center text-sm text-zinc-400 px-4 pt-2 pb-14">Already following the build? <Link href={user ? "/dev-journey" : "/login"} className="text-purple-300 font-bold hover:text-white">{user ? "Open the Dev Journey portal" : "Sign in or create a free account"}</Link></p>
+        <p className="text-center text-sm text-zinc-400 px-4 pt-2 pb-14">Already following the build? <a href={user ? "/dev-journey" : "/login"} className="text-purple-300 font-bold hover:text-white">{user ? "Open Dev Journey" : "Sign in or create a free account"}</a></p>
       </main>
       <VisitorAiChatbot developer />
       <MarketingFooter />

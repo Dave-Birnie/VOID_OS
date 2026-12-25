@@ -1,110 +1,70 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useOptimistic, useRef, useState, useTransition, type FormEvent, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Send, Shield, User } from "lucide-react";
-import type { CommunityMessage } from "@/lib/supabase/client";
-import { sendMemberMessage } from "@/app/community-chat/actions";
+import { Send } from "lucide-react";
+import { sendMemberMessage } from "@/app/(member)/community-chat/actions";
+import { LocalTime } from "@/components/member/LocalTime";
 
-// A member's private thread with Dave. Anyone else's messages are never sent
-// here (RLS scopes the read to the member's own thread on the server).
-export function MemberChat({ initialMessages }: { initialMessages: CommunityMessage[] }) {
+export type ChatMessage = { id: string; message: string; is_admin_reply: boolean; created_at: string };
+
+const SENDING = "sending";
+
+/** A member's private conversation with Dave. The server only sends them their own. */
+export function MemberChat({ messages }: { messages: ChatMessage[] }) {
   const router = useRouter();
-  const [messages, setMessages] = useState<CommunityMessage[]>(initialMessages);
-  const [input, setInput] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const feedRef = useRef<HTMLDivElement>(null);
+  const [text, setText] = useState("");
+  const [error, setError] = useState("");
+  const [sending, start] = useTransition();
+  // What they send shows at once, until the page comes back with it.
+  const [shown, add] = useOptimistic(messages, (now, message: string) => [...now, { id: SENDING, message, is_admin_reply: false, created_at: "" }]);
+  const feed = useRef<HTMLDivElement>(null), form = useRef<HTMLFormElement>(null), last = shown.at(-1)?.id;
 
-  // Re-sync when the server sends a refreshed thread (e.g. after a reply).
+  useEffect(() => { feed.current?.scrollTo({ top: feed.current.scrollHeight }); }, [last]);
+
+  // Dave's answer shows up by itself, as long as someone is looking at the page.
   useEffect(() => {
-    setMessages(initialMessages);
-  }, [initialMessages]);
+    const look = () => { if (!document.hidden) router.refresh(); };
+    const now = setInterval(look, 60_000);
+    document.addEventListener("visibilitychange", look);
+    return () => { clearInterval(now); document.removeEventListener("visibilitychange", look); };
+  }, [router]);
 
-  useEffect(() => {
-    feedRef.current?.scrollTo({ top: feedRef.current.scrollHeight });
-  }, [messages]);
-
-  const handleSend = async (e: React.FormEvent) => {
+  const send = (e: FormEvent) => {
     e.preventDefault();
-    const text = input.trim();
-    if (!text || busy) return;
-
-    setBusy(true);
-    setError(null);
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: "tmp_" + Date.now(),
-        user_name: "You",
-        message: text,
-        is_admin_reply: false,
-        created_at: new Date().toISOString(),
-      },
-    ]);
-    setInput("");
-
-    const fd = new FormData();
-    fd.set("message", text);
-    const res = await sendMemberMessage(fd);
-    setBusy(false);
-    if (!res.ok) setError(res.error ?? "Could not send.");
-    router.refresh();
+    const message = text.trim();
+    if (!message || sending) return;
+    setText("");
+    setError("");
+    start(async () => {
+      add(message);
+      const words = new FormData();
+      words.set("message", message);
+      const answer = await sendMemberMessage(words).catch(() => ({ ok: false, error: "There is no connection right now. Try again in a moment." }));
+      // Whatever goes wrong, what they wrote comes back into the box.
+      if (!answer.ok) start(() => { setText((now) => (now ? `${message}\n${now}` : message)); setError(answer.error ?? "That didn't send."); });
+    });
+  };
+  // On a computer Enter sends, and Shift and Enter starts a new line. A phone has a button for each.
+  const key = (e: KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && !matchMedia("(pointer: coarse)").matches) { e.preventDefault(); form.current?.requestSubmit(); }
   };
 
   return (
-    <div className="bg-[#100f1a] border border-purple-500/30 rounded-3xl p-4 md:p-6 shadow-2xl h-[480px] flex flex-col justify-between">
-      <div ref={feedRef} className="flex-1 overflow-y-auto space-y-4 pr-2">
-        {messages.length === 0 && (
-          <p className="text-xs text-zinc-500 text-center mt-8">
-            This is your private line to Dave. Say hi, share an idea, or ask anything.
-          </p>
-        )}
-        {messages.map((m) => (
-          <div
-            key={m.id}
-            className={`p-4 rounded-2xl border ${
-              m.is_admin_reply
-                ? "bg-purple-950/20 border-purple-500/40 text-purple-100"
-                : "bg-black/50 border-zinc-800 text-zinc-200"
-            }`}
-          >
-            <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="font-bold flex items-center gap-1.5 text-white">
-                {m.is_admin_reply ? (
-                  <span className="text-void-purple flex items-center gap-1">
-                    <Shield className="w-3.5 h-3.5 text-amber-400" /> Dave (Founder)
-                  </span>
-                ) : (
-                  <span className="text-void-cyan flex items-center gap-1">
-                    <User className="w-3.5 h-3.5" /> {m.user_name}
-                  </span>
-                )}
-              </span>
-              <span className="text-[9px] text-zinc-500">{m.created_at?.slice(0, 16).replace("T", " ")}</span>
-            </div>
-            <p className="text-xs leading-relaxed whitespace-pre-line">{m.message}</p>
+    <div className="m-chat">
+      <div ref={feed} className="m-talk" tabIndex={0} role="log" aria-label="Your conversation with Dave">
+        {shown.length === 0 && <p className="m-soft m-auto max-w-[36ch] text-center">Say hi, share an idea or ask Dave anything.</p>}
+        {shown.map((m) => (
+          <div key={m.id} className={m.is_admin_reply ? "m-says" : "m-says mine"}>
+            <span className="sr-only">{m.is_admin_reply ? "Dave: " : "You: "}</span>{m.message}
+            <small>{m.id === SENDING ? "Sending…" : <>{m.is_admin_reply && "Dave · "}<LocalTime at={m.created_at} show="time" /></>}</small>
           </div>
         ))}
       </div>
-
-      {error && <p className="text-red-400 text-xs mt-2">{error}</p>}
-
-      <form onSubmit={handleSend} className="mt-4 pt-4 border-t border-zinc-800 flex items-center gap-2">
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Message Dave privately..."
-          className="flex-1 px-4 py-3 rounded-xl border border-zinc-800 bg-black text-xs text-white focus:outline-none focus:border-void-pink min-h-[44px]"
-        />
-        <button
-          type="submit"
-          disabled={busy}
-          className="px-6 py-3 rounded-xl bg-void-pink hover:bg-pink-600 text-white font-bold text-xs glow-pink transition-all flex items-center justify-center gap-1.5 min-h-[44px] disabled:opacity-60"
-        >
-          <Send className="w-4 h-4" /> Send
-        </button>
+      {error && <p className="m-bad px-3 pt-2" role="alert">{error}</p>}
+      <form ref={form} onSubmit={send} className="m-write">
+        <textarea className="m-input" rows={1} maxLength={4000} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={key} placeholder="Write to Dave" aria-label="Your message to Dave" />
+        <button type="submit" className="m-btn main" disabled={sending || !text.trim()}><Send aria-hidden="true" />Send</button>
       </form>
     </div>
   );

@@ -8,6 +8,10 @@ export const THEMES: { id: ThemeId; name: string; blurb: string; swatch: string[
 
 export const THEME_IDS: ThemeId[] = ["dark", "light", "void"];
 
+export type TextSize = "s" | "m" | "l";
+/** How big a rem is. The member pages measure everything in it. */
+export const TEXT_SIZE: Record<TextSize, string> = { s: "93.75%", m: "100%", l: "112.5%" };
+
 // Apply a theme immediately (client-only) and remember it for next load.
 export function applyTheme(id: ThemeId) {
   if (typeof document === "undefined") return;

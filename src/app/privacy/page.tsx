@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site";
  * What the site keeps about people, in plain words. It has to stay true to the code:
  * tests/privacy.test.cjs fails when the site starts keeping or sending something new.
  */
-const UPDATED = "December 24, 2026";
+const UPDATED = "December 25, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -74,11 +74,11 @@ export default function PrivacyPage() {
           </Item>
           <Item name="Your account">
             <p>Your name, email address and password, when you joined, when you were last active, and who invited you if you used an invite link. Your password is stored scrambled, so we can&apos;t read it.</p>
-            <p>We also keep what you add or choose yourself, like your profile, your settings and the apps you switch on, and the badges you earn. Dave, who runs VOID OS, can see all of this except your password.</p>
+            <p>We also keep what you add or choose yourself, like your profile, your settings and the apps you pick, and the badges you earn. Dave, who runs VOID OS, can see all of this except your password.</p>
             <p>Settings used to have a box for an AI key. Nothing on this website used it, so we took it out. If you saved one, write to us and we&apos;ll delete it.</p>
           </Item>
           <Item name="Messages to Dave">
-            <p>Only you and Dave can read what you write in Community Chat. It&apos;s kept with your name, so Dave knows who to answer.</p>
+            <p>Only you and Dave can read what you write to Dave in the chat. It&apos;s kept with your name, so Dave knows who to answer.</p>
           </Item>
           <Item name="The chat guide">
             <p>Gideon&apos;s answers on this website are written in advance. What you type to Gideon stays in your browser. It isn&apos;t sent to us or to an AI.</p>
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
         </Part>
 
         <Part id="others" title="What other people can see">
-          <p>Nothing, unless you choose a handle in Settings. Then anyone can open your public page, and search engines can list it. It shows your name, picture, bio, location and links, the month you joined, your badges and level, how many apps you use and how many people you invited.</p>
+          <p>Nothing, unless you choose a handle in Settings. Then anyone can open your public page, and search engines can list it. It shows your name, picture, bio, location and links, the month you joined, your badges, how many apps you picked and how many people you invited.</p>
           <p>With a handle you&apos;re also on the public leaderboard. You can switch that off in Settings, or clear your handle to take your page down. A profile picture can be opened by anyone who has its exact web address.</p>
         </Part>
 
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
           <ul className="space-y-4">
             <li><strong className="text-white">Vercel</strong> runs the website. Like any web host, it sees your IP address and browser type.</li>
             <li><strong className="text-white">Supabase</strong> keeps the database, the accounts and the profile pictures, and emails you a link to confirm a new account. It also sees your IP address and browser type, and keeps them with your sign-in.</li>
-            <li><strong className="text-white">YouTube</strong> plays the development videos for members with a Dev Pass. On that page, YouTube sees your visit and may set its own cookies.</li>
+            <li><strong className="text-white">YouTube</strong> plays the development videos on the Dev Journey page, for members. On that page, YouTube sees your visit and may set its own cookies.</li>
             <li><strong className="text-white">Kickstarter</strong> will run the campaign and take the payments, under its own privacy policy. We won&apos;t see your card details, only what we need to deliver your reward, like your name, your pledge and your email address.</li>
           </ul>
           <p>They may keep information outside Canada, for example in the United States, where other laws apply. We don&apos;t give your information to anyone else, unless the law requires it.</p>

@@ -35,8 +35,7 @@ export async function proxy(request: NextRequest) {
     return response;
   };
 
-  // Pages that require a logged-in account (any member). Community Chat and the
-  // Dev Journey portal are member-only; /admin additionally requires admin role.
+  // Pages that require a logged-in account (any member). /admin additionally requires admin role.
   const requiresAuth =
     pathname.startsWith("/admin") ||
     pathname.startsWith("/dashboard") ||

@@ -19,7 +19,8 @@ const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => 
 const parts = (rules) => Object.fromEntries(rules.split("; ").map((rule) => [rule.split(" ")[0], rule.split(" ").slice(1)]));
 const APP = join("src", "app");
 const pages = files(APP).filter((f) => /[\\/]page\.tsx$/.test(f)).map((file) => {
-  const name = dirname(file).slice(APP.length + 1).replace(/\\/g, "/").replace(/\[[^\]]+\]/g, "[^/]+");
+  // A folder in brackets, like (member), is not part of the address.
+  const name = dirname(file).slice(APP.length + 1).replace(/\\/g, "/").replace(/\([^)]+\)\/?/g, "").replace(/\[[^\]]+\]/g, "[^/]+");
   return { file, name, address: "/" + name.replace("[^/]+", "x"), strict: MADE_PER_VISIT.includes(name) };
 });
 const PER_VISIT = /^export const dynamic = "force-dynamic";$/m;
@@ -129,5 +130,8 @@ test("from the public pages, sign-in and the member pages are a fresh load", () 
   };
   for (const { file, strict } of pages) if (!strict) follow(file);
   assert.ok(seen.has(join("src", "components", "Header.tsx")));
-  for (const file of seen) assert.doesNotMatch(read(file), /(<Link\b[^>]*?href=\{?|router\.(push|replace)\()["'`]\/(login|dashboard|admin|community-chat|dev-journey|leaderboard|u)\b/, `${file}: use an ordinary link, or the page keeps the looser rules`);
+  // Every address in the link counts, also the two in href={open ? "/dev-journey" : "/login"}.
+  const strictPlace = /["'`]\/(login|dashboard|admin|community-chat|dev-journey|leaderboard|u)\b/;
+  for (const file of seen) for (const [way] of read(file).matchAll(/<Link\b(?:[^>{]|\{[^}]*\})*>|router\.(?:push|replace)\([^)]*\)/g))
+    assert.doesNotMatch(way, strictPlace, `${file}: use an ordinary link, or the page keeps the looser rules`);
 });

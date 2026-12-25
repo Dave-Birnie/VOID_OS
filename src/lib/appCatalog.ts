@@ -1,11 +1,9 @@
-// Single source of truth for the VOID OS app catalog and dashboard widgets.
-// Every app is a "coming soon" placeholder until its real build ships. Users
-// can rename any app for themselves — the `name` here is only the default
-// (overrides live in profiles.app_settings.app_names).
+// The apps a member can pick. Names, texts and stages come from the public list (src/lib/marketingCatalog.ts), so the
+// member area never says something else than the rest of the site. Nothing runs here: a pick says which apps someone
+// is looking forward to.
+import { PACKAGES, type ProductFeature } from "@/lib/marketingCatalog";
+import { FIRST_LAUNCH, tierPrice } from "@/lib/campaign";
 
-export type AppStatus = "live" | "coming";
-
-// The five life areas. The App Store can show one at a time.
 export const LIFE_AREAS = [
   { id: "mind", label: "Mind" },
   { id: "health", label: "Health" },
@@ -16,279 +14,69 @@ export const LIFE_AREAS = [
 
 export type LifeArea = (typeof LIFE_AREAS)[number]["id"];
 
+// What is saved for a pick (user_apps.app_id), and the app's life areas in VOID OS, the main one first.
+// Never change an id: people's picks hang on it, also where the app has another name by now.
+const SAVED: Record<string, { id: string; areas: LifeArea[] }> = {
+  "daily-ops": { id: "daily_ops", areas: ["discipline", "vocation", "faith"] },
+  "field-base": { id: "field_base", areas: ["vocation", "discipline"] },
+  "battle-board": { id: "battle_board", areas: ["health", "discipline"] },
+  "exercise-db": { id: "exercise_db", areas: ["health"] },
+  "word-and-spirit": { id: "word_and_spirit", areas: ["faith", "mind"] },
+  "daily-brief": { id: "command_brief", areas: ["discipline", "faith"] },
+  "nutrition-tracker": { id: "nutrition_tracker", areas: ["health", "discipline"] },
+  "workout-generator": { id: "workout_generator", areas: ["health", "discipline"] },
+  "meal-planner": { id: "mess_hall", areas: ["health", "discipline"] },
+  cookbook: { id: "cookbook", areas: ["health"] },
+  "goal-architecture": { id: "north_star", areas: ["discipline", "mind"] },
+  journal: { id: "journal", areas: ["mind"] },
+  "sermon-library": { id: "sermon_library", areas: ["faith", "mind"] },
+  "the-campaign": { id: "the_campaign", areas: ["discipline", "mind"] },
+  "money-tracker": { id: "money_ops", areas: ["vocation", "discipline"] },
+  "idea-generator": { id: "idea_generator", areas: ["mind", "vocation"] },
+  brainstorm: { id: "brainstorm", areas: ["mind", "vocation"] },
+  "pomodoro-timer": { id: "focus", areas: ["discipline", "vocation"] },
+  "therapy-vault": { id: "the_bunker", areas: ["mind"] },
+  "habit-forge": { id: "habit_forge", areas: ["discipline", "health"] },
+  "second-brain": { id: "second_brain", areas: ["mind", "vocation"] },
+};
+
+/** When the apps come out and the smallest package that has them, in the order of the roadmap. */
+export const STAGES = [
+  { title: "Version one", goal: `Goal: ${FIRST_LAUNCH}, if funded`, tier: "Builder" },
+  { title: "Seven more apps", goal: "Goal: March to May 2027", tier: "Full" },
+  { title: "The last eight apps", goal: "Goal: June and July 2027", tier: "Complete" },
+] as const;
+
 export interface CatalogApp {
-  id: string; // matches user_apps.app_id
-  name: string; // default display name (user-renamable)
-  abbr: string;
-  tagline: string;
-  description: string;
-  href: string | null;
-  status: AppStatus;
-  category: string;
-  areas: LifeArea[]; // the first is what the app is mostly about
-  stat?: "spiritual" | "love" | "work" | "focus" | "mind" | "strength"; // Life Stat it feeds
-}
-
-export const APP_CATALOG: CatalogApp[] = [
-  {
-    id: "daily_ops",
-    name: "Daily Ops",
-    abbr: "DO",
-    tagline: "Your daily command center.",
-    description: "Plan the day, run your task list, and rack up XP as you clear it. Every app plugs into Daily Ops.",
-    href: null,
-    status: "coming",
-    category: "Core",
-    areas: ["discipline", "vocation"],
-    stat: "work",
-  },
-  {
-    id: "battle_board",
-    name: "Battle Board",
-    abbr: "BB",
-    tagline: "Gamified progress grid.",
-    description: "A bingo-style board of goals and habits. Clear lines, earn rewards, and turn the grind into a game.",
-    href: null,
-    status: "coming",
-    category: "Gamification",
-    areas: ["health", "discipline"],
-    stat: "strength",
-  },
-  {
-    id: "the_campaign",
-    name: "The Campaign",
-    abbr: "TC",
-    tagline: "Your 90-day offensive.",
-    description: "The 12-week execution sprint — set the mission, score every week, and push hard to the deadline.",
-    href: null,
-    status: "coming",
-    category: "Goals",
-    areas: ["discipline", "vocation"],
-    stat: "work",
-  },
-  {
-    id: "north_star",
-    name: "North Star",
-    abbr: "NS",
-    tagline: "Architect your goals.",
-    description: "Break your guiding goal into layers and milestones, then push them down into daily action.",
-    href: null,
-    status: "coming",
-    category: "Goals",
-    areas: ["discipline", "mind"],
-    stat: "focus",
-  },
-  {
-    id: "habit_forge",
-    name: "Habit Forge",
-    abbr: "HF",
-    tagline: "Small habits that get stronger.",
-    description: "Tick off small habits and watch them grow from Spark to Forged. One missed day never ruins them.",
-    href: null,
-    status: "coming",
-    category: "Habits",
-    areas: ["discipline", "health"],
-    stat: "strength",
-  },
-  {
-    id: "field_base",
-    name: "Field Base",
-    abbr: "FB",
-    tagline: "Work ops & Kanban.",
-    description: "An interactive Kanban board for work tasks and projects — move cards, track lanes, ship.",
-    href: null,
-    status: "coming",
-    category: "Productivity",
-    areas: ["vocation", "discipline"],
-    stat: "work",
-  },
-  {
-    id: "the_bunker",
-    name: "Therapy Vault",
-    abbr: "TV",
-    tagline: "A locked notebook for therapy.",
-    description: "Session notes, what to bring up next time, and what helps on a hard day. Your own AI can turn the notes you tick into one page for your therapist. It opens with your password.",
-    href: null,
-    status: "coming",
-    category: "Wellness",
-    areas: ["mind"],
-    stat: "mind",
-  },
-  {
-    id: "mess_hall",
-    name: "Mess Hall",
-    abbr: "MH",
-    tagline: "Fuel & recipes.",
-    description: "Store recipes and plan meals. Keep the fuel dialed in so the mission never stalls.",
-    href: null,
-    status: "coming",
-    category: "Life",
-    areas: ["health"],
-    stat: "strength",
-  },
-  {
-    id: "quest_log",
-    name: "Quest Log",
-    abbr: "QL",
-    tagline: "Tasks as quests.",
-    description: "A clean task list with a gamified twist — accept quests, complete them, bank the XP.",
-    href: null,
-    status: "coming",
-    category: "Productivity",
-    areas: ["discipline", "vocation"],
-    stat: "work",
-  },
-  {
-    id: "word_and_spirit",
-    name: "Word & Spirit",
-    abbr: "WS",
-    tagline: "Scripture & devotion.",
-    description: "Daily reading, verse tracking, and reflection to keep your spiritual stat strong.",
-    href: null,
-    status: "coming",
-    category: "Faith",
-    areas: ["faith", "mind"],
-    stat: "spiritual",
-  },
-  {
-    id: "sermon_library",
-    name: "Sermon Library",
-    abbr: "SL",
-    tagline: "Remember what you heard.",
-    description: "Keep every sermon: the main points, the passages, and what you want to do about it this week.",
-    href: null,
-    status: "coming",
-    category: "Faith",
-    areas: ["faith", "mind"],
-    stat: "spiritual",
-  },
-  {
-    id: "focus",
-    name: "Pomodoro Timer",
-    abbr: "PT",
-    tagline: "One thing at a time.",
-    description: "Work on one thing for 25 minutes, take a break, and earn XP for every full round.",
-    href: null,
-    status: "coming",
-    category: "Productivity",
-    areas: ["mind", "vocation"],
-    stat: "focus",
-  },
-  {
-    id: "idea_generator",
-    name: "Idea Generator",
-    abbr: "IG",
-    tagline: "Six ideas at a time.",
-    description: "Say what you need ideas for, a business, a video or a gift, and get six, each with a small first step.",
-    href: null,
-    status: "coming",
-    category: "Ideation",
-    areas: ["mind", "vocation"],
-    stat: "mind",
-  },
-  {
-    id: "brainstorm",
-    name: "Brainstorm",
-    abbr: "BS",
-    tagline: "From rough idea to plan.",
-    description: "Take a rough concept to a real plan with Gideon. Auto-saved, auto-titled, exportable.",
-    href: null,
-    status: "coming",
-    category: "Ideation",
-    areas: ["mind", "vocation"],
-    stat: "mind",
-  },
-  {
-    id: "debrief",
-    name: "Debrief",
-    abbr: "DB",
-    tagline: "Daily after-action.",
-    description: "End-of-day reflection — wins, hiccups, and lessons — streak-tracked with a weekly review.",
-    href: null,
-    status: "coming",
-    category: "Reflection",
-    areas: ["mind", "discipline"],
-    stat: "mind",
-  },
-  {
-    id: "command_brief",
-    name: "Command Brief",
-    abbr: "CB",
-    tagline: "Your AI morning brief.",
-    description: "Gideon pulls from all your active apps into one sharp morning briefing. Start the day informed.",
-    href: null,
-    status: "coming",
-    category: "Intel",
-    areas: ["discipline", "mind"],
-    stat: "focus",
-  },
-  {
-    id: "money_ops",
-    name: "Money Ops",
-    abbr: "MO",
-    tagline: "Command your money.",
-    description: "Budget, spending, and savings-goal tracking with XP for hitting your targets.",
-    href: null,
-    status: "coming",
-    category: "Finance",
-    areas: ["vocation", "discipline"],
-    stat: "work",
-  },
-  {
-    id: "horizon",
-    name: "Horizon",
-    abbr: "HZ",
-    tagline: "Vision & affirmations.",
-    description: "A vision board of goals, images, and affirmations to keep your eyes on where you're headed.",
-    href: null,
-    status: "coming",
-    category: "Vision",
-    areas: ["faith", "mind"],
-    stat: "spiritual",
-  },
-];
-
-export function getApp(id: string): CatalogApp | undefined {
-  return APP_CATALOG.find((a) => a.id === id);
-}
-
-// Apps in one life area, the ones that are mostly about it first. No area means all of them.
-export function appsInArea(area?: LifeArea): CatalogApp[] {
-  if (!area) return APP_CATALOG;
-  const main = (a: CatalogApp) => (a.areas[0] === area ? 0 : 1);
-  return APP_CATALOG.filter((a) => a.areas.includes(area)).sort((a, b) => main(a) - main(b));
-}
-
-// Resolve an app's display name, honoring a user's custom rename.
-export function appName(id: string, overrides?: Record<string, string> | null): string {
-  const custom = overrides?.[id]?.trim();
-  return custom || getApp(id)?.name || id;
-}
-
-// ── Widgets ───────────────────────────────────────────────────────
-
-export interface WidgetDef {
-  id: string;
-  appId: string; // "platform" = always available, not tied to an installed app
+  id: string; // user_apps.app_id
+  slug: string; // its page is /apps/<slug>
   name: string;
-  description: string;
+  label: string;
+  pillar: ProductFeature["pillar"];
+  areas: LifeArea[];
+  stage: number; // in STAGES
+  bonus: boolean; // comes with version one, but isn't one of the 20 apps
 }
 
-export const WIDGETS: WidgetDef[] = [
-  {
-    id: "today_view",
-    appId: "platform",
-    name: "Today View",
-    description: "Your day at a glance — an inspiration and your snapshot for the day.",
-  },
-  {
-    id: "life_stats",
-    appId: "platform",
-    name: "Life Stats",
-    description: "Your six life areas — Spiritual, Love, Work, Focus, Mind, Strength — leveled up by your apps.",
-  },
-];
+export const APP_CATALOG: CatalogApp[] = PACKAGES.flatMap((pack, stage) =>
+  pack.features.filter((f) => f.status !== "Core feature").map((f) => ({ ...SAVED[f.slug], slug: f.slug, name: f.name, label: f.label, pillar: f.pillar, stage, bonus: f.slug === "exercise-db" }))
+);
 
-export function getWidget(id: string): WidgetDef | undefined {
-  return WIDGETS.find((w) => w.id === id);
+export const getApp = (id: string) => APP_CATALOG.find((a) => a.id === id);
+
+/** What to call an app that isn't on the list, from its id: quest_log is Quest Log. */
+const nameFrom = (id: string) => id.split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+/**
+ * What someone picked: the apps on the list, in the order of the roadmap, and the ones that could be picked before and
+ * aren't on it now. Whoever picked one of those still sees it, and can take it off.
+ */
+export function picks(ids: Set<string>) {
+  return { apps: APP_CATALOG.filter((a) => ids.has(a.id)), gone: [...ids].filter((id) => !getApp(id)).map((id) => ({ id, name: nameFrom(id) })) };
 }
+
+/** The app's name, or what this member calls it. */
+export const appName = (app: { id: string; name: string }, own?: Record<string, string> | null) => own?.[app.id]?.trim() || app.name;
+
+/** The smallest package that has all of these apps, with its price. */
+export const packageFor = (apps: CatalogApp[]) => (apps.length ? tierPrice(STAGES[Math.max(...apps.map((a) => a.stage))].tier) : null);
