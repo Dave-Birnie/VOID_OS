@@ -9,17 +9,29 @@ const { dirname, join } = require("node:path");
 process.env.NEXT_PUBLIC_SUPABASE_URL = "https://made-up.supabase.co/";
 const { MADE_PER_VISIT, THEME_SCRIPT, browserRules, EVERYWHERE } = require("../src/lib/security-headers.js");
 const config = require("../next.config.js");
+const { getMiddlewareMatchers } = require("next/dist/build/analysis/get-page-static-info");
 const { pathToRegexp } = require("next/dist/compiled/path-to-regexp");
+const { NextRequest } = require("next/server");
+const ts = require("typescript");
 
 const read = (file) => readFileSync(file, "utf8");
 const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? files(join(dir, e.name)) : /\.tsx?$/.test(e.name) ? [join(dir, e.name)] : []);
 const parts = (rules) => Object.fromEntries(rules.split("; ").map((rule) => [rule.split(" ")[0], rule.split(" ").slice(1)]));
 const APP = join("src", "app");
 const pages = files(APP).filter((f) => /[\\/]page\.tsx$/.test(f)).map((file) => {
-  const steps = dirname(file).slice(APP.length + 1).split(/[\\/]/).filter(Boolean);
-  return { file, address: "/" + steps.map((s) => s.replace(/^\[.+\]$/, "x")).join("/"), strict: MADE_PER_VISIT.includes(steps[0]) };
+  const name = dirname(file).slice(APP.length + 1).replace(/\\/g, "/").replace(/\[[^\]]+\]/g, "[^/]+");
+  return { file, name, address: "/" + name.replace("[^/]+", "x"), strict: MADE_PER_VISIT.includes(name) };
 });
 const PER_VISIT = /^export const dynamic = "force-dynamic";$/m;
+// The middleware itself, without a database behind it.
+const load = (file) => {
+  const module = { exports: {} }, { outputText } = ts.transpileModule(read(file), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
+  new Function("require", "module", "exports", outputText)((from) => from === "@/lib/security-headers" ? require("../src/lib/security-headers.js") : from.startsWith("@/") ? load(join("src", from.slice(2) + ".ts")) : require(from), module, module.exports);
+  return module.exports;
+};
+const { middleware, config: covers } = load(join("src", "middleware.ts"));
+const covered = (address) => getMiddlewareMatchers(covers.matcher, {}).some(({ regexp }) => new RegExp(regexp).test(address));
+const visit = (address) => middleware(new NextRequest("https://example.com" + address, { headers: { "content-security-policy": "script-src 'nonce-mine'" } }));
 
 test("the strict rules run our own files, the theme script and nothing else written into a page", () => {
   const rules = parts(browserRules(`'nonce-abc' ${THEME_SCRIPT}`));
@@ -58,14 +70,33 @@ test("every page gets one set of rules: strict when it is made for each visit, o
   assert.equal(all.headers, EVERYWHERE);
   assert.deepEqual(plain.headers.map((h) => h.key), ["Content-Security-Policy"]);
   assert.equal(config.poweredByHeader, false);
-  const matcher = read(join("src", "middleware.ts")).match(/matcher: \[([^\]]+)\]/)[1];
-  assert.deepEqual([...matcher.matchAll(/"([^"]+)"/g)].map((m) => m[1]), MADE_PER_VISIT.map((page) => `/${page}/:path*`), "the list in src/middleware.ts and MADE_PER_VISIT differ");
   assert.ok(pages.length > 20);
   for (const { address, strict } of pages) {
     assert.ok(pathToRegexp(all.source).test(address), address);
     assert.equal(pathToRegexp(plain.source).test(address), !strict, address);
+    assert.equal(covered(address), strict, `${address}: the matcher in src/middleware.ts, as Next.js reads it`);
   }
-  for (const page of MADE_PER_VISIT) assert.ok(pages.some((p) => p.address.split("/")[1] === page), `there is no page at /${page}`);
+  assert.deepEqual(MADE_PER_VISIT.filter((name) => !pages.some((page) => page.name === name)), [], "there is no such page");
+  // "Page not found" is built in advance, so it gets the plain rules wherever it shows up.
+  for (const address of ["/nope", "/login/nope", "/loginn", "/u", "/u/alex/nope", "/beta/nope", "/admin/nope", "/dashboard/settings/nope"]) assert.ok(pathToRegexp(plain.source).test(address), address);
+});
+
+test("the middleware sends the same new code to Next.js and to the browser, on every visit", async () => {
+  const codes = new Set();
+  for (const address of ["/login", "/login", "/beta", "/leaderboard", "/u/alex"]) {
+    const answer = await visit(address), rules = answer.headers.get("content-security-policy");
+    assert.equal(answer.headers.get("x-middleware-request-content-security-policy"), rules, address);
+    codes.add(rules.match(/^default-src 'self'; script-src 'self' 'nonce-([\w+/=]{24,})' 'sha256-/)[1]);
+  }
+  assert.equal(codes.size, 5);
+  for (const address of ["/Login", "/u", "/u/alex/nope"]) assert.equal((await visit(address)).headers.get("content-security-policy"), browserRules("'unsafe-inline'"), address);
+});
+
+test("the member and admin pages, and everything below them, ask people to sign in", async () => {
+  for (const address of ["/admin", "/admin/blog", "/admin/nope/nope", "/dashboard", "/dashboard/store", "/dashboard/nope", "/community-chat", "/community-chat/nope", "/dev-journey", "/dev-journey/nope"]) {
+    assert.ok(covered(address), address);
+    assert.equal(new URL((await visit(address)).headers.get("location")).pathname, "/login", address);
+  }
 });
 
 test("pages with the strict rules are made for each visit, and the others are not", () => {

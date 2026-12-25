@@ -5,9 +5,11 @@ import {
   supabaseAnonKey,
   isSupabaseConfigured,
 } from "@/lib/supabase/config";
-import { THEME_SCRIPT, browserRules } from "@/lib/security-headers";
+import { MADE_PER_VISIT, THEME_SCRIPT, browserRules } from "@/lib/security-headers";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
+
+const STRICT = new RegExp(`^/(?:${MADE_PER_VISIT.join("|")})$`);
 
 // Runs before every page that is made for each visit. Sends the strict browser
 // rules with it, gates the member area (admin backend + logged-in-only pages)
@@ -18,8 +20,13 @@ export async function middleware(request: NextRequest) {
 
   // The code for this visit. Next.js reads it from the rules on the request and
   // puts it on the scripts it writes into the page; the browser reads it from the
-  // rules on the answer, and runs no other script written into the page.
-  const rules = browserRules(`'nonce-${btoa(crypto.randomUUID())}' ${THEME_SCRIPT}`);
+  // rules on the answer, and runs no other script written into the page. An address
+  // without a page shows "page not found", which is built in advance and has no code.
+  const rules = browserRules(
+    STRICT.test(pathname)
+      ? `'nonce-${btoa(crypto.randomUUID())}' ${THEME_SCRIPT}`
+      : "'unsafe-inline'"
+  );
   const pass = () => {
     const headers = new Headers(request.headers);
     headers.set("Content-Security-Policy", rules);
@@ -85,16 +92,17 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-// The same pages as MADE_PER_VISIT in src/lib/security-headers.js. Next.js needs them written out here.
+// Every page in MADE_PER_VISIT (src/lib/security-headers.js), and everything below the member and admin pages.
+// A part that changes is written ":path*": Next.js misreads a plain ":name" at the end.
 export const config = {
   matcher: [
     "/admin/:path*",
-    "/beta/:path*",
+    "/beta",
     "/community-chat/:path*",
     "/dashboard/:path*",
     "/dev-journey/:path*",
-    "/leaderboard/:path*",
-    "/login/:path*",
+    "/leaderboard",
+    "/login",
     "/u/:path*",
   ],
 };

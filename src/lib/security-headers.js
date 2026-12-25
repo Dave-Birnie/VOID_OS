@@ -9,8 +9,30 @@
 // When the site has to load or send something new, add its address here first, and name the company on /privacy.
 // tests/security.test.cjs keeps this file, the middleware and the pages in step.
 
-// The first part of the address of every page that is made for each visit.
-const MADE_PER_VISIT = ["admin", "beta", "community-chat", "dashboard", "dev-journey", "leaderboard", "login", "u"];
+// Every page that is made for each visit ([^/]+ is the part that changes). An address without a page doesn't belong
+// here: "page not found" is built in advance.
+const MADE_PER_VISIT = [
+  "admin",
+  "admin/analytics",
+  "admin/beta",
+  "admin/blog",
+  "admin/copilot",
+  "admin/devlogs",
+  "admin/inbox",
+  "admin/inspirations",
+  "admin/members",
+  "admin/shoutouts",
+  "admin/transcripts",
+  "beta",
+  "community-chat",
+  "dashboard",
+  "dashboard/settings",
+  "dashboard/store",
+  "dev-journey",
+  "leaderboard",
+  "login",
+  "u/[^/]+",
+];
 
 // The script in src/app/layout.tsx that sets the saved theme, by its fingerprint.
 const THEME_SCRIPT = "'sha256-0PEmFMEEtWHw3PloQSNFNjO6BI0yyGDb05YU3cMEKco='";
