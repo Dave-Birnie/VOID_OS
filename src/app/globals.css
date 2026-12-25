@@ -9,8 +9,9 @@
 /* ── Theme tokens ─────────────────────────────────────────────────
    Themes are selected via <html data-theme="...">. `dark` is the default
    brand look; `void` is black / dark-gray / silver with gold accents. The
-   other two only count around the member pages (.m): the public and admin
-   pages are made for dark, and a light background would hide their text. */
+   other two only count around the member pages (.m). The public pages have a
+   light look too (look.css). The admin pages are made for dark, and a light
+   background would hide their text. */
 :root,
 :root[data-theme="dark"] {
   --bg: #08070d;
@@ -146,7 +147,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(8, 7, 13, 0.8);
+  background: var(--track, rgba(8, 7, 13, 0.8));
 }
 
 ::-webkit-scrollbar-thumb {
@@ -173,7 +174,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid #22d3ee;
+  outline: 3px solid var(--focus, #22d3ee);
   outline-offset: 2px;
   border-radius: 6px;
 }

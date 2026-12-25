@@ -23,7 +23,7 @@ export default function KickstarterPage() {
   const campaign = kickstarterUrl();
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: CAMPAIGN_FAQ.map(({question, answer}) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) };
   return (
-    <div className="home min-h-screen flex flex-col">
+    <div className="site home min-h-screen flex flex-col">
       <div className="home-sky" aria-hidden="true"><i/><i/></div>
       <MarketingHeader/>
       <main id="main-content" className="flex-1 w-full">

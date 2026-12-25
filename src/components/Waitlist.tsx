@@ -58,7 +58,7 @@ export function WaitlistForm({ full = false }: { full?: boolean }) {
     );
 
   const button = (
-    <button type="submit" aria-busy={state === "busy"} className={"min-h-[50px] shrink-0 whitespace-nowrap rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 text-base font-bold text-white transition hover:brightness-110" + (state === "busy" ? " opacity-60" : "")}>
+    <button type="submit" aria-busy={state === "busy"} className={"min-h-[50px] shrink-0 whitespace-nowrap rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 text-base font-bold text-snow transition hover:brightness-110" + (state === "busy" ? " opacity-60" : "")}>
       {state === "busy" ? "Joining…" : "Join the waitlist"}
     </button>
   );
@@ -106,7 +106,7 @@ export function Waitlist() {
   const left = Math.max(GOAL - (count ?? 0), 0);
   return (
     <section id="waitlist" className="max-w-5xl mx-auto px-4 md:px-6 py-10 scroll-mt-28">
-      <div className="relative overflow-hidden rounded-3xl border border-purple-500/40 bg-gradient-to-br from-purple-950/40 via-[#100f1a] to-black p-6 md:p-10 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl border border-purple-500/40 bg-gradient-to-br from-purple-950/40 via-void-panel to-black p-6 md:p-10 shadow-2xl">
         <div className="absolute -top-24 -right-24 w-72 h-72 bg-void-purple/30 rounded-full blur-[120px] pointer-events-none" />
         <div className="relative flex flex-col lg:flex-row gap-8 items-center">
           <div className="flex-1 w-full">
@@ -162,5 +162,5 @@ export function WaitlistButton() {
     form.querySelector<HTMLInputElement>("input[type=email]")!.focus({ preventScroll: true });
   };
   if (joined) return <span className="inline-flex min-h-[42px] items-center gap-2 text-sm font-bold text-emerald-300"><CheckCircle2 className="h-4 w-4" aria-hidden="true" />You&apos;re on the list</span>;
-  return <Link href="/kickstarter#waitlist" onClick={go} className="inline-flex min-h-[42px] items-center whitespace-nowrap rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-4 text-sm font-bold text-white transition hover:brightness-110">Join the waitlist</Link>;
+  return <Link href="/kickstarter#waitlist" onClick={go} className="inline-flex min-h-[42px] items-center whitespace-nowrap rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-4 text-sm font-bold text-snow transition hover:brightness-110">Join the waitlist</Link>;
 }

@@ -32,7 +32,7 @@ export default function HomePage() {
     setShowSplash(false);
   };
   return (
-    <div className="home min-h-screen flex flex-col selection:bg-void-purple selection:text-white">
+    <div className="site home min-h-screen flex flex-col selection:bg-void-purple selection:text-snow">
       <div className="home-sky" aria-hidden="true"><i /><i /></div>
       {showSplash && <SplashScreen onDismiss={dismissSplash} />}
       <Header mode="developer" user={user} />

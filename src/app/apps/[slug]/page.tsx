@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, ChevronLeft } from "lucide-react";
 import { MarketingHeader } from "@/components/MarketingHeader";
 import { MarketingFooter } from "@/components/MarketingFooter";
+import { LookPicture } from "@/components/Look";
 import { Showcase } from "@/components/Showcase";
 import { WaitlistForm } from "@/components/Waitlist";
 import { FIRST_LAUNCH } from "@/lib/campaign";
@@ -43,7 +44,7 @@ export default async function AppDetailPage({ params }: Props) {
     { "@context": "https://schema.org", "@type": "VideoObject", name: `${feature.name} in VOID OS`, description: demo.steps.map((s) => s[2]).join(" "), thumbnailUrl: film + ".webp", contentUrl: film + ".mp4", uploadDate: RECORDED, duration: `PT${Math.round(demo.seconds)}S` },
   ];
   return (
-    <div className="home min-h-screen flex flex-col">
+    <div className="site home min-h-screen flex flex-col">
       <div className="home-sky" aria-hidden="true"><i /><i /></div>
       <MarketingHeader />
       <main id="main-content" className="flex-1 w-full">
@@ -60,8 +61,7 @@ export default async function AppDetailPage({ params }: Props) {
           <p className="mt-4 text-sm text-zinc-400 leading-relaxed max-w-3xl">{isLater(feature) ? "Planned for a later stage, expected in 2027. What it does, when it comes out and what needs AI are not final." : `Part of version one, planned for the ${FIRST_LAUNCH} if the campaign is funded. Details may change before release.`}</p>
         </section>
         {feature.image && <figure className="max-w-[1240px] mx-auto px-5 pb-12">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={feature.image.src} alt={feature.image.alt} width={feature.image.width} height={feature.image.height} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl border border-zinc-800" />
+          <LookPicture dark={feature.image.dark} light={feature.image.light} alt={feature.image.alt} width={feature.image.width} height={feature.image.height} decoding="async" className="w-full h-auto rounded-2xl border border-zinc-800" />
           <figcaption className="mt-3 text-sm text-zinc-400">On a computer. A real screen of a test build, with sample data.</figcaption>
         </figure>}
         <section className="max-w-[1240px] mx-auto px-5 pb-16"><h2 className="small text-2xl font-black text-white">Works well with</h2><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">{feature.connects.map((slug) => { const related = getProductFeature(slug); if (!related) return null; return <Link key={slug} href={"/apps/" + slug} className="rounded-2xl border border-zinc-800 p-5 bg-void-card/60 hover:border-purple-500 group"><h3 className="text-lg font-bold text-white flex items-center justify-between gap-3">{related.name}<ArrowRight className="w-4 h-4 text-purple-300 group-hover:text-white" aria-hidden="true" /></h3><p className="text-zinc-400 mt-1 leading-relaxed">{related.label}</p></Link>; })}</div></section>

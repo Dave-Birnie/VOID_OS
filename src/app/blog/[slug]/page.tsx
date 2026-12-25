@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-sans">
+    <div className="site min-h-screen flex flex-col font-sans">
       <MarketingHeader />
       <main id="main-content" className="flex-1 max-w-3xl mx-auto px-4 md:px-6 py-12 w-full">
         <Link href="/blog" className="text-xs font-mono text-void-purple hover:text-white">← All posts</Link>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./look.css";
 import { siteConfig } from "@/lib/site";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { RefCapture } from "@/components/RefCapture";
@@ -102,7 +103,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="dark" className="dark">
-      <body className="text-slate-100 font-sans antialiased grid-bg selection:bg-void-purple selection:text-white">
+      <body className="text-slate-100 font-sans antialiased grid-bg selection:bg-void-purple selection:text-snow">
         {/* Apply the saved theme before paint to avoid a flash of the default. */}
         <script
           dangerouslySetInnerHTML={{

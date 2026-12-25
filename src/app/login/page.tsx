@@ -4,6 +4,7 @@ import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Mail, Lock, User, ArrowRight, ShieldCheck } from "lucide-react";
+import { LookButton } from "@/components/Look";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { attachReferral } from "@/app/referral-actions";
@@ -81,11 +82,12 @@ function LoginForm() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 py-16 grid-bg">
+    <main id="main-content" className="site relative min-h-screen flex items-center justify-center px-4 py-16 grid-bg">
+      <div className="absolute right-3 top-3"><LookButton /></div>
       <div className="w-full max-w-sm">
         <Link href="/" aria-label="VOID OS home" className="flex items-center justify-center gap-3 mb-8">
           <div className="w-10 h-10">
-            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false" className="w-full h-full drop-shadow-[0_0_12px_rgba(168,85,247,0.6)]">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false" className="w-full h-full drop-shadow-[0_0_12px_rgba(168,85,247,var(--glow,0.6))]">
               <path d="M 100,20 A 80,80 0 0,1 175,75" fill="none" stroke="url(#logoGrad)" strokeWidth="14" />
               <path d="M 100,20 A 80,80 0 0,0 25,75" fill="none" stroke="url(#logoGrad)" strokeWidth="14" />
               <path d="M 25,125 A 80,80 0 0,0 100,180" fill="none" stroke="url(#logoGrad)" strokeWidth="14" />
@@ -98,7 +100,7 @@ function LoginForm() {
           </span>
         </Link>
 
-        <div className="bg-[#100f1a] border border-purple-500/30 rounded-3xl p-6 md:p-8 shadow-2xl">
+        <div className="bg-void-panel border border-purple-500/30 rounded-3xl p-6 md:p-8 shadow-2xl">
           {/* Mode tabs */}
           <div className="flex bg-black/50 p-1 rounded-xl border border-zinc-800 mb-6 font-mono text-xs" role="tablist" aria-label="Auth mode">
             {(
@@ -119,7 +121,7 @@ function LoginForm() {
                 }}
                 className={`w-1/2 py-2 rounded-lg transition-all font-bold ${
                   mode === id
-                    ? "bg-void-purple text-white glow-purple"
+                    ? "bg-void-purple text-snow glow-purple"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -211,7 +213,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={loading || !configured}
-              className="w-full mt-2 py-3.5 rounded-xl font-mono font-bold text-xs bg-gradient-to-r from-void-purple to-void-blue text-white glow-purple hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full mt-2 py-3.5 rounded-xl font-mono font-bold text-xs bg-gradient-to-r from-void-purple to-void-blue text-snow glow-purple hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Working…" : mode === "signin" ? "Sign In" : "Create Account"}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

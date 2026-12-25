@@ -1,0 +1,119 @@
+/* The two looks of the pages everyone can open. Dark is how VOID OS was made, and what every visitor starts with. The switch in the
+   header turns those pages, and the previews of the apps on them, light (src/components/Look.tsx). They are the pages whose outermost element has
+   the class "site". Member pages have their own themes (globals.css, member.css), and the admin pages stay dark.
+
+   A colour is written as var(--name, the dark one) where it is used: in tailwind.config.ts, home.css, showcase.css and globals.css.
+   This is the only place with the light ones. A name that is missing here keeps its dark colour; tests/look.test.cjs looks for those, and
+   for words that would be hard to read. */
+:root[data-theme="light"]:has(.site) {
+  color-scheme: light;
+  --bg: #f5f4f8;
+  --text: #1a1722;
+  --accent: #7c3aed;
+  --track: #e8e5ef;
+  --focus: #0c6781;
+
+  /* Tailwind's names, as red, green and blue, so it can make them see-through. */
+  --white: 26 23 34;
+  --black: 255 255 255;
+  --zinc-200: 43 39 54;
+  --zinc-300: 64 59 77;
+  --zinc-400: 90 84 104;
+  --zinc-500: 104 98 118;
+  --zinc-600: 140 132 158;
+  --zinc-700: 201 195 213;
+  --zinc-800: 220 216 228;
+  --zinc-900: 243 241 248;
+  --zinc-950: 250 249 252;
+  --slate-100: 26 23 34;
+  --purple-300: 109 40 217;
+  --purple-400: 124 58 237;
+  --purple-900: 221 214 254;
+  --purple-950: 221 214 254;
+  --indigo-400: 79 70 229;
+  --cyan-300: 21 94 117;
+  --cyan-950: 207 250 254;
+  --emerald-200: 6 95 70;
+  --emerald-300: 4 120 87;
+  --emerald-400: 4 120 87;
+  --emerald-950: 167 243 208;
+  --amber-200: 146 64 14;
+  --amber-300: 146 64 14;
+  --amber-400: 180 83 9;
+  --amber-950: 253 230 138;
+  --red-300: 185 28 28;
+  --red-400: 185 28 28;
+  --void-black: 245 244 248;
+  --void-dark: 255 255 255;
+  --void-card: 255 255 255;
+  --void-panel: 255 255 255;
+  --void-deep: 245 244 248;
+  --void-purple: 124 58 237;
+  --void-cyan: 12 103 129;
+  --void-pink: 190 24 93;
+  --void-blue: 37 99 235;
+
+  /* The names in home.css and showcase.css. */
+  --strong: #1a1722;
+  --body: #403b4d;
+  --soft: #5a5468;
+  --link: #6d28d9;
+  --mark: #0c6781;
+  --on-mark: #fff;
+  --violet: #7c3aed;
+  --cyan: #0b7fa3;
+  --line: #dcd8e4;
+  --edge: #cfc9db;
+  --ring: #a098b4;
+  --sheet: #fff;
+  --hole: #f5f4f8;
+  --tint: #ede9fe;
+  --tint-edge: #c4b5fd;
+  --picked: #ddd6fe;
+  --warn: #854d0e;
+  --warn-edge: #e3b665;
+  --shade: rgb(40 28 70 / .5);
+  --sky: .16;
+  --halo: .2;
+  --aside: 1;
+  --glow: .3;
+  --faint: .28;
+  --veil: rgb(245 244 248 / .3);
+
+  /* The life areas and the apps' icons, as in the app's own light look. */
+  --mind: #4a3aa7;
+  --health: #1baf7a;
+  --vocation: #2a78d6;
+  --faith: #eda100;
+  --discipline: #e87ba4;
+  --execute: #2563eb;
+  --grow: #be185d;
+  --belief: #b45309;
+  --focused: #7c3aed;
+  --fit: #047857;
+}
+/* The ring's own colours are too pale for words and ticks on white. */
+:root[data-theme="light"]:has(.site) .life-tasks em { color: color-mix(in srgb, var(--c) 62%, #1a1722); }
+:root[data-theme="light"]:has(.site) .life-tasks .on > i { background: color-mix(in srgb, var(--c) 78%, #1a1722); border-color: transparent; color: #fff; }
+
+:root[data-theme="light"]:has(.site) .life-full .life-level small { color: #155e75; }
+:root[data-theme="light"]:has(.site) ::placeholder { color: rgb(var(--zinc-500)); }
+
+/* A picture that comes in both looks. The browser doesn't load the one that isn't shown. */
+:root .only-light,
+:root[data-theme="light"]:has(.site) .only-dark { display: none; }
+:root[data-theme="light"]:has(.site) .only-light { display: block; }
+
+/* The switch: a button in the header, and one with words under the previews. What is on is read from the page itself, so it is right from the first moment. */
+.look-turn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; margin: -1px; border-radius: 12px; color: rgb(var(--zinc-300, 212 212 216)); transition: color .2s, background-color .2s; }
+.look-turn:hover { color: rgb(var(--white, 255 255 255)); background: rgb(var(--void-purple, 139 92 246) / .14); }
+.look-turn svg { width: 20px; height: 20px; }
+.look-pick { display: inline-flex; flex: none; border-radius: 14px; border: 1px solid var(--edge, #3f3b4d); }
+.look-pick button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; padding: 2px clamp(6px, 3vw - 3px, 11px); border: 3px solid transparent; border-radius: 13px; background-clip: padding-box; color: var(--soft, #a1a1aa); font-size: .9rem; font-weight: 600; transition: color .2s, background-color .2s; }
+.look-pick button:hover { color: var(--strong, #fff); }
+.look-pick svg { width: 16px; height: 16px; }
+:root:not([data-theme="light"]) .look-pick [data-look="dark"],
+:root[data-theme="light"] .look-pick [data-look="light"] { background: var(--picked, #372a63); color: var(--strong, #fff); }
+/* Older browsers can't turn the page, and without scripts there is nothing to press. */
+@supports not selector(:has(*)) { .look-turn, .look-pick { display: none; } }
+@media (scripting: none) { .look-turn, .look-pick { display: none; } }

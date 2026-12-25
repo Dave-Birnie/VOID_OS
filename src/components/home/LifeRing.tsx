@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 import { Check, Pause, Play } from "lucide-react";
 import { useMotion } from "./useMotion";
 
-// The five life areas, in the product's own colours, and one small task for each.
+// The five life areas, in the product's own colours (the light ones are in look.css), and one small task for each.
 const AREAS = [
-  { name: "Mind", color: "#9085e9", task: "Read ten pages", dx: "0px", dy: "90px" },
-  { name: "Health", color: "#1baf7a", task: "Walk 20 minutes", dx: "-90px", dy: "30px" },
-  { name: "Vocation", color: "#3987e5", task: "Send the quote", dx: "-60px", dy: "-70px" },
-  { name: "Faith", color: "#e0a021", task: "Pray for a friend", dx: "60px", dy: "-70px" },
-  { name: "Discipline", color: "#e0609a", task: "Plan tomorrow", dx: "90px", dy: "30px" },
+  { name: "Mind", color: "var(--mind,#9085e9)", task: "Read ten pages", dx: "0px", dy: "90px" },
+  { name: "Health", color: "var(--health,#1baf7a)", task: "Walk 20 minutes", dx: "-90px", dy: "30px" },
+  { name: "Vocation", color: "var(--vocation,#3987e5)", task: "Send the quote", dx: "-60px", dy: "-70px" },
+  { name: "Faith", color: "var(--faith,#e0a021)", task: "Pray for a friend", dx: "60px", dy: "-70px" },
+  { name: "Discipline", color: "var(--discipline,#e0609a)", task: "Plan tomorrow", dx: "90px", dy: "30px" },
 ] as const;
 
 const point = (r: number, deg: number) => { const a = (deg * Math.PI) / 180; return `${(200 + r * Math.cos(a)).toFixed(2)} ${(200 + r * Math.sin(a)).toFixed(2)}`; };

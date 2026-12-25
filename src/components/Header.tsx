@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogOut, Shield, MessageSquare, Video, FileText, LayoutDashboard } from "lucide-react";
+import { LookButton } from "@/components/Look";
 import { WaitlistButton } from "@/components/Waitlist";
 import type { UserProfile } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -35,11 +36,11 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
 
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-void-black/80 border-b border-zinc-800/80 py-3.5 px-4 md:px-6">
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-2 sm:gap-x-4 gap-y-2">
         {/* Brand Logo & Name */}
         <Link href="/" aria-label="VOID OS home" onClick={onHome} className="flex items-center gap-3 group">
           <div className="w-9 h-9 relative">
-            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false" className="w-full h-full drop-shadow-[0_0_8px_rgba(168,85,247,0.6)] group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false" className="w-full h-full drop-shadow-[0_0_8px_rgba(168,85,247,var(--glow,0.6))] group-hover:scale-105 transition-transform">
               <path d="M 100,20 A 80,80 0 0,1 175,75" fill="none" stroke="url(#logoGrad)" strokeWidth="12"/>
               <path d="M 100,20 A 80,80 0 0,0 25,75" fill="none" stroke="url(#logoGrad)" strokeWidth="12"/>
               <path d="M 25,125 A 80,80 0 0,0 100,180" fill="none" stroke="url(#logoGrad)" strokeWidth="12"/>
@@ -47,7 +48,8 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
               <path d="M 30,75 L 100,165 L 170,75 L 132,75 L 100,125 L 68,75 Z" fill="url(#logoGrad)"/>
             </svg>
           </div>
-          <div>
+          {/* On the smallest phones the picture alone is the brand, so the row still holds the buttons. */}
+          <div className="max-[359px]:hidden">
             <span className="font-bold text-lg tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-void-purple via-indigo-400 to-void-cyan font-mono">
               VOID OS
             </span>
@@ -91,7 +93,8 @@ export const Header: React.FC<HeaderProps> = ({ onHome, user }) => {
         </nav>
 
         {/* Controls & User Profile */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
+          <LookButton />
           {/* User Auth state */}
           {user ? (
             <div className="flex items-center gap-2">

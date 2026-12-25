@@ -1,4 +1,4 @@
-// The recordings on the Apps pages: every app has one, it is short, silent and light, and its words fit it.
+// The recordings on the Apps pages: every app has one in dark and one in light, they are short, silent and small, and their words fit them.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -16,6 +16,8 @@ function importTs(file) {
 const { DEMOS, RECORDED } = importTs("src/lib/demos.ts");
 const { PACKAGES, PRODUCT_FEATURES } = importTs("src/lib/marketingCatalog.ts");
 const film = (slug) => path.join("public/demos", slug + ".mp4");
+/** A demo's two recordings: [the clip's name, its length, when each step starts]. */
+const LOOKS = { dark: ([slug, d]) => [slug, d.seconds, d.steps.map((s) => s[0])], light: ([slug, d]) => ["light/" + slug, d.light.seconds, d.light.at] };
 
 /** The boxes directly inside a piece of an MP4 file: [name, where its content starts, where it ends]. */
 function boxes(b, from = 0, to = b.length) {
@@ -45,35 +47,42 @@ function read(file) {
 test("Every app on the site has a recording, a still picture and nothing extra", () => {
   const slugs = PRODUCT_FEATURES.map((f) => f.slug).sort();
   assert.deepEqual(Object.keys(DEMOS).sort(), slugs);
-  assert.deepEqual(fs.readdirSync("public/demos").sort(), slugs.flatMap((s) => [s + ".mp4", s + ".webp"]).sort());
+  const files = slugs.flatMap((s) => [s + ".mp4", s + ".webp"]);
+  assert.deepEqual(fs.readdirSync("public/demos").sort(), [...files, "light"].sort());
+  assert.deepEqual(fs.readdirSync("public/demos/light").sort(), files.sort());
   assert.match(RECORDED, /^20\d\d-\d\d-\d\d$/);
 });
-test("Each recording is 10 to 21 seconds, silent, light, and starts before it has loaded", () => {
-  let all = 0;
-  for (const [slug, demo] of Object.entries(DEMOS)) {
-    const f = read(film(slug));
-    assert.ok(Math.abs(f.seconds - demo.seconds) < 0.2, `${slug}: ${f.seconds} s, but demos.ts says ${demo.seconds}`);
-    assert.ok(f.seconds >= 10 && f.seconds < 21, `${slug} is ${f.seconds} s`);
-    assert.deepEqual(f.kinds, ["vide"], slug + " has more than a picture");
-    assert.ok(f.streams, slug + " has to load whole before it can start");
-    assert.ok(f.size < 900 * 1024, `${slug} is ${f.size >> 10} KB`);
-    assert.ok(fs.statSync(film(slug).replace(".mp4", ".webp")).size < 90 * 1024, slug + ": the still is too heavy");
-    all += f.size;
+test("Each recording is 10 to 21 seconds, silent, small, and starts before it has loaded", () => {
+  for (const look of Object.values(LOOKS)) {
+    let all = 0;
+    for (const [clip, seconds] of Object.entries(DEMOS).map(look)) {
+      const f = read(film(clip));
+      assert.ok(Math.abs(f.seconds - seconds) < 0.2, `${clip}: ${f.seconds} s, but demos.ts says ${seconds}`);
+      assert.ok(f.seconds >= 10 && f.seconds < 21, `${clip} is ${f.seconds} s`);
+      assert.deepEqual(f.kinds, ["vide"], clip + " has more than a picture");
+      assert.ok(f.streams, clip + " has to load whole before it can start");
+      assert.ok(f.size < 900 * 1024, `${clip} is ${f.size >> 10} KB`);
+      assert.ok(fs.statSync(film(clip).replace(".mp4", ".webp")).size < 90 * 1024, clip + ": the still is too heavy");
+      all += f.size;
+    }
+    assert.ok(all < 13 * 1024 * 1024, `together ${all >> 20} MB`);
   }
-  assert.ok(all < 13 * 1024 * 1024, `together ${all >> 20} MB`);
 });
 test("Each recording shows a problem, what you do in VOID OS and what you get", () => {
-  for (const [slug, { steps, seconds }] of Object.entries(DEMOS)) {
+  for (const [slug, { steps }] of Object.entries(DEMOS)) {
     const kinds = steps.map((s) => s[1]);
     assert.equal(kinds[0], "problem", slug);
     assert.equal(kinds.at(-1), "get", slug);
     assert.ok(kinds.length >= 3 && kinds.length <= 4 && kinds.slice(1, -1).every((k) => k === "do"), slug);
-    assert.equal(steps[0][0], 0, slug);
-    steps.forEach((s, n) => {
-      assert.ok(n === 0 || s[0] > steps[n - 1][0], slug + ": the steps are out of order");
-      assert.ok(s[2].length > 15 && s[2].length < 110, `${slug}: "${s[2]}"`);
-    });
-    assert.ok(seconds - steps.at(-1)[0] > 1.5, slug + ": the result is on screen too briefly");
+    for (const s of steps) assert.ok(s[2].length > 15 && s[2].length < 110, `${slug}: "${s[2]}"`);
+    // The light recording has the same steps, at its own times.
+    for (const look of Object.values(LOOKS)) {
+      const [clip, seconds, at] = look([slug, DEMOS[slug]]);
+      assert.equal(at.length, steps.length, clip);
+      assert.equal(at[0], 0, clip);
+      at.forEach((s, n) => assert.ok(n === 0 || s > at[n - 1], clip + ": the steps are out of order"));
+      assert.ok(seconds - at.at(-1) > 1.5, clip + ": the result is on screen too briefly");
+    }
   }
 });
 test("The apps are grouped by package, and a staged AI answer says so", () => {

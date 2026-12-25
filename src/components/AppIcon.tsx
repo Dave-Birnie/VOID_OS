@@ -27,7 +27,8 @@ const ICONS: Record<string, string> = {
   "habit-forge": '<path d="M4 8h11a5 5 0 0 0 5-1v3a5 5 0 0 1-5 4h-1l1.500 4H7.500L9 14a6 6 0 0 1-5-6z"/><path d="M6 21h11M10 5V3M13 5l1-2M7 5 6 3"/>',
   "second-brain": '<path d="M12 5.500a3 3 0 0 0-5.700-1.200A3 3 0 0 0 4 8.500a3.200 3.200 0 0 0 0 6A3.200 3.200 0 0 0 7 19.500a3 3 0 0 0 5-.700zM12 5.500a3 3 0 0 1 5.700-1.200A3 3 0 0 1 20 8.500a3.200 3.200 0 0 1 0 6 3.200 3.200 0 0 1-3 5 3 3 0 0 1-5-.700zM8 10.500c1.200 0 2 .800 2 2M16 10.500c-1.200 0-2 .800-2 2"/>',
 };
-const COLOURS: Record<Pillar, string> = { Execute: "#60a5fa", Grow: "#f472b6", Faith: "#fbbf24", Focus: "#a78bfa", Health: "#34d399" };
+// The light ones are in look.css.
+const COLOURS: Record<Pillar, string> = { Execute: "var(--execute,#60a5fa)", Grow: "var(--grow,#f472b6)", Faith: "var(--belief,#fbbf24)", Focus: "var(--focused,#a78bfa)", Health: "var(--fit,#34d399)" };
 
 export function AppIcon({ slug, pillar }: { slug: string; pillar: Pillar }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ "--c": COLOURS[pillar] } as React.CSSProperties} dangerouslySetInnerHTML={{ __html: ICONS[slug] ?? "" }} />;

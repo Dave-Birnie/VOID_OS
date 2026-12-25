@@ -59,14 +59,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
   return (
     <div
       onClick={triggerDismiss}
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050409] px-4 cursor-pointer transition-opacity duration-500 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-void-deep px-4 cursor-pointer transition-opacity duration-500 ${
         isFading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
       <div className="relative flex flex-col items-center w-full max-w-md text-center">
         {/* Glowing Logo Emblem */}
         <div className="relative w-36 h-36 animate-pulse mb-6">
-          <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false" className="w-full h-full drop-shadow-[0_0_25px_rgba(168,85,247,0.7)]">
+          <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false" className="w-full h-full drop-shadow-[0_0_25px_rgba(168,85,247,var(--glow,0.7))]">
             <defs>
               <linearGradient id="splashLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#a855f7" />

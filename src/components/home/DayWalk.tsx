@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Pause, Play } from "lucide-react";
+import { LookPicture, LookSwitch } from "@/components/Look";
 import { useMotion } from "./useMotion";
 
-// Real screens of the development build, with a made-up person's data.
+// Real screens of the test build, with a made-up person's data. Each one is in public/screens/looks twice, dark and light, with the same things on it.
 const DAY = [
   { time: "6:30 AM", app: "Daily Brief", slug: "daily-brief", img: "brief", title: "Wake up to a plan", text: "Weather, to-dos, prayers and what to do first, on one page." },
   { time: "9:00 AM", app: "Daily Ops", slug: "daily-ops", img: "ops", title: "Get the right things done", text: "Finish your daily goal and earn XP for every task." },
@@ -40,13 +41,15 @@ export function DayWalk() {
             </li>
           ))}
         </ol>
-        {!reduced && <button type="button" className="day-play" onClick={() => setAuto((a) => !a)}>{auto ? <><Pause aria-hidden="true" />Pause</> : <><Play aria-hidden="true" />Play</>}</button>}
+        <div className="day-foot">
+          <div className="day-look"><span>See it in</span><LookSwitch /></div>
+          {!reduced && <button type="button" className="day-play" onClick={() => setAuto((a) => !a)}>{auto ? <><Pause aria-hidden="true" />Pause</> : <><Play aria-hidden="true" />Play</>}</button>}
+        </div>
       </div>
       <div className="day-stage">
         {DAY.map((d, i) => (
           <figure key={d.slug} data-pos={(i - at + DAY.length) % DAY.length} aria-hidden={i !== at} onClick={() => i !== at && pick(i)}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/screens/${d.img}.webp`} width={640} height={1385} loading="lazy" alt={`${d.app} on a phone, with demo data`} />
+            <LookPicture dark={`/screens/looks/${d.img}-dark.webp`} light={`/screens/looks/${d.img}-light.webp`} width={640} height={1385} alt={`${d.app} on a phone, with demo data`} />
           </figure>
         ))}
       </div>

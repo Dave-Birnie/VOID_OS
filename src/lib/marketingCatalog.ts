@@ -13,7 +13,7 @@ export interface ProductFeature {
   highlights: readonly string[];
   connects: readonly string[];
   /** What it looks like on a computer. The recordings show it on a phone. */
-  image?: { src: string; alt: string; width: number; height: number };
+  image?: { dark: string; light: string; alt: string; width: number; height: number };
 }
 
 export const PILLARS = [
@@ -25,7 +25,7 @@ export const PILLARS = [
 ] as const;
 
 const dashboardImage = {
-  src: "/screens/dashboard.webp", width: 1600, height: 1075,
+  dark: "/screens/looks/dashboard-dark.webp", light: "/screens/looks/dashboard-light.webp", width: 1600, height: 1075,
   alt: "VOID OS installed dashboard with demo data, life-area levels, Brain Dump, Daily Brief and the Ask Gideon button.",
 };
 

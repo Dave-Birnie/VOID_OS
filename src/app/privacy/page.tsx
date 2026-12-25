@@ -46,7 +46,7 @@ function Item({ name, children }: { name: string; children: ReactNode }) {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="site min-h-screen flex flex-col">
       <MarketingHeader/>
       <main id="main-content" className="max-w-3xl w-full mx-auto px-4 md:px-6 py-10 flex-1">
         <Link href="/" className="inline-flex items-center gap-1.5 text-purple-300 hover:text-white text-sm"><ChevronLeft className="w-4 h-4" aria-hidden="true"/>Overview</Link>

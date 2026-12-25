@@ -136,10 +136,10 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
           className="group relative flex flex-col items-center gap-1.5 focus:outline-none"
         >
           <span className="relative w-14 h-14 rounded-full bg-gradient-to-br from-void-purple via-indigo-600 to-void-cyan flex items-center justify-center shadow-2xl glow-purple group-hover:scale-105 group-active:scale-95 transition-all">
-            <Bot className="w-7 h-7 text-white" />
+            <Bot className="w-7 h-7 text-snow" />
             {/* Online status indicator */}
-            <span className="absolute top-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#100f1a] animate-ping"></span>
-            <span className="absolute top-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#100f1a]"></span>
+            <span className="absolute top-0 right-0 w-3 h-3 rounded-full bg-[#34d399] border-2 border-void-panel animate-ping"></span>
+            <span className="absolute top-0 right-0 w-3 h-3 rounded-full bg-[#34d399] border-2 border-void-panel"></span>
           </span>
           <span className="font-mono font-bold text-[11px] text-white tracking-wide drop-shadow">Gideon</span>
         </button>
@@ -147,7 +147,7 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
 
       {/* Floating Chat Box Window */}
       {isOpen && (
-        <div className="w-[90vw] sm:w-[380px] h-[520px] bg-[#100f1a] border border-purple-500/40 rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div className="w-[90vw] sm:w-[380px] h-[520px] bg-void-panel border border-purple-500/40 rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
           {/* Header */}
           <div className="bg-gradient-to-r from-purple-950/80 via-black to-cyan-950/80 p-4 border-b border-zinc-800 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -180,7 +180,7 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
                 <div
                   className={`max-w-[85%] p-3 rounded-2xl leading-relaxed ${
                     m.sender === "user"
-                      ? "bg-void-purple text-white rounded-br-none glow-purple"
+                      ? "bg-void-purple text-snow rounded-br-none glow-purple"
                       : "bg-zinc-900 border border-zinc-800 text-zinc-200 rounded-bl-none"
                   }`}
                 >
@@ -240,7 +240,7 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
             <button
               type="submit"
               aria-label="Send message"
-              className="p-3 rounded-xl bg-void-purple hover:bg-purple-600 text-white glow-purple transition-all min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="p-3 rounded-xl bg-void-purple hover:bg-purple-600 text-snow glow-purple transition-all min-h-[44px] min-w-[44px] flex items-center justify-center"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
             </button>

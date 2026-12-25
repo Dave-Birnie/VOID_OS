@@ -26,12 +26,7 @@ test("Directory has unique, internally connected feature pages", () => {
     assert.match(f.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     assert.ok(PRODUCT_STATUS_ORDER.includes(f.status));
     for (const slug of f.connects) assert.ok(getProductFeature(slug), f.slug + " -> " + slug);
-    if (f.image) {
-      if (f.image.src.startsWith("/blog/media/")) {
-        assert.match(f.image.src, /^\/blog\/media\/[0-9a-f-]{36}$/);
-        assert.ok(f.image.width > 0 && f.image.height > 0);
-      } else assert.ok(fs.existsSync(path.join("public", f.image.src.slice(1))), f.image.src);
-    }
+    if (f.image) for (const file of [f.image.dark, f.image.light]) assert.ok(fs.existsSync(path.join("public", file.slice(1))), file);
   }
   assert.deepEqual(ROADMAP_STAGES.map(s => s.features.length), [7, 8]);
   assert.equal(new Set(ROADMAP_STAGES.flatMap(s => s.features)).size, PRODUCT_FEATURES.filter(f => f.status === "Expected in 2027").length);

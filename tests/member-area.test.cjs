@@ -172,9 +172,9 @@ test("a page that isn't there says so, and a link never waits behind a blank pag
   assert.ok(existsSync(join(MEMBER, "u", "[handle]", "not-found.tsx")));
 });
 
-test("only member pages change colour with the theme", () => {
+test("a member's own theme only colours the member pages", () => {
   const css = read(join("src", "app", "globals.css"));
-  // Dark is how the whole site looks. The other two are for the pages with the member frame, .m.
+  // Dark is how the whole site looks. The other two are for the pages with the member frame, .m. The public pages' light look is in look.css: tests/look.test.cjs.
   const themes = [...css.matchAll(/^[^\n{}]*data-theme="(\w+)"[^\n{}]*\{/gm)].filter((m) => m[1] !== "dark");
   assert.deepEqual([...new Set(themes.map((m) => m[1]))].sort(), ["light", "void"]);
   for (const [rule] of themes) assert.match(rule, /:has\(\.m\)/, rule);
