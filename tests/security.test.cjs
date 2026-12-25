@@ -23,15 +23,15 @@ const pages = files(APP).filter((f) => /[\\/]page\.tsx$/.test(f)).map((file) => 
   return { file, name, address: "/" + name.replace("[^/]+", "x"), strict: MADE_PER_VISIT.includes(name) };
 });
 const PER_VISIT = /^export const dynamic = "force-dynamic";$/m;
-// The middleware itself, without a database behind it.
+// src/proxy.ts itself, without a database behind it.
 const load = (file) => {
   const module = { exports: {} }, { outputText } = ts.transpileModule(read(file), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
   new Function("require", "module", "exports", outputText)((from) => from === "@/lib/security-headers" ? require("../src/lib/security-headers.js") : from.startsWith("@/") ? load(join("src", from.slice(2) + ".ts")) : require(from), module, module.exports);
   return module.exports;
 };
-const { middleware, config: covers } = load(join("src", "middleware.ts"));
+const { proxy, config: covers } = load(join("src", "proxy.ts"));
 const covered = (address) => getMiddlewareMatchers(covers.matcher, {}).some(({ regexp }) => new RegExp(regexp).test(address));
-const visit = (address) => middleware(new NextRequest("https://example.com" + address, { headers: { "content-security-policy": "script-src 'nonce-mine'" } }));
+const visit = (address) => proxy(new NextRequest("https://example.com" + address, { headers: { "content-security-policy": "script-src 'nonce-mine'" } }));
 
 test("the strict rules run our own files, the theme script and nothing else written into a page", () => {
   const rules = parts(browserRules(`'nonce-abc' ${THEME_SCRIPT}`));
@@ -74,14 +74,14 @@ test("every page gets one set of rules: strict when it is made for each visit, o
   for (const { address, strict } of pages) {
     assert.ok(pathToRegexp(all.source).test(address), address);
     assert.equal(pathToRegexp(plain.source).test(address), !strict, address);
-    assert.equal(covered(address), strict, `${address}: the matcher in src/middleware.ts, as Next.js reads it`);
+    assert.equal(covered(address), strict, `${address}: the matcher in src/proxy.ts, as Next.js reads it`);
   }
   assert.deepEqual(MADE_PER_VISIT.filter((name) => !pages.some((page) => page.name === name)), [], "there is no such page");
   // "Page not found" is built in advance, so it gets the plain rules wherever it shows up.
   for (const address of ["/nope", "/login/nope", "/loginn", "/u", "/u/alex/nope", "/beta/nope", "/admin/nope", "/dashboard/settings/nope"]) assert.ok(pathToRegexp(plain.source).test(address), address);
 });
 
-test("the middleware sends the same new code to Next.js and to the browser, on every visit", async () => {
+test("src/proxy.ts sends the same new code to Next.js and to the browser, on every visit", async () => {
   const codes = new Set();
   for (const address of ["/login", "/login", "/beta", "/leaderboard", "/u/alex"]) {
     const answer = await visit(address), rules = answer.headers.get("content-security-policy");
@@ -104,7 +104,7 @@ test("pages with the strict rules are made for each visit, and the others are no
     const above = [file];
     for (let dir = dirname(file); dir !== APP && dir !== dirname(dir); dir = dirname(dir)) if (existsSync(join(dir, "layout.tsx"))) above.push(join(dir, "layout.tsx"));
     const perVisit = above.some((f) => PER_VISIT.test(read(f)) && !/^"use client"/m.test(read(f)));
-    assert.equal(perVisit, strict, strict ? `${file}: built in advance, so its scripts can't carry the code and won't run` : `${file}: made for each visit, so give it the strict rules too (MADE_PER_VISIT and src/middleware.ts)`);
+    assert.equal(perVisit, strict, strict ? `${file}: built in advance, so its scripts can't carry the code and won't run` : `${file}: made for each visit, so give it the strict rules too (MADE_PER_VISIT and src/proxy.ts)`);
   }
 });
 

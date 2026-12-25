@@ -7,7 +7,7 @@ import { DashboardGideon } from "@/components/DashboardGideon";
 import { ThemeSync } from "@/components/ThemeSync";
 import type { AppNotification } from "@/components/NotificationBell";
 
-// Made for each visit, so its scripts can carry the code the strict browser rules ask for (src/middleware.ts).
+// Made for each visit, so its scripts can carry the code the strict browser rules ask for (src/proxy.ts).
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {

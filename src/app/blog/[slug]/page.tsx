@@ -14,8 +14,8 @@ export async function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const post = await getPostBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const post = await getPostBySlug((await params).slug);
   if (!post) return { title: "Post not found" };
   const description = post.seo_description || post.excerpt || undefined;
   const media = readBlogMedia(post.content_md);
@@ -46,8 +46,8 @@ function formatDate(iso: string): string {
   }
 }
 
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = await getPostBySlug(params.slug);
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const post = await getPostBySlug((await params).slug);
   if (!post) notFound();
 
   const media = readBlogMedia(post.content_md);

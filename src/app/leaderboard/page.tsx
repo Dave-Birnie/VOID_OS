@@ -37,8 +37,9 @@ function medal(rank: number): string {
   return rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : "";
 }
 
-export default async function LeaderboardPage({ searchParams }: { searchParams: { by?: string } }) {
-  const by: SortId = (SORTS.find((s) => s.id === searchParams.by)?.id ?? "referrals") as SortId;
+export default async function LeaderboardPage({ searchParams }: { searchParams: Promise<{ by?: string }> }) {
+  const asked = (await searchParams).by;
+  const by: SortId = (SORTS.find((s) => s.id === asked)?.id ?? "referrals") as SortId;
 
   const supabase = await createClient();
   const [{ data }, { profile }] = await Promise.all([

@@ -15,7 +15,7 @@ const STRICT = new RegExp(`^/(?:${MADE_PER_VISIT.join("|")})$`);
 // rules with it, gates the member area (admin backend + logged-in-only pages)
 // and keeps the auth session fresh. Admin role is checked in the /admin layout;
 // here we only enforce "signed in". Mirrors the 3amCEO backend pattern.
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // The code for this visit. Next.js reads it from the rules on the request and
@@ -93,7 +93,6 @@ export async function middleware(request: NextRequest) {
 }
 
 // Every page in MADE_PER_VISIT (src/lib/security-headers.js), and everything below the member and admin pages.
-// A part that changes is written ":path*": Next.js misreads a plain ":name" at the end.
 export const config = {
   matcher: [
     "/admin/:path*",

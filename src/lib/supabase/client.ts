@@ -13,7 +13,7 @@ export const supabase = createSupabaseJsClient(
 
 // Browser client used inside Client Components for the real auth session
 // (sign in / sign up / sign out and reading the logged-in user). Cookie-based
-// so it stays in sync with the server session refreshed by the middleware.
+// so it stays in sync with the server session refreshed by src/proxy.ts.
 export function createBrowserSupabase() {
   return createBrowserClient(supabaseUrl, supabaseAnonKey);
 }

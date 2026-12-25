@@ -11,7 +11,7 @@ import { PACKAGES, PRODUCT_FEATURES, getProductFeature, type ProductFeature } fr
 import { siteConfig } from "@/lib/site";
 import "../../home.css";
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return PRODUCT_FEATURES.map((feature) => ({ slug: feature.slug })); }
 export const dynamicParams = false;
 
@@ -19,8 +19,8 @@ const isLater = (f: ProductFeature) => f.status === "Expected in 2027";
 /** Which packages an app comes with, and when. */
 const place = (f: ProductFeature) => !isLater(f) ? "First release, in every software package" : PACKAGES[1].features.includes(f) ? "Later, in Full, Complete and Premium" : "Later, in Complete and Premium";
 
-export function generateMetadata({ params }: Props): Metadata {
-  const feature = getProductFeature(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const feature = getProductFeature((await params).slug);
   if (!feature) return { title: "Feature not found" };
   const description = `${feature.description} In testing${isLater(feature) ? ", expected in 2027" : `, planned for the ${FIRST_LAUNCH} if funded`}.`;
   return {
@@ -29,8 +29,8 @@ export function generateMetadata({ params }: Props): Metadata {
     twitter: { title: feature.name + " | VOID OS", description, images: [siteConfig.ogImage] },
   };
 }
-export default function AppDetailPage({ params }: Props) {
-  const feature = getProductFeature(params.slug);
+export default async function AppDetailPage({ params }: Props) {
+  const feature = getProductFeature((await params).slug);
   if (!feature) notFound();
   const demo = DEMOS[feature.slug], page = siteConfig.url + "/apps/" + feature.slug, film = siteConfig.url + "/demos/" + feature.slug;
   const data = [

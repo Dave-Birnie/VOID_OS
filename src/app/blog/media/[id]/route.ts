@@ -3,10 +3,11 @@ import { mediaKey, validMediaId, imageMime } from "@/lib/blog-image-data";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET(_request: Request, { params }: { params: { id: string } }) {
-  if (!validMediaId(params.id)) return new Response(null, { status: 404 });
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!validMediaId(id)) return new Response(null, { status: 404 });
   const { data, error } = await supabase.from("site_content")
-    .select("body").eq("key", mediaKey(params.id)).maybeSingle();
+    .select("body").eq("key", mediaKey(id)).maybeSingle();
   if (error || !data?.body) return new Response(null, { status: 404 });
   try {
     const stored = JSON.parse(data.body);

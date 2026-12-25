@@ -2,12 +2,12 @@
 // something bad ever gets into a page: no script from elsewhere, no talking to other services, no forms that post
 // to another site, and no other site can show this one inside its own page.
 //
-// next.config.js sends them with the pages that are built in advance. src/middleware.ts sends the strict version
+// next.config.js sends them with the pages that are built in advance. src/proxy.ts sends the strict version
 // with the pages that are made for each visit (sign-in, members, admin, profiles): there, a script written into the
 // page only runs when it carries the code made up for that one visit.
 //
 // When the site has to load or send something new, add its address here first, and name the company on /privacy.
-// tests/security.test.cjs keeps this file, the middleware and the pages in step.
+// tests/security.test.cjs keeps this file, src/proxy.ts and the pages in step.
 
 // Every page that is made for each visit ([^/]+ is the part that changes). An address without a page doesn't belong
 // here: "page not found" is built in advance.

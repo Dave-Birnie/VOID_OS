@@ -55,7 +55,7 @@ test("the browser remembers only what the page names", () => {
 
 test("only the sign-in sets cookies, and nothing else loads from other companies", () => {
   const cookies = CODE.filter(({ text }) => /document\.cookie|cookieStore\.set|cookies\(\)\.set|response\.cookies\.set|indexedDB/.test(text)).map(({ file }) => file.replace(/\\/g, "/")).sort();
-  assert.deepEqual(cookies, ["src/lib/supabase/server.ts", "src/middleware.ts"]);
+  assert.deepEqual(cookies, ["src/lib/supabase/server.ts", "src/proxy.ts"]);
   const frames = CODE.filter(({ text }) => /<iframe|next\/script|<script[^>]*\ssrc=/.test(text)).map(({ file }) => file.replace(/\\/g, "/"));
   assert.deepEqual(frames, ["src/app/dev-journey/page.tsx"]);
   assert.deepEqual(found(/https?:\/\/([a-z0-9.-]+)/g), ["placeholder.supabase.co", "schema.org", "www.voidos.io", "www.youtube.com", "youtu.be"]);

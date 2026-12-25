@@ -37,8 +37,8 @@ async function fetchProfile(handle: string): Promise<PublicProfile | null> {
   return (data as PublicProfile) ?? null;
 }
 
-export async function generateMetadata({ params }: { params: { handle: string } }): Promise<Metadata> {
-  const p = await fetchProfile(params.handle);
+export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
+  const p = await fetchProfile((await params).handle);
   if (!p) return { title: "Profile not found" };
   const name = p.full_name || `@${p.handle}`;
   return {
@@ -78,8 +78,8 @@ function hostOf(url: string): string {
   }
 }
 
-export default async function PublicProfilePage({ params }: { params: { handle: string } }) {
-  const p = await fetchProfile(params.handle);
+export default async function PublicProfilePage({ params }: { params: Promise<{ handle: string }> }) {
+  const p = await fetchProfile((await params).handle);
   if (!p) notFound();
 
   const name = p.full_name || `@${p.handle}`;

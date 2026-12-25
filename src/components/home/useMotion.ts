@@ -3,7 +3,7 @@
 import { RefObject, useEffect, useRef, useState } from "react";
 
 /** Is the element on screen, and does the visitor want less motion? */
-export function useMotion<T extends HTMLElement>(threshold = 0.25): { ref: RefObject<T>; inView: boolean; seen: boolean; reduced: boolean } {
+export function useMotion<T extends HTMLElement>(threshold = 0.25): { ref: RefObject<T | null>; inView: boolean; seen: boolean; reduced: boolean } {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
   const [seen, setSeen] = useState(false);
