@@ -22,11 +22,11 @@ test("every page waits for the parts of its address", () => {
 
 // The package is as big as a third of the scripts of such a page. src/lib/supabase/visitor.ts does without it.
 test("a page that anyone can open doesn't make a browser load the Supabase package", () => {
-  const heavy = join(src, "lib", "supabase", "client.ts"), found = [];
+  const heavy = /^import\s+(?!type\b)[^;]*?from\s+["']@supabase\//m, found = [];
   const follow = (file, inBrowser, way, seen) => {
     const text = readFileSync(file, "utf8"), browser = inBrowser || /^["']use client["']/.test(text);
     if (seen.has(file + browser)) return; seen.add(file + browser);
-    if (browser && file === heavy) return found.push([...way, "client.ts"].join(" > "));
+    if (browser && heavy.test(text)) return found.push([...way, file.slice(src.length + 1)].join(" > "));
     for (const [, what, from] of text.matchAll(/^import\s+(?!type\b)(?:([^"';]+?)\s+from\s+)?["']([^"']+)["']/gm)) {
       if (what && /^\{[^}]*\}$/.test(what) && what.slice(1, -1).split(",").every((n) => !n.trim() || /^type\s/.test(n.trim()))) continue;
       const base = from.startsWith("@/") ? join(src, from.slice(2)) : from.startsWith(".") ? join(dirname(file), from) : null;
@@ -37,6 +37,7 @@ test("a page that anyone can open doesn't make a browser load the Supabase packa
   const strict = new RegExp(`^(?:${MADE_PER_VISIT.join("|")})$`);
   const open = files.filter((f) => /page\.tsx$/.test(f)).filter((f) => !strict.test(dirname(f).replace(/\\/g, "/").replace(/\([^)]+\)\/?/g, "").replace(/\[[^\]]+\]/g, "x")));
   assert.ok(open.includes("page.tsx") && open.length >= 7, open.join(", "));
+  for (const file of ["client.ts", "password.ts", "anonymous.ts"]) assert.match(readFileSync(join(src, "lib", "supabase", file), "utf8"), heavy, file);
   for (const file of [...open, "layout.tsx"]) follow(join(app, file), false, [], new Set());
   assert.deepEqual(found, []);
 });

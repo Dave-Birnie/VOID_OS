@@ -136,7 +136,8 @@ test("Gideon has an answer to the usual questions", () => {
   };
   for (const [href, questions] of Object.entries(usual)) for (const q of questions) assert.equal(answer(q).href, href, `${q} -> ${answer(q).text}`);
   assert.match(answer("Are you an AI?").text, /written in advance/);
-  assert.match(answer("I forgot my password").text, /@/);
+  for (const q of ["I forgot my password", "How do I change my pass word?", "reset password"]) assert.equal(answer(q).href, "/password", q);
+  assert.match(answer("Can I change my email address?").text, /@/);
   assert.match(answer("What's new?").text, /bell/);
   assert.match(answer("log out").text, /bottom of the menu/);
   assert.match(answer("thanks!").text, /Happy to help/);

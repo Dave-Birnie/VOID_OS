@@ -92,14 +92,14 @@ export default function PrivacyPage() {
 
         <Part id="cookies" title="Cookies and your browser">
           <p>Cookies keep you signed in. Our web host, Vercel, may also set a short-lived one when it checks that a visitor is a person and not a robot.</p>
-          <p>Your browser remembers a few more things for you: your colour theme, that you&apos;ve seen the opening animation, an invite code until you sign up, your chat with Gideon, and which notifications you&apos;ve seen. You can clear them in your browser&apos;s settings.</p>
+          <p>Your browser remembers a few more things for you: your colour theme, that you&apos;ve seen the opening animation, an invite code until you sign up, your chat with Gideon, and which notifications you&apos;ve seen. You can clear them in your browser&apos;s settings. While you choose a new password, the open page also holds the pass from our email, until the password is saved.</p>
         </Part>
 
         <Part id="companies" title="Companies we work with">
           <ul className="space-y-4">
             <li><strong className="text-white">Vercel</strong> runs the website. Like any web host, it sees your IP address and browser type.</li>
             <li><strong className="text-white">Supabase</strong> keeps the database, the accounts and the profile pictures. It also sees your IP address and browser type, and keeps them with your sign-in.</li>
-            <li><strong className="text-white">Resend</strong> sends our emails: the link to confirm a new account, and the Kickstarter updates for the waitlist. It gets your email address, your first name if you gave it, and what the email says.</li>
+            <li><strong className="text-white">Resend</strong> sends our emails: the link to confirm a new account, the link to choose a new password, and the Kickstarter updates for the waitlist. It gets your email address, your first name if you gave it, and what the email says.</li>
             <li><strong className="text-white">YouTube</strong> plays the development videos on the Dev Journey page, for members. On that page, YouTube sees your visit and may set its own cookies.</li>
             <li><strong className="text-white">Kickstarter</strong> will run the campaign and take the payments, under its own privacy policy. We won&apos;t see your card details, only what we need to deliver your reward, like your name, your pledge and your email address.</li>
           </ul>

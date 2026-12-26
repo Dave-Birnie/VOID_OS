@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase/client";
+import { supabase } from "@/lib/supabase/anonymous";
 import { mediaKey, validMediaId, imageMime } from "@/lib/blog-image-data";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

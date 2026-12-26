@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ProfileEditor, type ProfileInitial } from "@/components/ProfileEditor";
+import { passwordPage } from "@/lib/sign-in-words";
 import { TEXT_SIZE, THEMES, applyTheme, type TextSize, type ThemeId } from "@/lib/theme";
 import { saveAccount, saveAppearance, saveTodayPrefs, type SettingsResult } from "./actions";
 
@@ -75,6 +76,7 @@ export function SettingsClient({ initial, profile, userId }: { initial: Settings
         <header><h2>Account</h2></header>
         <form action={saveName} onSubmit={send(saveName)} className="m-form">
           <p>You sign in with <b>{initial.email}</b>. Only you and Dave can see that.</p>
+          <p className="-my-2"><a href={passwordPage(initial.email)} className="m-link inline-block py-2.5">Change your password</a></p>
           <label className="m-field"><span>What should we call you?</span><input name="nickname" defaultValue={initial.nickname} maxLength={40} placeholder="Your first name, or something shorter" className="m-input" /></label>
           <div className="m-row"><button type="submit" className="m-btn main" disabled={savingName}>Save</button><Said result={account} busy={savingName} /></div>
         </form>

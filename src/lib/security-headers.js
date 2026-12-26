@@ -31,6 +31,7 @@ const MADE_PER_VISIT = [
   "dev-journey",
   "leaderboard",
   "login",
+  "password",
   "u/[^/]+",
 ];
 

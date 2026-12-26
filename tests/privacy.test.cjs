@@ -74,7 +74,7 @@ test("only the sign-in sets cookies, and nothing else loads from other companies
   const frames = CODE.filter(({ text }) => /<iframe|next\/script|<script[^>]*\ssrc=/.test(text)).map(({ file }) => file.replace(/\\/g, "/"));
   assert.deepEqual(frames, ["src/app/(member)/dev-journey/page.tsx"]);
   assert.deepEqual(found(/https?:\/\/([a-z0-9.-]+)/g), ["placeholder.supabase.co", "schema.org", "www.voidos.io", "www.youtube.com", "youtu.be"]);
-  says("Cookies keep you signed in.", "we set no tracking cookies", "YouTube sees your visit and may set its own cookies");
+  says("Cookies keep you signed in.", "While you choose a new password, the open page also holds the pass from our email", "we set no tracking cookies", "YouTube sees your visit and may set its own cookies");
 });
 
 test("the chat guide sends nothing, for visitors and for members", () => {

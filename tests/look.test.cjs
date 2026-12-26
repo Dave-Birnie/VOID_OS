@@ -39,10 +39,14 @@ const name = (file) => relative(root, file);
 
 test("every public page can turn light, and no member or admin page can", () => {
   assert.ok(open.length >= 8 && pages.length > open.length + 10, "has this test stopped seeing the pages?");
-  for (const page of open) assert.match(read(app, page), /className="site\b/, `${page}: its outermost element needs the class "site"`);
+  // The sign-in page and the password page share a frame of their own, which has the class and the switch.
+  const framed = (page) => readdirSync(join(app, dirname(page))).some((f) => f.endsWith(".tsx") && /<SignInFrame\b/.test(read(app, dirname(page), f)));
+  assert.deepEqual(open.filter(framed).sort(), [join("login", "page.tsx"), join("password", "page.tsx")]);
+  assert.match(read(src, "components", "SignInFrame.tsx"), /<main id="main-content" className="site\b/);
+  for (const page of open.filter((p) => !framed(p))) assert.match(read(app, page), /className="site\b/, `${page}: its outermost element needs the class "site"`);
   for (const page of pages.filter(inside)) assert.doesNotMatch(read(app, page), /className="[^"]*\bsite\b/, page);
-  for (const page of open.filter((p) => !p.startsWith("login"))) assert.match(read(app, page), /<(Marketing)?Header\b/, `${page} has no switch: it is in the header`);
-  for (const file of [join(src, "components", "Header.tsx"), join(app, "login", "page.tsx")]) assert.match(read(file), /<LookButton \/>/, file);
+  for (const page of open.filter((p) => !framed(p))) assert.match(read(app, page), /<(Marketing)?Header\b/, `${page} has no switch: it is in the header`);
+  for (const file of ["Header.tsx", "SignInFrame.tsx"]) assert.match(read(src, "components", file), /<LookButton \/>/, file);
   // Nothing in the light look may reach a page without the class.
   for (const [rule] of look.matchAll(/^[^\n{}@]*data-theme="light"[^\n{}]*\{/gm)) assert.match(rule, /:has\(\.site\)|\.look-pick/, rule);
   assert.match(read(app, "layout.tsx"), /import "\.\/globals\.css";\s*import "\.\/look\.css";/);

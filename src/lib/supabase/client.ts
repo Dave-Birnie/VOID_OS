@@ -1,15 +1,5 @@
-import { createClient as createSupabaseJsClient } from "@supabase/supabase-js";
 import { createBrowserClient } from "@supabase/ssr";
 import { supabaseUrl, supabaseAnonKey } from "./config";
-
-// Anonymous client for public reads that run on both the server and the
-// client (e.g. the blog and sitemap). Falls back to a harmless placeholder so
-// builds without env vars don't crash — callers already treat failures as
-// "no data".
-export const supabase = createSupabaseJsClient(
-  supabaseUrl || "https://placeholder.supabase.co",
-  supabaseAnonKey || "placeholder-anon-key"
-);
 
 // Browser client used inside Client Components for the real auth session
 // (sign in / sign up / sign out and reading the logged-in user). Cookie-based

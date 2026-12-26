@@ -101,6 +101,7 @@ export const config = {
     "/dev-journey/:path*",
     "/leaderboard",
     "/login",
+    "/password",
     "/u/:path*",
   ],
 };

@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase/client";
+import { supabase } from "@/lib/supabase/anonymous";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { ARTICLES } from "@/content";
 

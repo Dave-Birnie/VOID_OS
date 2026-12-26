@@ -97,7 +97,9 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
       let gideonReply = "";
       const lower = userText.toLowerCase();
 
-      if (/wait ?list|\bnotif|\bemail me\b|\b(join|sign.?up)\b(?!.*(account|portal|journey))/.test(lower)) {
+      if (/pass ?word/.test(lower)) {
+        gideonReply = "For the password of your account here, press Sign in at the top, then “Forgot your password?”. We'll send you a link to choose a new one.";
+      } else if (/wait ?list|\bnotif|\bemail me\b|\b(join|sign.?up)\b(?!.*(account|portal|journey))/.test(lower)) {
         gideonReply = "Type your email address in the form at the top of this page and press Join the waitlist. We'll email you when the Kickstarter opens. It's free, and it isn't a pledge.";
       } else if (/(kickstarter|campaign).*\b(open|start|launch|live|begin)|\b(open|start|launch|live|begin).*(kickstarter|campaign)/.test(lower)) {
         gideonReply = "The Kickstarter isn't open yet, and there's no date for it yet. Join the waitlist at the top of this page, and we'll email you when it opens.";

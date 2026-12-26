@@ -18,7 +18,7 @@ test("the words say what to do next, and nobody reads {} or Supabase's own terms
   assert.match(inPlainWords({ code: "over_email_send_rate_limit", status: 429, message: "For security purposes, you can only request this after 43 seconds." }), /wait a minute/);
   assert.match(inPlainWords({ name: "AuthRetryableFetchError", status: 500, message: "{}" }), /wrong on our side/);
   assert.match(inPlainWords({ name: "AuthRetryableFetchError", status: 0, message: "Failed to fetch" }), /internet connection/);
-  assert.equal(inPlainWords({ code: "invalid_credentials", status: 400, message: "Invalid login credentials" }), "Invalid login credentials");
+  assert.equal(inPlainWords({ code: "invalid_credentials", status: 400, message: "Invalid login credentials" }), "That email address or password isn't right.");
 });
 
 test("the link in the email is understood in every form, and cleaned out of the address", () => {

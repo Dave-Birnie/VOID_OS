@@ -81,7 +81,7 @@ async function routeChecks() {
     "@/lib/blog-image-data": media,
   });
   const { GET } = loadTs("src/app/blog/media/[id]/route.ts", {
-    "@/lib/supabase/client": {supabase},
+    "@/lib/supabase/anonymous": {supabase},
     "@/lib/blog-image-data":media,
   });
   const endpoint = "https://voidos.test/api/admin/blog-media";

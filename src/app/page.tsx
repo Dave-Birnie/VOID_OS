@@ -15,6 +15,7 @@ import { Stats } from "@/components/home/Stats";
 import { Roadmap } from "@/components/home/Roadmap";
 import { ALL_APPS, FIRST_LAUNCH } from "@/lib/campaign";
 import { DEMOS } from "@/lib/demos";
+import { onFromHome } from "@/lib/sign-in-words";
 import "./home.css";
 
 const BRAIN_DUMP = [{ slug: "brain-dump", name: "Brain Dump", label: "Get it out of your head", ai: "AI optional", demo: DEMOS["brain-dump"] }];
@@ -24,6 +25,8 @@ export default function HomePage() {
   const [invited, setInvited] = useState(false);
   const { profile: user } = useSessionProfile();
   useEffect(() => {
+    const on = onFromHome(location.hash); // Somebody pressed a link in an email of ours.
+    if (on) return location.replace(on);
     try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !localStorage.getItem("void_os_splash_seen")) setShowSplash(true); } catch {}
     try { setInvited(/[?&]ref=\w/.test(location.search) || !!localStorage.getItem("void_ref")); } catch {}
   }, []);

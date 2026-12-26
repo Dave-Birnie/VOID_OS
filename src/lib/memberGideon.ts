@@ -11,8 +11,9 @@ const PASS = `A Dev Pass opens every dev log and the chat with Dave. You get one
 export const ANSWERS: readonly (readonly [RegExp, Answer])[] = [
   [/\b(a\.?i\.?|chatgpt|claude|gemini|gpt|openai)\b|api key/, { text: "My answers here are written in advance, and what you type stays in your browser. In VOID OS itself I can use an AI, with a key of your own. It works without one too." }],
   [/delete|privacy|my data|personal (data|details|information)/, { text: "The privacy page says what this website keeps about you, and how to have it deleted.", href: "/privacy", go: "Open the privacy page" }],
+  [/pass ?word/, { text: "You can choose a new password at any time. We send a link to your email address, and it works once.", href: "/password", go: "Choose a new password" }],
   [/dev pass|\bpass\b|backstage|unlock|locked/, { text: PASS, href: "/dashboard#unlock-path", go: "See how far I am" }],
-  [/password|e-?mail address|my e-?mail/, { text: `Your email address and password can't be changed on this page yet. Write to ${siteConfig.privacyEmail} and we'll help.` }],
+  [/e-?mail address|my e-?mail/, { text: `Your email address can't be changed on this page yet. Write to ${siteConfig.privacyEmail} and we'll help.` }],
   [/wait ?list|(kickstarter|campaign).*\b(open|start|launch|live|begin)|\b(open|start|launch|live|begin).*(kickstarter|campaign)/, { text: "The Kickstarter isn't open yet, and there's no date for it yet. Its waitlist is separate from your account: join it, and we'll email you when it opens.", href: "/kickstarter#waitlist", go: "Join the waitlist" }],
   [/invit|\brefer|friend|recruit|ladder|my link|\bshare/, { text: `Your invite link is on Home. Send it to a friend: when they create an account, you both get a badge. 3, 5 and ${DEV_PASS_AT} friends bring more.`, href: "/dashboard#unlock-path", go: "Go to my link" }],
   [/install|download|(open|use|start) (an|the|my) app|\brun\b|hosting|where.*apps?\b/, { text: "The apps don't run on this website. VOID OS is software you install on your own web hosting, and the first version isn't out yet. You can watch every app work in our test build.", href: "/apps", go: "Watch the apps" }],

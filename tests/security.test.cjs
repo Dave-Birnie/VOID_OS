@@ -79,17 +79,17 @@ test("every page gets one set of rules: strict when it is made for each visit, o
   }
   assert.deepEqual(MADE_PER_VISIT.filter((name) => !pages.some((page) => page.name === name)), [], "there is no such page");
   // "Page not found" is built in advance, so it gets the plain rules wherever it shows up.
-  for (const address of ["/nope", "/login/nope", "/loginn", "/u", "/u/alex/nope", "/beta", "/admin/nope", "/dashboard/settings/nope"]) assert.ok(pathToRegexp(plain.source).test(address), address);
+  for (const address of ["/nope", "/login/nope", "/loginn", "/password/nope", "/passwords", "/u", "/u/alex/nope", "/beta", "/admin/nope", "/dashboard/settings/nope"]) assert.ok(pathToRegexp(plain.source).test(address), address);
 });
 
 test("src/proxy.ts sends the same new code to Next.js and to the browser, on every visit", async () => {
   const codes = new Set();
-  for (const address of ["/login", "/login", "/leaderboard", "/u/alex", "/u/ruth"]) {
+  for (const address of ["/login", "/login", "/password", "/leaderboard", "/u/alex", "/u/ruth"]) {
     const answer = await visit(address), rules = answer.headers.get("content-security-policy");
     assert.equal(answer.headers.get("x-middleware-request-content-security-policy"), rules, address);
     codes.add(rules.match(/^default-src 'self'; script-src 'self' 'nonce-([\w+/=]{24,})' 'sha256-/)[1]);
   }
-  assert.equal(codes.size, 5);
+  assert.equal(codes.size, 6);
   for (const address of ["/Login", "/u", "/u/alex/nope"]) assert.equal((await visit(address)).headers.get("content-security-policy"), browserRules("'unsafe-inline'"), address);
 });
 
@@ -112,6 +112,7 @@ test("somebody who is signed in skips the sign-in page, but what that page sends
     const { proxy } = load(join("src", "proxy.ts")), go = (address, method = "GET", signedIn = true) => proxy(new NextRequest("https://example.com" + address, { method, headers: signedIn ? { cookie } : {} }));
     assert.equal((await go("/login")).headers.get("location"), "https://example.com/dashboard");
     assert.equal((await go("/login", "POST")).headers.get("location"), null);
+    assert.equal((await go("/password")).headers.get("location"), null, "Settings leads there to change a password");
     for (const method of ["GET", "POST"]) {
       assert.equal((await go("/dashboard", method)).headers.get("location"), null, method);
       assert.match((await go("/dashboard", method, false)).headers.get("location"), /\/login\?next=%2Fdashboard$/, method);
@@ -153,7 +154,7 @@ test("from the public pages, sign-in and the member pages are a fresh load", () 
   for (const { file, strict } of pages) if (!strict) follow(file);
   assert.ok(seen.has(join("src", "components", "Header.tsx")));
   // Every address in the link counts, also the two in href={open ? "/dev-journey" : "/login"}.
-  const strictPlace = /["'`]\/(login|dashboard|admin|community-chat|dev-journey|leaderboard|u)\b/;
+  const strictPlace = /["'`]\/(login|password|dashboard|admin|community-chat|dev-journey|leaderboard|u)\b/;
   for (const file of seen) for (const [way] of read(file).matchAll(/<Link\b(?:[^>{]|\{[^}]*\})*>|router\.(?:push|replace)\([^)]*\)/g))
     assert.doesNotMatch(way, strictPlace, `${file}: use an ordinary link, or the page keeps the looser rules`);
 });
