@@ -58,9 +58,9 @@ test("a pick that was saved before still means the same app", () => {
 test("the smallest package with every pick, and people's own names", () => {
   const pack = (...ids) => packageFor(ids.map(getApp));
   assert.equal(pack(), null);
-  assert.equal(pack("daily_ops", "exercise_db"), "Builder CA$199");
-  assert.equal(pack("daily_ops", "mess_hall"), "Full CA$299");
-  assert.equal(pack("second_brain", "daily_ops"), "Complete CA$499");
+  assert.equal(pack("daily_ops", "exercise_db"), "Builder CA$99");
+  assert.equal(pack("daily_ops", "mess_hall"), "Full CA$199");
+  assert.equal(pack("second_brain", "daily_ops"), "Complete CA$399");
   assert.equal(appName(getApp("daily_ops"), { daily_ops: "  My day " }), "My day");
   for (const none of [null, undefined, {}, { daily_ops: " " }]) assert.equal(appName(getApp("daily_ops"), none), "Daily Ops");
 });

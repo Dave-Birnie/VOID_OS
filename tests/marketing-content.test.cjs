@@ -13,7 +13,7 @@ function importTs(file) {
   return result.exports;
 }
 const { PRODUCT_FEATURES, PRODUCT_STATUS_ORDER, ROADMAP_STAGES, PILLARS, getProductFeature } = importTs("src/lib/marketingCatalog.ts");
-const { ALL_APPS, CAMPAIGN_FAQ, CAMPAIGN_GOAL, CAMPAIGN_TIERS, FAN_ANSWER, FIRST_LAUNCH, NEXT_APPS, kickstarterUrl, money, tierPrice } = importTs("src/lib/campaign.ts");
+const { ALL_APPS, CAMPAIGN_FAQ, CAMPAIGN_GOAL, CAMPAIGN_TIERS, EVERY_SOFTWARE_TIER, FAN_ANSWER, FIRST_LAUNCH, INSTALL_WAYS, NEXT_APPS, kickstarterUrl, money, tierPrice } = importTs("src/lib/campaign.ts");
 const sources = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? sources(path.join(dir, e.name)) : /\.tsx?$/.test(e.name) ? [path.join(dir, e.name)] : []);
 /** Everything the site says, without the articles and two components that no page uses. */
 const SITE = sources("src").filter((f) => !f.includes(path.join("content", "articles")) && !/(ModeSelect|AiCreditWidget)\.tsx$/.test(f));
@@ -33,7 +33,7 @@ test("Directory has unique, internally connected feature pages", () => {
   for (const pillar of PILLARS) for (const slug of pillar.apps) assert.ok(getProductFeature(slug));
 });
 test("Only established proposal prices, no checkout fallback or hosted upsell", () => {
-  assert.deepEqual(CAMPAIGN_TIERS.map(t => t.price), [5,129,199,299,499,799]);
+  assert.deepEqual(CAMPAIGN_TIERS.map(t => t.price), [5,29,99,199,399,599]);
   assert.equal(CAMPAIGN_GOAL, 1500);
   const previous = process.env.NEXT_PUBLIC_KICKSTARTER_URL;
   try {
@@ -57,12 +57,12 @@ const words = (t) => [t.tag, t.when, t.note, ...t.features].join(" ");
 test("Prices are in Canadian dollars wherever the site shows one", () => {
   assert.equal(money(5), "CA$5");
   assert.equal(money(CAMPAIGN_GOAL), "CA$1,500");
-  assert.equal(tierPrice("Early Bird"), "Early Bird CA$129");
+  assert.equal(tierPrice("Early Bird"), "Early Bird CA$29");
   for (const file of SITE) {
     const text = fs.readFileSync(file, "utf8");
     // A price typed into a page instead of coming from campaign.ts is how two pages start to disagree.
     assert.doesNotMatch(text, /(?<!CA)\$(\d{2,}|5\b)/, file);
-    if (!file.endsWith("campaign.ts")) assert.doesNotMatch(text, /CA\$(5|129|149|199|299|499|799)\b/, file);
+    if (!file.endsWith("campaign.ts")) assert.doesNotMatch(text, /CA\$(5|29|99|129|149|199|299|399|499|599|799)\b/, file);
   }
 });
 test("The Fan tier is updates, walkthroughs and previews, and no tier sells the portal", () => {
@@ -75,9 +75,24 @@ test("The Fan tier is updates, walkthroughs and previews, and no tier sells the 
 });
 test("Early Bird is Builder's software for CA$70 less, and ten people can have it", () => {
   assert.match(words(tier("Early Bird")), /Only 10 spots/);
-  assert.match(tier("Early Bird").note, /same first-release software as the CA\$199 Builder tier\. You save CA\$70\./);
+  assert.match(tier("Early Bird").note, /same first-release software as the CA\$99 Builder tier\. You save CA\$70\./);
   assert.match(words(tier("Builder")), /Same software bundle as Early Bird/);
   assert.equal(tier("Early Bird").when, tier("Builder").when);
+});
+test("Each card says in a few words what the tier holds", () => {
+  assert.deepEqual(CAMPAIGN_TIERS.map((t) => [t.name, t.gets]), [["Fan", "Private videos and updates"], ["Early Bird", "The Builder package"], ["Builder", "The first 5 apps"], ["Full", "12 apps"], ["Complete", "All 20 apps"], ["Premium", "All apps, personal setup, priority support and early access"]]);
+  // The numbers are the apps on the Apps page, without the dashboard, Brain Dump, Gideon and the bonus library.
+  const core = ["dashboard", "brain-dump", "gideon", "exercise-db"], first = PRODUCT_FEATURES.filter((f) => f.status !== "Expected in 2027" && !core.includes(f.slug)).length;
+  assert.deepEqual([first, first + ROADMAP_STAGES[0].features.length, first + ROADMAP_STAGES[0].features.length + ROADMAP_STAGES[1].features.length], [5, 12, 20]);
+});
+test("Every software tier has the same two ways to install, and Docker is only promised for when it's tested", () => {
+  assert.equal(INSTALL_WAYS, "shared PHP hosting, or Docker once it's tested");
+  assert.deepEqual([...EVERY_SOFTWARE_TIER], ["Two ways to install: " + INSTALL_WAYS, "The same license", "The same two years of updates", "No monthly VOID OS subscription"]);
+  for (const t of CAMPAIGN_TIERS) assert.doesNotMatch(words(t) + t.gets, /docker/i, t.name + ": it isn't a tier or a perk of one");
+  // Pages take the words from campaign.ts, so none of them can say more than that.
+  for (const file of SITE.filter((f) => !f.endsWith("campaign.ts"))) assert.doesNotMatch(fs.readFileSync(file, "utf8").replace(/\|docker\|/g, ""), /docker/i, file);
+  for (const file of ["src/app/kickstarter/page.tsx", "src/components/VisitorAiChatbot.tsx", "src/lib/memberGideon.ts"]) assert.match(fs.readFileSync(file, "utf8").replace(/import .*/g, ""), /INSTALL_WAYS/, file);
+  assert.match(CAMPAIGN_FAQ.find((f) => /Docker/.test(f.question)).answer, /That's the plan, for every software tier.*still testing it.*secure address \(https\)/);
 });
 test("Dates are goals, start with the funding, and nothing is called finished", () => {
   assert.equal(FIRST_LAUNCH, "end of February 2027");

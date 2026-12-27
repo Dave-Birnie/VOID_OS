@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { MessageSquare, X, Send, Bot, Sparkles, HelpCircle } from "lucide-react";
 import type { ChatTranscript } from "@/lib/supabase/client";
-import { CAMPAIGN_GOAL, CAMPAIGN_TIERS, FAN_ANSWER, NEXT_APPS, money } from "@/lib/campaign";
+import { CAMPAIGN_GOAL, CAMPAIGN_TIERS, FAN_ANSWER, INSTALL_WAYS, NEXT_APPS, money } from "@/lib/campaign";
 
 export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -111,8 +111,8 @@ export const VisitorAiChatbot: React.FC<{ developer?: boolean }> = () => {
         gideonReply = "Brain Dump accepts several thoughts or clear instructions in one place. For example, enter one personal task for Daily Ops and one work task for Field Base. Select Sort it out, review the suggested actions, then decide whether to save. See the animated example on the home page.";
       } else if (/\bai\b|token|byok|gideon|key/.test(lower)) {
         gideonReply = "Basic workflows do not need an AI key. Gideon has built-in help and supported commands; optional richer features can use your own supported AI-provider key. Any provider charges are separate.";
-      } else if (/update|own|self.host|install|hosting|hosted|month|subscription/.test(lower)) {
-        gideonReply = "The planned self-hosted software reward is a one-time purchase. Install on compatible PHP 8.1+ and MySQL hosting. There are no monthly or hosted plans. Keep the delivered version, with two years of updates proposed; optional paid upgrades may follow. Your own hosting and any optional AI-provider charges are separate.";
+      } else if (/update|own|self.host|install|hosting|hosted|docker|month|subscription/.test(lower)) {
+        gideonReply = "The planned self-hosted software reward is a one-time purchase. Every software tier has two ways to install it: " + INSTALL_WAYS + ". Hosting needs PHP 8.1+ and MySQL. There are no monthly or hosted plans. Keep the delivered version, with two years of updates proposed; optional paid upgrades may follow. Your own hosting and any optional AI-provider charges are separate.";
       } else if (/register|account|free|sign.?in|log.?in/.test(lower)) {
         gideonReply = "The waitlist and an account here are free. VOID OS itself is planned as a one-time purchase on Kickstarter. For an account, press Sign in at the top: it has Dev Journey, badges and your own invite link, and it's separate from the waitlist.";
       } else if (/\bwhen\b|\bdates?\b|finished|\bready\b|roadmap|launch|release/.test(lower)) {

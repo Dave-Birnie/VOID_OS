@@ -61,7 +61,7 @@ Don't begin with your finances or your private journal. Try a to-do list or a re
 
 ## How VOID OS will work
 
-VOID OS is being designed for the first kind of self-hosting. The plan is that you upload it to basic web hosting, answer a few questions on a setup page and sign in, with no command line. You can read more about the idea in [What Is a Life OS?](/blog/what-is-a-life-os)
+VOID OS is being designed for the first kind of self-hosting. The plan is that you upload it to basic web hosting, answer a few questions on a setup page and sign in, with no command line. Docker, for your own server, is planned as a second way to install it, once it's tested. You can read more about the idea in [What Is a Life OS?](/blog/what-is-a-life-os)
 `,
 };
 
