@@ -26,7 +26,7 @@ export const PILLARS = [
 
 const dashboardImage = {
   dark: "/screens/looks/dashboard-dark.webp", light: "/screens/looks/dashboard-light.webp", width: 1600, height: 1075,
-  alt: "VOID OS installed dashboard with demo data, life-area levels, Brain Dump, Daily Brief and Gideon, the small robot who helps.",
+  alt: "The ready-made Command center on the VOID OS dashboard, with demo data: total XP in the XP Reactor, XP over the last 30 days, today's XP in each life area, the next level, open to-dos and the weather.",
 };
 
 export const PRODUCT_FEATURES: readonly ProductFeature[] = [
