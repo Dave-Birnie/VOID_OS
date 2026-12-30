@@ -26,7 +26,7 @@ export const PILLARS = [
 
 const dashboardImage = {
   dark: "/screens/looks/dashboard-dark.webp", light: "/screens/looks/dashboard-light.webp", width: 1600, height: 1075,
-  alt: "VOID OS installed dashboard with demo data, life-area levels, Brain Dump, Daily Brief and the Ask Gideon button.",
+  alt: "VOID OS installed dashboard with demo data, life-area levels, Brain Dump, Daily Brief and Gideon, the small robot who helps.",
 };
 
 export const PRODUCT_FEATURES: readonly ProductFeature[] = [
